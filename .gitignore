@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+.DS_Store
+Thumbs.db
+.env
+.env.*
+*.log
+**/batch/state/
+**/batch/logs/
+E2/qmk-source*/
+E2/local-results/

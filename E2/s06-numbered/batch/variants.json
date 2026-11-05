@@ -1,0 +1,56 @@
+[
+  {
+    "expected": {
+      "vid": 13364,
+      "pid": 1324,
+      "serial": "E2-LAB-0001",
+      "productName": "Keychron C2 Pro V2 Non-Light",
+      "manufacturer": "Keychron",
+      "bcdDevice": 256,
+      "usagePage": 65376,
+      "usage": 97
+    },
+    "id": "S06_REF",
+    "title": "복수 TLC 전용 기준 / Raw Report ID 1",
+    "keymap": "e2_s06_ref_numbered",
+    "file": "E2_S06_REF_NUMBERED.bin",
+    "descriptorMode": "base",
+    "expectedFirmwareId": "E2_S06_REF:v2",
+    "featureTest": false,
+    "referenceCase": "S06_REF",
+    "transport": {
+      "inputReportId": 1,
+      "outputReportId": 1,
+      "payloadBytes": 31,
+      "featureReportId": null
+    },
+    "isReference": true
+  },
+  {
+    "expected": {
+      "vid": 13364,
+      "pid": 1324,
+      "serial": "E2-LAB-0001",
+      "productName": "Keychron C2 Pro V2 Non-Light",
+      "manufacturer": "Keychron",
+      "bcdDevice": 256,
+      "usagePage": 65376,
+      "usage": 97
+    },
+    "id": "S06_TLC",
+    "title": "같은 인터페이스에 TLC 추가 / Feature Report ID 2",
+    "keymap": "e2_s06_tlc_numbered",
+    "file": "E2_S06_TLC_NUMBERED.bin",
+    "descriptorMode": "add_collection",
+    "expectedFirmwareId": "E2_S06_TLC:v2",
+    "featureTest": true,
+    "referenceCase": "S06_REF",
+    "transport": {
+      "inputReportId": 1,
+      "outputReportId": 1,
+      "payloadBytes": 31,
+      "featureReportId": 2
+    },
+    "isReference": false
+  }
+]

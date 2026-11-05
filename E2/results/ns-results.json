@@ -1,0 +1,207 @@
+{
+  "schema": "webhid-ns-minimal-plan-v1",
+  "status": "completed-all-five-minimal-conditions",
+  "origin": "http://localhost:8765",
+  "base": {
+    "name": "NS00",
+    "reusesCase": "S05",
+    "firmwareId": "E2_S05:v2",
+    "serial": "",
+    "productName": "Keychron C2 Pro V2 Non-Light",
+    "vid": 13364,
+    "pid": 1324,
+    "rawInterface": 1,
+    "usagePage": 65376,
+    "usage": 97,
+    "reportId": 0
+  },
+  "firmware": {
+    "S05": {
+      "file": "E2_S05_EMPTY_SERIAL.bin",
+      "path": "E2_S05_EMPTY_SERIAL.bin",
+      "sha256": "000195a9a40712ff748c1f36fecb7a5b9093b7000df0a23e24ce0334dbde56cb",
+      "firmwareId": "E2_S05:v2",
+      "serial": "",
+      "descriptorPresent": true,
+      "buildStatus": "existing-binary-verified"
+    },
+    "S04": {
+      "file": "E2_S04_NO_SERIAL.bin",
+      "path": "E2_S04_NO_SERIAL.bin",
+      "sha256": "e1b2868c72d5f2a772a4e5799d5a036550dc483534864caa61d925165595f475",
+      "firmwareId": "E2_S04:v2",
+      "serial": null,
+      "descriptorPresent": false,
+      "buildStatus": "existing-binary-verified"
+    }
+  },
+  "cases": [
+    {
+      "id": "NS-A",
+      "name": "연결 유지 대조군",
+      "firmware": "S05",
+      "action": "USB 연결과 페이지를 유지하고 권한·통신 측정 2회",
+      "question": "연결 유지 중 E/O/I 안정성",
+      "status": "completed",
+      "result": {
+        "runId": "293400cd-2759-4f7d-9c29-1aec82398948",
+        "sessionId": "4473f0d0-cf3f-43f4-838f-07d12c8c4990",
+        "measurementSeqs": [
+          901,
+          904
+        ],
+        "E": true,
+        "O": true,
+        "I": true,
+        "openedBefore": [
+          true,
+          true
+        ],
+        "firmwareId": "E2_S05:v2",
+        "serial": "",
+        "identityMatches": true,
+        "capabilitiesMatch": true,
+        "grantForgetDisconnectCallsInSubmittedExcerpt": 0,
+        "interpretation": "Existing authorized connection supports repeated INFO/PING; no reconnect or new open was tested."
+      }
+    },
+    {
+      "id": "NS-B",
+      "name": "케이블 재연결",
+      "firmware": "S05",
+      "action": "승인된 S05 확인 후 케이블10초 분리, 같은 포트에 재연결, 물리 재연결 완료 메모, 재승인 전 측정",
+      "question": "물리 연결 경계의 임시 승인 수명",
+      "status": "completed-reusing-prior-observation",
+      "result": {
+        "baselineSeq": 829,
+        "disconnectNoteSeq": 830,
+        "disconnectSeq": 831,
+        "postReconnectMeasurementSeq": 832,
+        "runId": "293400cd-2759-4f7d-9c29-1aec82398948",
+        "sessionId": "4473f0d0-cf3f-43f4-838f-07d12c8c4990",
+        "baselineFirmwareId": "E2_S05:v2",
+        "baselineEOI": [
+          true,
+          true,
+          true
+        ],
+        "serial": "",
+        "E": false,
+        "O": null,
+        "I": null,
+        "physicalReconnectEvidence": "User confirms this was the earlier cable-reconnection test; no separate reconnect marker in the original log.",
+        "postReconnectReauthorizationDiagnostic": "not included in this earlier excerpt",
+        "interpretation": "S05 was usable while connected; after unplug/replug, no device exposed without reauthorization. Reuse this observation; do not count as an additional new trial."
+      }
+    },
+    {
+      "id": "NS-C",
+      "name": "동일 바이너리 재플래시",
+      "firmware": "S05",
+      "action": "승인된 S05 확인 후 동일 S05 파일로 DFU 왕복, 자동 및 수동 재승인 전 측정",
+      "question": "실행 descriptor 변경이 없는 DFU 왕복의 승인 수명",
+      "status": "completed",
+      "result": {
+        "baselineSeq": 909,
+        "flashSeq": 916,
+        "readbackSeq": 917,
+        "verifiedPayloadBytes": 65468,
+        "fileSha256": "000195a9a40712ff748c1f36fecb7a5b9093b7000df0a23e24ce0334dbde56cb",
+        "sessionId": "4473f0d0-cf3f-43f4-838f-07d12c8c4990",
+        "automaticSeq": 922,
+        "manualSeq": 923,
+        "E": false,
+        "O": null,
+        "I": null,
+        "reauthorizationSeq": 924,
+        "diagnosticSeq": 928,
+        "diagnosticEOI": [
+          true,
+          true,
+          true
+        ],
+        "firmwareId": "E2_S05:v2",
+        "serial": ""
+      }
+    },
+    {
+      "id": "NS-D",
+      "name": "페이지 새로고침",
+      "firmware": "S05",
+      "action": "USB 연결 유지, 승인된 S05 확인, 페이지 새로고침, S05 선택, 메모, 재승인 전 측정",
+      "question": "페이지 실행 문맥 경계의 승인 수명",
+      "status": "completed",
+      "result": {
+        "baselineSessionId": "4473f0d0-cf3f-43f4-838f-07d12c8c4990",
+        "baselineSeq": 928,
+        "beforeRefreshNoteSeq": 930,
+        "afterRefreshSessionId": "082e98f8-5acf-4c6f-ab73-0c215973b195",
+        "afterRefreshMeasurementSeq": 7,
+        "E": true,
+        "O": true,
+        "I": true,
+        "openedBefore": false,
+        "firmwareId": "E2_S05:v2",
+        "serial": "",
+        "hidGrantCallsAfterRefresh": 0,
+        "sameRunId": "293400cd-2759-4f7d-9c29-1aec82398948",
+        "interpretation": "New page session successfully opened and communicated without reauthorization while USB connection remained in place."
+      }
+    },
+    {
+      "id": "NS-E",
+      "name": "Serial descriptor 없는 버전 비교",
+      "firmware": "S04",
+      "action": "S04 설치와 승인·정상 통신 준비 후 NS-B와 동일하게 케이블10초 분리/같은 포트 재연결/재승인 전 측정",
+      "question": "빈 문자열 S05와 descriptor 없음 S04의 재연결 동작 비교",
+      "status": "completed",
+      "preparation": {
+        "sessionId": "082e98f8-5acf-4c6f-ab73-0c215973b195",
+        "flashSeq": 21,
+        "sha256": "e1b2868c72d5f2a772a4e5799d5a036550dc483534864caa61d925165595f475",
+        "readbackSeq": 22,
+        "verifiedPayloadBytes": 65456,
+        "postInstallationMeasurementSeqs": [
+          27,
+          28
+        ],
+        "postInstallationE": false,
+        "interpretation": "S05 to S04 setup transition only; not yet the NS-E S04 reconnect trial."
+      },
+      "result": {
+        "sessionId": "082e98f8-5acf-4c6f-ab73-0c215973b195",
+        "baselineApprovalSeq": 31,
+        "baselineMeasurementSeq": 35,
+        "baselineEOI": [
+          true,
+          true,
+          true
+        ],
+        "firmwareId": "E2_S04:v2",
+        "serial": null,
+        "disconnectSeq": 36,
+        "postReconnectMeasurementSeq": 37,
+        "E": false,
+        "O": null,
+        "I": null,
+        "physicalReconnectEvidence": "User explicitly confirmed seq37 was measured after physical reconnection.",
+        "reauthorizationBeforeObservation": false,
+        "postReconnectDiagnostic": "not submitted",
+        "timingLimit": "Disconnect to measurement about6.2seconds; do not claim a controlled10second disconnection."
+      }
+    }
+  ],
+  "measurementRules": [
+    "각 동작 직전 해당 펌웨어 E/O/I=1 확인; 재승인이 필요하면 기준 준비 단계에서 수행",
+    "시험 동작 이후 먼저 재승인 없는 측정 확보; 이후 재승인 진단은 별도 메모",
+    "NS-C는 자동·수동 측정을 모두 완료한 뒤 재승인",
+    "NS-B/E는 물리적으로 다시 꽂은 사실을 메모로 남김; 승인된 connect 이벤트 유무만으로 물리 재연결 여부를 판정하지 않음",
+    "페이지 새로고침 전후에는 runId 동일·sessionId 변경을 구분; 로그 초기화/새 실험 시작 금지",
+    "각 조건은 다른 조건의 미노출 상태에서 시작하지 않음; 매번 현재 승인/통신 기준 확인",
+    "E와 O/I를 분리해 연결 점유·전송 오류를 권한 손실로 오인하지 않음"
+  ],
+  "additionalExperimentGate": "A~E 결과로 설명되지 않는 차이가 있거나 대상 브라우저/OS 비교가 필요한 경우에만 추가 후보 설계",
+  "compilation": "No new firmware required. Existing S04/S05 hashes verified. Optional build_ns.cmd selects only S04/S05 with resume; not executed by assistant.",
+  "hardwareActionsPerformedByAssistant": false,
+  "decision": "Finish this pilot. No added NS experiments needed to explain the observed boundary. New environment or contradictory result can trigger extensions."
+}

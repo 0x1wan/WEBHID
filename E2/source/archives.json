@@ -1,0 +1,74 @@
+[
+  {
+    "file": "qmk.tar.gz",
+    "commit": "39482cf9bc84ba6bb0392447610be2223b2b70bc",
+    "repository": "https://github.com/KNU-NGWS-URP/qmk_firmware_keychron",
+    "destination": ".",
+    "size": 3930292,
+    "sha256": "41dc079640d0154d5141646d82d50c69efe5794b64c14c788734b42a81e4dfbb"
+  },
+  {
+    "file": "lib-chibios.tar.gz",
+    "commit": "41e112ce20d85dd8be9362777fbf107586d1cbd2",
+    "repository": "https://github.com/Keychron/ChibiOS",
+    "destination": "lib/chibios",
+    "size": 49557872,
+    "sha256": "0c8315e5af852edaf28b3ec4827c455051271f36bae0dfb8a6612ff9b40fd300"
+  },
+  {
+    "file": "lib-chibios-contrib.tar.gz",
+    "commit": "58047eb6b31eedc320b20720fea4b8273a7dd71e",
+    "repository": "https://github.com/Keychron/ChibiOS-Contrib",
+    "destination": "lib/chibios-contrib",
+    "size": 6721014,
+    "sha256": "13f854bc949de1529079ac64e9c58f6d05e6922f82e2abc357609b449f1f4c18"
+  },
+  {
+    "file": "lib-googletest.tar.gz",
+    "commit": "e2239ee6043f73722e7aa812a459f54a28552929",
+    "repository": "https://github.com/qmk/googletest",
+    "destination": "lib/googletest",
+    "size": 893206,
+    "sha256": "90595fb78e9a7d9816fe23fbb9c2e6f8e87ef542e4f8a07b09e2eb30295e85d4"
+  },
+  {
+    "file": "lib-lufa.tar.gz",
+    "commit": "549b97320d515bfca2f95c145a67bd13be968faa",
+    "repository": "https://github.com/qmk/lufa",
+    "destination": "lib/lufa",
+    "size": 5131543,
+    "sha256": "b774f5675172d6a195df8459df1f439fe90333a1431b8e1bde92b1a62a3b6aaf"
+  },
+  {
+    "file": "lib-lvgl.tar.gz",
+    "commit": "e19410f8f8a256609da72cff549598e0df6fa4cf",
+    "repository": "https://github.com/qmk/lvgl.git",
+    "destination": "lib/lvgl",
+    "size": 25063827,
+    "sha256": "914d220e12384c79de8463075dccd832fbf84cfd9f6a73621bb0b539c62d373f"
+  },
+  {
+    "file": "lib-pico-sdk.tar.gz",
+    "commit": "d0c5cac430cc955b65efa0e899748853d9a80928",
+    "repository": "https://github.com/qmk/pico-sdk.git",
+    "destination": "lib/pico-sdk",
+    "size": 1024647,
+    "sha256": "96f85eb51cbcf00193601c2137544cdca4ae2b7ad121b6b86054ec8a6b7c56f4"
+  },
+  {
+    "file": "lib-printf.tar.gz",
+    "commit": "c2e3b4e10d281e7f0f694d3ecbd9f320977288cc",
+    "repository": "https://github.com/qmk/printf",
+    "destination": "lib/printf",
+    "size": 174139,
+    "sha256": "49077f2c295ad0ebdf3f20bd1129655de75bb8751a64aa0beeee7241b0f58a8c"
+  },
+  {
+    "file": "lib-vusb.tar.gz",
+    "commit": "819dbc1e5d5926b17e27e00ca6d3d2988adae04e",
+    "repository": "https://github.com/qmk/v-usb",
+    "destination": "lib/vusb",
+    "size": 321295,
+    "sha256": "24fde8d85d74f6761715a94722d5589100a8b2aaa9df1e8327481130cdcc9901"
+  }
+]

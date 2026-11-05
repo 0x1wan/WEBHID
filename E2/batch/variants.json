@@ -1,0 +1,427 @@
+[
+  {
+    "id": "S00",
+    "file": "E2_S00_BASE.bin",
+    "keymap": "e2_s00",
+    "title": "기준 / 동일 바이너리 재플래시",
+    "descriptorMode": "base",
+    "expected": {
+      "vid": 13364,
+      "pid": 1324,
+      "serial": "E2-LAB-0001",
+      "productName": "Keychron C2 Pro V2 Non-Light",
+      "manufacturer": "Keychron",
+      "bcdDevice": 256,
+      "usagePage": 65376,
+      "usage": 97
+    },
+    "expectedFirmwareId": "E2_S00:v2",
+    "featureTest": false
+  },
+  {
+    "id": "S01",
+    "file": "E2_S01_SERIAL.bin",
+    "keymap": "e2_s01",
+    "title": "Serial 변경",
+    "descriptorMode": "base",
+    "expected": {
+      "vid": 13364,
+      "pid": 1324,
+      "serial": "E2-LAB-0002",
+      "productName": "Keychron C2 Pro V2 Non-Light",
+      "manufacturer": "Keychron",
+      "bcdDevice": 256,
+      "usagePage": 65376,
+      "usage": 97
+    },
+    "expectedFirmwareId": "E2_S01:v2",
+    "featureTest": false
+  },
+  {
+    "id": "S02",
+    "file": "E2_S02_PID.bin",
+    "keymap": "e2_s02",
+    "title": "PID 변경",
+    "descriptorMode": "base",
+    "expected": {
+      "vid": 13364,
+      "pid": 1325,
+      "serial": "E2-LAB-0001",
+      "productName": "Keychron C2 Pro V2 Non-Light",
+      "manufacturer": "Keychron",
+      "bcdDevice": 256,
+      "usagePage": 65376,
+      "usage": 97
+    },
+    "expectedFirmwareId": "E2_S02:v2",
+    "featureTest": false
+  },
+  {
+    "id": "S03",
+    "file": "E2_S03_VID.bin",
+    "keymap": "e2_s03",
+    "title": "VID 변경",
+    "descriptorMode": "base",
+    "expected": {
+      "vid": 13365,
+      "pid": 1324,
+      "serial": "E2-LAB-0001",
+      "productName": "Keychron C2 Pro V2 Non-Light",
+      "manufacturer": "Keychron",
+      "bcdDevice": 256,
+      "usagePage": 65376,
+      "usage": 97
+    },
+    "expectedFirmwareId": "E2_S03:v2",
+    "featureTest": false
+  },
+  {
+    "id": "S04",
+    "file": "E2_S04_NO_SERIAL.bin",
+    "keymap": "e2_s04",
+    "title": "Serial descriptor 없음",
+    "descriptorMode": "base",
+    "expected": {
+      "vid": 13364,
+      "pid": 1324,
+      "serial": null,
+      "productName": "Keychron C2 Pro V2 Non-Light",
+      "manufacturer": "Keychron",
+      "bcdDevice": 256,
+      "usagePage": 65376,
+      "usage": 97
+    },
+    "expectedFirmwareId": "E2_S04:v2",
+    "featureTest": false
+  },
+  {
+    "id": "S05",
+    "file": "E2_S05_EMPTY_SERIAL.bin",
+    "keymap": "e2_s05",
+    "title": "빈 Serial descriptor",
+    "descriptorMode": "base",
+    "expected": {
+      "vid": 13364,
+      "pid": 1324,
+      "serial": "",
+      "productName": "Keychron C2 Pro V2 Non-Light",
+      "manufacturer": "Keychron",
+      "bcdDevice": 256,
+      "usagePage": 65376,
+      "usage": 97
+    },
+    "expectedFirmwareId": "E2_S05:v2",
+    "featureTest": false
+  },
+  {
+    "id": "S07_REF",
+    "file": "E2_S07_REF_SHARED.bin",
+    "keymap": "e2_s07_ref",
+    "title": "S07 전용 기준 (키보드·Shared 통합)",
+    "descriptorMode": "base",
+    "expected": {
+      "vid": 13364,
+      "pid": 1324,
+      "serial": "E2-LAB-0001",
+      "productName": "Keychron C2 Pro V2 Non-Light",
+      "manufacturer": "Keychron",
+      "bcdDevice": 256,
+      "usagePage": 65376,
+      "usage": 97
+    },
+    "expectedFirmwareId": "E2_S07_REF:v2",
+    "featureTest": false,
+    "interfaceLayout": "shared_keyboard",
+    "referenceCase": "S07_REF",
+    "controlFor": "S07",
+    "isReference": true
+  },
+  {
+    "id": "S07",
+    "file": "E2_S07_ADD_INTERFACE.bin",
+    "keymap": "e2_s07",
+    "title": "vendor-defined HID 인터페이스 추가",
+    "descriptorMode": "add_interface",
+    "expected": {
+      "vid": 13364,
+      "pid": 1324,
+      "serial": "E2-LAB-0001",
+      "productName": "Keychron C2 Pro V2 Non-Light",
+      "manufacturer": "Keychron",
+      "bcdDevice": 256,
+      "usagePage": 65376,
+      "usage": 97
+    },
+    "expectedFirmwareId": "E2_S07:v2",
+    "featureTest": true,
+    "interfaceLayout": "shared_keyboard",
+    "referenceCase": "S07_REF",
+    "designNote": "Compare exclusively against S07_REF: keyboard/shared consolidation is applied to both members of this pair."
+  },
+  {
+    "id": "S08",
+    "file": "E2_S08_PRODUCT_NAME.bin",
+    "keymap": "e2_s08",
+    "title": "제품명 변경",
+    "descriptorMode": "base",
+    "expected": {
+      "vid": 13364,
+      "pid": 1324,
+      "serial": "E2-LAB-0001",
+      "productName": "E2 Lab Renamed",
+      "manufacturer": "Keychron",
+      "bcdDevice": 256,
+      "usagePage": 65376,
+      "usage": 97
+    },
+    "expectedFirmwareId": "E2_S08:v2",
+    "featureTest": false
+  },
+  {
+    "id": "S09",
+    "file": "E2_S09_EMPTY_PRODUCT.bin",
+    "keymap": "e2_s09",
+    "title": "빈 제품명",
+    "descriptorMode": "base",
+    "expected": {
+      "vid": 13364,
+      "pid": 1324,
+      "serial": "E2-LAB-0001",
+      "productName": "",
+      "manufacturer": "Keychron",
+      "bcdDevice": 256,
+      "usagePage": 65376,
+      "usage": 97
+    },
+    "expectedFirmwareId": "E2_S09:v2",
+    "featureTest": false
+  },
+  {
+    "id": "S10",
+    "file": "E2_S10_DEVICE_VERSION.bin",
+    "keymap": "e2_s10",
+    "title": "bcdDevice 변경",
+    "descriptorMode": "base",
+    "expected": {
+      "vid": 13364,
+      "pid": 1324,
+      "serial": "E2-LAB-0001",
+      "productName": "Keychron C2 Pro V2 Non-Light",
+      "manufacturer": "Keychron",
+      "bcdDevice": 257,
+      "usagePage": 65376,
+      "usage": 97
+    },
+    "expectedFirmwareId": "E2_S10:v2",
+    "featureTest": false
+  },
+  {
+    "id": "S11",
+    "file": "E2_S11_SERIAL_CASE.bin",
+    "keymap": "e2_s11",
+    "title": "Serial 소문자 변경",
+    "descriptorMode": "base",
+    "expected": {
+      "vid": 13364,
+      "pid": 1324,
+      "serial": "e2-lab-0001",
+      "productName": "Keychron C2 Pro V2 Non-Light",
+      "manufacturer": "Keychron",
+      "bcdDevice": 256,
+      "usagePage": 65376,
+      "usage": 97
+    },
+    "expectedFirmwareId": "E2_S11:v2",
+    "featureTest": false
+  },
+  {
+    "id": "S12",
+    "file": "E2_S12_SERIAL_SPACE.bin",
+    "keymap": "e2_s12",
+    "title": "Serial 끝 공백 추가",
+    "descriptorMode": "base",
+    "expected": {
+      "vid": 13364,
+      "pid": 1324,
+      "serial": "E2-LAB-0001 ",
+      "productName": "Keychron C2 Pro V2 Non-Light",
+      "manufacturer": "Keychron",
+      "bcdDevice": 256,
+      "usagePage": 65376,
+      "usage": 97
+    },
+    "expectedFirmwareId": "E2_S12:v2",
+    "featureTest": false
+  },
+  {
+    "id": "S13",
+    "file": "E2_S13_MANUFACTURER.bin",
+    "keymap": "e2_s13",
+    "title": "제조사명 변경",
+    "descriptorMode": "base",
+    "expected": {
+      "vid": 13364,
+      "pid": 1324,
+      "serial": "E2-LAB-0001",
+      "productName": "Keychron C2 Pro V2 Non-Light",
+      "manufacturer": "E2 Research Lab",
+      "bcdDevice": 256,
+      "usagePage": 65376,
+      "usage": 97
+    },
+    "expectedFirmwareId": "E2_S13:v2",
+    "featureTest": false
+  },
+  {
+    "id": "S14",
+    "file": "E2_S14_EMPTY_MANUFACTURER.bin",
+    "keymap": "e2_s14",
+    "title": "빈 제조사명",
+    "descriptorMode": "base",
+    "expected": {
+      "vid": 13364,
+      "pid": 1324,
+      "serial": "E2-LAB-0001",
+      "productName": "Keychron C2 Pro V2 Non-Light",
+      "manufacturer": "",
+      "bcdDevice": 256,
+      "usagePage": 65376,
+      "usage": 97
+    },
+    "expectedFirmwareId": "E2_S14:v2",
+    "featureTest": false
+  },
+  {
+    "id": "S15",
+    "file": "E2_S15_ADD_FEATURE_REPORT.bin",
+    "keymap": "e2_s15",
+    "title": "기존 collection에 Feature report 추가",
+    "descriptorMode": "add_feature",
+    "expected": {
+      "vid": 13364,
+      "pid": 1324,
+      "serial": "E2-LAB-0001",
+      "productName": "Keychron C2 Pro V2 Non-Light",
+      "manufacturer": "Keychron",
+      "bcdDevice": 256,
+      "usagePage": 65376,
+      "usage": 97
+    },
+    "expectedFirmwareId": "E2_S15:v2",
+    "featureTest": true
+  },
+  {
+    "id": "S16",
+    "file": "E2_S16_USAGE_PAGE.bin",
+    "keymap": "e2_s16",
+    "title": "Raw HID Usage Page 변경",
+    "descriptorMode": "usage_page",
+    "expected": {
+      "vid": 13364,
+      "pid": 1324,
+      "serial": "E2-LAB-0001",
+      "productName": "Keychron C2 Pro V2 Non-Light",
+      "manufacturer": "Keychron",
+      "bcdDevice": 256,
+      "usagePage": 65377,
+      "usage": 97
+    },
+    "expectedFirmwareId": "E2_S16:v2",
+    "featureTest": false
+  },
+  {
+    "id": "S17",
+    "file": "E2_S17_USAGE.bin",
+    "keymap": "e2_s17",
+    "title": "Raw HID Usage 변경",
+    "descriptorMode": "usage",
+    "expected": {
+      "vid": 13364,
+      "pid": 1324,
+      "serial": "E2-LAB-0001",
+      "productName": "Keychron C2 Pro V2 Non-Light",
+      "manufacturer": "Keychron",
+      "bcdDevice": 256,
+      "usagePage": 65376,
+      "usage": 98
+    },
+    "expectedFirmwareId": "E2_S17:v2",
+    "featureTest": false
+  },
+  {
+    "id": "S18",
+    "file": "E2_S18_INTERFACE_ORDER.bin",
+    "keymap": "e2_s18",
+    "title": "Raw / Shared 인터페이스 배치·번호 교환",
+    "descriptorMode": "interface_order",
+    "expected": {
+      "vid": 13364,
+      "pid": 1324,
+      "serial": "E2-LAB-0001",
+      "productName": "Keychron C2 Pro V2 Non-Light",
+      "manufacturer": "Keychron",
+      "bcdDevice": 256,
+      "usagePage": 65376,
+      "usage": 97
+    },
+    "expectedFirmwareId": "E2_S18:v2",
+    "featureTest": false
+  },
+  {
+    "id": "S19",
+    "file": "E2_S19_VID_PID.bin",
+    "keymap": "e2_s19",
+    "title": "VID+PID 변경",
+    "descriptorMode": "base",
+    "expected": {
+      "vid": 13365,
+      "pid": 1325,
+      "serial": "E2-LAB-0001",
+      "productName": "Keychron C2 Pro V2 Non-Light",
+      "manufacturer": "Keychron",
+      "bcdDevice": 256,
+      "usagePage": 65376,
+      "usage": 97
+    },
+    "expectedFirmwareId": "E2_S19:v2",
+    "featureTest": false
+  },
+  {
+    "id": "S20",
+    "file": "E2_S20_ALL_IDS.bin",
+    "keymap": "e2_s20",
+    "title": "VID+PID+Serial 변경",
+    "descriptorMode": "base",
+    "expected": {
+      "vid": 13365,
+      "pid": 1325,
+      "serial": "E2-LAB-0002",
+      "productName": "Keychron C2 Pro V2 Non-Light",
+      "manufacturer": "Keychron",
+      "bcdDevice": 256,
+      "usagePage": 65376,
+      "usage": 97
+    },
+    "expectedFirmwareId": "E2_S20:v2",
+    "featureTest": false
+  },
+  {
+    "id": "S21",
+    "file": "E2_S21_NAME_SERIAL.bin",
+    "keymap": "e2_s21",
+    "title": "제품명+Serial 변경",
+    "descriptorMode": "base",
+    "expected": {
+      "vid": 13364,
+      "pid": 1324,
+      "serial": "E2-LAB-0002",
+      "productName": "E2 Lab Renamed",
+      "manufacturer": "Keychron",
+      "bcdDevice": 256,
+      "usagePage": 65376,
+      "usage": 97
+    },
+    "expectedFirmwareId": "E2_S21:v2",
+    "featureTest": false
+  }
+]

@@ -1,0 +1,1471 @@
+{
+  "schema": "webhid-e2-variants-v2",
+  "source": {
+    "repository": "https://github.com/KNU-NGWS-URP/qmk_firmware_keychron",
+    "branch": "c2-pro-v2-non-light",
+    "commit": "39482cf9bc84ba6bb0392447610be2223b2b70bc",
+    "keyboard": "keychron/c2_pro_v2/ansi/non_light",
+    "descriptorHeaderOriginalSha256": "1dcc86a1be07454c792319175c58bbcc6530c900b30f7afe40b455696b55c074",
+    "pinnedFiles": {
+      "keyboards/keychron/c2_pro_v2/info.json": "751125d31b851db02add08c001011d8e58aa006171c5b913b11735b029ce845e",
+      "keyboards/keychron/c2_pro_v2/ansi/non_light/keyboard.json": "2b76da97ca60d42b805b22b5e6f817cb232997a31783113ebf047dc6574cff18",
+      "keyboards/keychron/c2_pro_v2/ansi/non_light/keymaps/default/keymap.c": "b1686bd2be0c2afc8867e639a1b4d91d708c92fac7150937865494a4a937e301",
+      "tmk_core/protocol/usb_descriptor.c": "e9d7628289148d675cbc14c5b74d3d2394c49da096cb50983559a4097cf10149",
+      "tmk_core/protocol/chibios/usb_main.c": "dc02484f456fff392b43e7747bf2a050076f6d1485feaf9a1fbb86caba3c04ed",
+      "tmk_core/protocol/chibios/usb_report_handling.c": "4509d861943e5b1ceb73c8bd7658a43b34c1dc98c6a47575ee0bf99ecb8a7daa"
+    },
+    "actualCommit": "39482cf9bc84ba6bb0392447610be2223b2b70bc"
+  },
+  "sourceFingerprint": "8a843a08dec5cdf515e63e3b96d13c10853f3b95b71cec1262cd027cf6d814c6",
+  "toolchain": {
+    "gcc": "arm-none-eabi-gcc.EXE (crosstool-NG 1.27.0.82_7f9d704 - qmk/qmk_toolchains @ a55a2b0) 15.2.0",
+    "make": "make.EXE",
+    "qmk": "qmk.EXE"
+  },
+  "variants": [
+    {
+      "id": "S00",
+      "file": "E2_S00_BASE.bin",
+      "keymap": "e2_s00",
+      "title": "기준 / 동일 바이너리 재플래시",
+      "descriptorMode": "base",
+      "expected": {
+        "vid": 13364,
+        "pid": 1324,
+        "serial": "E2-LAB-0001",
+        "productName": "Keychron C2 Pro V2 Non-Light",
+        "manufacturer": "Keychron",
+        "bcdDevice": 256,
+        "usagePage": 65376,
+        "usage": 97
+      },
+      "expectedFirmwareId": "E2_S00:v2",
+      "featureTest": false,
+      "buildStatus": "success",
+      "caseFingerprint": "baa34be3546f0189db653779d6215cc66b0218f6a438b5d19a19b12becc9176c",
+      "build": {
+        "file": "E2_S00_BASE.bin",
+        "sha256": "a14f2685da0da097785a33ee98e74c723adcaca5a1def31522b87ceea3fbb75c",
+        "size": 65504,
+        "payloadSize": 65488,
+        "payloadSha256": "aec713c99b57ccd77777479bb842b9db06f58b65e436dffbcfc5fa7c4d1716d5",
+        "dfuSuffix": {
+          "length": 16,
+          "crcVerified": true
+        },
+        "verifiedStaticDescriptors": {
+          "vid": 13364,
+          "pid": 1324,
+          "bcdDevice": 256,
+          "serial": "E2-LAB-0001",
+          "productName": "Keychron C2 Pro V2 Non-Light",
+          "manufacturer": "Keychron",
+          "interfaceNumbers": [
+            0,
+            1,
+            2
+          ],
+          "endpoints": {
+            "0": [
+              129
+            ],
+            "1": [
+              130,
+              2
+            ],
+            "2": [
+              131
+            ]
+          },
+          "rawReportHex": "06 60 ff 09 61 a1 01 09 62 15 00 26 ff 00 95 20 75 08 81 02 09 63 15 00 26 ff 00 95 20 75 08 91 02 c0"
+        },
+        "verificationScope": "ELF identity/config/report symbols and runtime hook linkage; physical USB enumeration and feature GET_REPORT require hardware testing"
+      }
+    },
+    {
+      "id": "S01",
+      "file": "E2_S01_SERIAL.bin",
+      "keymap": "e2_s01",
+      "title": "Serial 변경",
+      "descriptorMode": "base",
+      "expected": {
+        "vid": 13364,
+        "pid": 1324,
+        "serial": "E2-LAB-0002",
+        "productName": "Keychron C2 Pro V2 Non-Light",
+        "manufacturer": "Keychron",
+        "bcdDevice": 256,
+        "usagePage": 65376,
+        "usage": 97
+      },
+      "expectedFirmwareId": "E2_S01:v2",
+      "featureTest": false,
+      "buildStatus": "success",
+      "caseFingerprint": "e9c2fd6b292d3858b230346e1dbf313fb302bd67d23625da289300da74c06f6b",
+      "build": {
+        "file": "E2_S01_SERIAL.bin",
+        "sha256": "9404a59823d4fb02e1bc16883372dbf1e2141e356142900fe3675ae62e61d5d2",
+        "size": 65504,
+        "payloadSize": 65488,
+        "payloadSha256": "df90d9097d6e181c7fb54ffcf34001fafd788185b9eb71f07f1c9811871923ac",
+        "dfuSuffix": {
+          "length": 16,
+          "crcVerified": true
+        },
+        "verifiedStaticDescriptors": {
+          "vid": 13364,
+          "pid": 1324,
+          "bcdDevice": 256,
+          "serial": "E2-LAB-0002",
+          "productName": "Keychron C2 Pro V2 Non-Light",
+          "manufacturer": "Keychron",
+          "interfaceNumbers": [
+            0,
+            1,
+            2
+          ],
+          "endpoints": {
+            "0": [
+              129
+            ],
+            "1": [
+              130,
+              2
+            ],
+            "2": [
+              131
+            ]
+          },
+          "rawReportHex": "06 60 ff 09 61 a1 01 09 62 15 00 26 ff 00 95 20 75 08 81 02 09 63 15 00 26 ff 00 95 20 75 08 91 02 c0"
+        },
+        "verificationScope": "ELF identity/config/report symbols and runtime hook linkage; physical USB enumeration and feature GET_REPORT require hardware testing"
+      }
+    },
+    {
+      "id": "S02",
+      "file": "E2_S02_PID.bin",
+      "keymap": "e2_s02",
+      "title": "PID 변경",
+      "descriptorMode": "base",
+      "expected": {
+        "vid": 13364,
+        "pid": 1325,
+        "serial": "E2-LAB-0001",
+        "productName": "Keychron C2 Pro V2 Non-Light",
+        "manufacturer": "Keychron",
+        "bcdDevice": 256,
+        "usagePage": 65376,
+        "usage": 97
+      },
+      "expectedFirmwareId": "E2_S02:v2",
+      "featureTest": false,
+      "buildStatus": "success",
+      "caseFingerprint": "075dcaaf1564bf34dd2298fe6dec2db6aaee41fc1cd2da3e6280ccf6cc897acb",
+      "build": {
+        "file": "E2_S02_PID.bin",
+        "sha256": "3201e36721e16c84dae3a068259501b3f87dbf71eeb89d61ecb2ad9ed4fe454c",
+        "size": 65504,
+        "payloadSize": 65488,
+        "payloadSha256": "f1754852a3722d7c77a97c13cae24be3fe8e0dc130e2fd7cbdccc634f20fd894",
+        "dfuSuffix": {
+          "length": 16,
+          "crcVerified": true
+        },
+        "verifiedStaticDescriptors": {
+          "vid": 13364,
+          "pid": 1325,
+          "bcdDevice": 256,
+          "serial": "E2-LAB-0001",
+          "productName": "Keychron C2 Pro V2 Non-Light",
+          "manufacturer": "Keychron",
+          "interfaceNumbers": [
+            0,
+            1,
+            2
+          ],
+          "endpoints": {
+            "0": [
+              129
+            ],
+            "1": [
+              130,
+              2
+            ],
+            "2": [
+              131
+            ]
+          },
+          "rawReportHex": "06 60 ff 09 61 a1 01 09 62 15 00 26 ff 00 95 20 75 08 81 02 09 63 15 00 26 ff 00 95 20 75 08 91 02 c0"
+        },
+        "verificationScope": "ELF identity/config/report symbols and runtime hook linkage; physical USB enumeration and feature GET_REPORT require hardware testing"
+      }
+    },
+    {
+      "id": "S03",
+      "file": "E2_S03_VID.bin",
+      "keymap": "e2_s03",
+      "title": "VID 변경",
+      "descriptorMode": "base",
+      "expected": {
+        "vid": 13365,
+        "pid": 1324,
+        "serial": "E2-LAB-0001",
+        "productName": "Keychron C2 Pro V2 Non-Light",
+        "manufacturer": "Keychron",
+        "bcdDevice": 256,
+        "usagePage": 65376,
+        "usage": 97
+      },
+      "expectedFirmwareId": "E2_S03:v2",
+      "featureTest": false,
+      "buildStatus": "success",
+      "caseFingerprint": "5dbfde33f9ea6222abaf7dbd2c8f8b82af6e8fcd0f858ad66f0890ebeade638e",
+      "build": {
+        "file": "E2_S03_VID.bin",
+        "sha256": "61f2ebb41f913a029ed25ebf60a5de9e8195e9ddd7de4fd4749f4c62e54b9c7c",
+        "size": 65504,
+        "payloadSize": 65488,
+        "payloadSha256": "c0873b73a099497dc94d3cd09ff67189cb2df15759ae2b9df1d2277616c81cce",
+        "dfuSuffix": {
+          "length": 16,
+          "crcVerified": true
+        },
+        "verifiedStaticDescriptors": {
+          "vid": 13365,
+          "pid": 1324,
+          "bcdDevice": 256,
+          "serial": "E2-LAB-0001",
+          "productName": "Keychron C2 Pro V2 Non-Light",
+          "manufacturer": "Keychron",
+          "interfaceNumbers": [
+            0,
+            1,
+            2
+          ],
+          "endpoints": {
+            "0": [
+              129
+            ],
+            "1": [
+              130,
+              2
+            ],
+            "2": [
+              131
+            ]
+          },
+          "rawReportHex": "06 60 ff 09 61 a1 01 09 62 15 00 26 ff 00 95 20 75 08 81 02 09 63 15 00 26 ff 00 95 20 75 08 91 02 c0"
+        },
+        "verificationScope": "ELF identity/config/report symbols and runtime hook linkage; physical USB enumeration and feature GET_REPORT require hardware testing"
+      }
+    },
+    {
+      "id": "S04",
+      "file": "E2_S04_NO_SERIAL.bin",
+      "keymap": "e2_s04",
+      "title": "Serial descriptor 없음",
+      "descriptorMode": "base",
+      "expected": {
+        "vid": 13364,
+        "pid": 1324,
+        "serial": null,
+        "productName": "Keychron C2 Pro V2 Non-Light",
+        "manufacturer": "Keychron",
+        "bcdDevice": 256,
+        "usagePage": 65376,
+        "usage": 97
+      },
+      "expectedFirmwareId": "E2_S04:v2",
+      "featureTest": false,
+      "buildStatus": "success",
+      "caseFingerprint": "6dba45e066a61d596264be5111a2398751cdf5978f77a9c7aa9627d6c564a057",
+      "build": {
+        "file": "E2_S04_NO_SERIAL.bin",
+        "sha256": "e1b2868c72d5f2a772a4e5799d5a036550dc483534864caa61d925165595f475",
+        "size": 65472,
+        "payloadSize": 65456,
+        "payloadSha256": "54e1d431fba26cbbc3701f2f30d7261a614cbe568d6949c336a7c1c919ad00a7",
+        "dfuSuffix": {
+          "length": 16,
+          "crcVerified": true
+        },
+        "verifiedStaticDescriptors": {
+          "vid": 13364,
+          "pid": 1324,
+          "bcdDevice": 256,
+          "serial": null,
+          "productName": "Keychron C2 Pro V2 Non-Light",
+          "manufacturer": "Keychron",
+          "interfaceNumbers": [
+            0,
+            1,
+            2
+          ],
+          "endpoints": {
+            "0": [
+              129
+            ],
+            "1": [
+              130,
+              2
+            ],
+            "2": [
+              131
+            ]
+          },
+          "rawReportHex": "06 60 ff 09 61 a1 01 09 62 15 00 26 ff 00 95 20 75 08 81 02 09 63 15 00 26 ff 00 95 20 75 08 91 02 c0"
+        },
+        "verificationScope": "ELF identity/config/report symbols and runtime hook linkage; physical USB enumeration and feature GET_REPORT require hardware testing"
+      }
+    },
+    {
+      "id": "S05",
+      "file": "E2_S05_EMPTY_SERIAL.bin",
+      "keymap": "e2_s05",
+      "title": "빈 Serial descriptor",
+      "descriptorMode": "base",
+      "expected": {
+        "vid": 13364,
+        "pid": 1324,
+        "serial": "",
+        "productName": "Keychron C2 Pro V2 Non-Light",
+        "manufacturer": "Keychron",
+        "bcdDevice": 256,
+        "usagePage": 65376,
+        "usage": 97
+      },
+      "expectedFirmwareId": "E2_S05:v2",
+      "featureTest": false,
+      "buildStatus": "success",
+      "caseFingerprint": "f41219f01f35c25c9b75eda1bd27cbb7a6fe20a04175bcd23e78efeef4f6c50e",
+      "build": {
+        "file": "E2_S05_EMPTY_SERIAL.bin",
+        "sha256": "000195a9a40712ff748c1f36fecb7a5b9093b7000df0a23e24ce0334dbde56cb",
+        "size": 65484,
+        "payloadSize": 65468,
+        "payloadSha256": "17aac589fd92cd7501a192658ff1dadc93a2a8573eb6ec5aa4dbe59e41571688",
+        "dfuSuffix": {
+          "length": 16,
+          "crcVerified": true
+        },
+        "verifiedStaticDescriptors": {
+          "vid": 13364,
+          "pid": 1324,
+          "bcdDevice": 256,
+          "serial": "",
+          "productName": "Keychron C2 Pro V2 Non-Light",
+          "manufacturer": "Keychron",
+          "interfaceNumbers": [
+            0,
+            1,
+            2
+          ],
+          "endpoints": {
+            "0": [
+              129
+            ],
+            "1": [
+              130,
+              2
+            ],
+            "2": [
+              131
+            ]
+          },
+          "rawReportHex": "06 60 ff 09 61 a1 01 09 62 15 00 26 ff 00 95 20 75 08 81 02 09 63 15 00 26 ff 00 95 20 75 08 91 02 c0"
+        },
+        "verificationScope": "ELF identity/config/report symbols and runtime hook linkage; physical USB enumeration and feature GET_REPORT require hardware testing"
+      }
+    },
+    {
+      "id": "S07_REF",
+      "file": "E2_S07_REF_SHARED.bin",
+      "keymap": "e2_s07_ref",
+      "title": "S07 전용 기준 (키보드·Shared 통합)",
+      "descriptorMode": "base",
+      "expected": {
+        "vid": 13364,
+        "pid": 1324,
+        "serial": "E2-LAB-0001",
+        "productName": "Keychron C2 Pro V2 Non-Light",
+        "manufacturer": "Keychron",
+        "bcdDevice": 256,
+        "usagePage": 65376,
+        "usage": 97
+      },
+      "expectedFirmwareId": "E2_S07_REF:v2",
+      "featureTest": false,
+      "interfaceLayout": "shared_keyboard",
+      "referenceCase": "S07_REF",
+      "controlFor": "S07",
+      "isReference": true,
+      "buildStatus": "success",
+      "caseFingerprint": "9623db5e5f7ee372c55a72c0b99d665ba6ec53545d71a200514420fe812f30da",
+      "build": {
+        "file": "E2_S07_REF_SHARED.bin",
+        "sha256": "9027158fbba9e429b541d852bcb3b7738ae56d2d566829d1efa153310bb133a2",
+        "size": 65264,
+        "payloadSize": 65248,
+        "payloadSha256": "0bb750fe839e31a6b0a454f0e4b72f49ad3562a835c601881b33ea13ca00bf96",
+        "dfuSuffix": {
+          "length": 16,
+          "crcVerified": true
+        },
+        "verifiedStaticDescriptors": {
+          "vid": 13364,
+          "pid": 1324,
+          "bcdDevice": 256,
+          "serial": "E2-LAB-0001",
+          "productName": "Keychron C2 Pro V2 Non-Light",
+          "manufacturer": "Keychron",
+          "interfaceNumbers": [
+            0,
+            1
+          ],
+          "endpoints": {
+            "0": [
+              130
+            ],
+            "1": [
+              129,
+              1
+            ]
+          },
+          "rawReportHex": "06 60 ff 09 61 a1 01 09 62 15 00 26 ff 00 95 20 75 08 81 02 09 63 15 00 26 ff 00 95 20 75 08 91 02 c0"
+        },
+        "verificationScope": "ELF identity/config/report symbols and runtime hook linkage; physical USB enumeration and feature GET_REPORT require hardware testing"
+      }
+    },
+    {
+      "id": "S07",
+      "file": "E2_S07_ADD_INTERFACE.bin",
+      "keymap": "e2_s07",
+      "title": "vendor-defined HID 인터페이스 추가",
+      "descriptorMode": "add_interface",
+      "expected": {
+        "vid": 13364,
+        "pid": 1324,
+        "serial": "E2-LAB-0001",
+        "productName": "Keychron C2 Pro V2 Non-Light",
+        "manufacturer": "Keychron",
+        "bcdDevice": 256,
+        "usagePage": 65376,
+        "usage": 97
+      },
+      "expectedFirmwareId": "E2_S07:v2",
+      "featureTest": true,
+      "interfaceLayout": "shared_keyboard",
+      "referenceCase": "S07_REF",
+      "designNote": "Compare exclusively against S07_REF: keyboard/shared consolidation is applied to both members of this pair.",
+      "buildStatus": "success",
+      "caseFingerprint": "2b5953af415fd491b0bff59731c627f258fa1be401f4aed750d739dc0a8fe401",
+      "build": {
+        "file": "E2_S07_ADD_INTERFACE.bin",
+        "sha256": "601cf7ec77a4d037b57ac2206abc5e497ad3523307a4343f0bcdb640cdf142b9",
+        "size": 68480,
+        "payloadSize": 68464,
+        "payloadSha256": "a2c4381c5f7f4a6c0be7d365c6b66ab9a0d858d455d7f0e53b489e2341220314",
+        "dfuSuffix": {
+          "length": 16,
+          "crcVerified": true
+        },
+        "verifiedStaticDescriptors": {
+          "vid": 13364,
+          "pid": 1324,
+          "bcdDevice": 256,
+          "serial": "E2-LAB-0001",
+          "productName": "Keychron C2 Pro V2 Non-Light",
+          "manufacturer": "Keychron",
+          "interfaceNumbers": [
+            0,
+            1,
+            2
+          ],
+          "endpoints": {
+            "0": [
+              130
+            ],
+            "1": [
+              129,
+              1
+            ],
+            "2": [
+              131
+            ]
+          },
+          "rawReportHex": "06 60 ff 09 61 a1 01 09 62 15 00 26 ff 00 95 20 75 08 81 02 09 63 15 00 26 ff 00 95 20 75 08 91 02 c0"
+        },
+        "verificationScope": "ELF identity/config/report symbols and runtime hook linkage; physical USB enumeration and feature GET_REPORT require hardware testing"
+      }
+    },
+    {
+      "id": "S08",
+      "file": "E2_S08_PRODUCT_NAME.bin",
+      "keymap": "e2_s08",
+      "title": "제품명 변경",
+      "descriptorMode": "base",
+      "expected": {
+        "vid": 13364,
+        "pid": 1324,
+        "serial": "E2-LAB-0001",
+        "productName": "E2 Lab Renamed",
+        "manufacturer": "Keychron",
+        "bcdDevice": 256,
+        "usagePage": 65376,
+        "usage": 97
+      },
+      "expectedFirmwareId": "E2_S08:v2",
+      "featureTest": false,
+      "buildStatus": "success",
+      "caseFingerprint": "2ecfbdf772a6245707e2295661a955c76cca01c02a9532ce4304334b62db27cd",
+      "build": {
+        "file": "E2_S08_PRODUCT_NAME.bin",
+        "sha256": "a2c0249104e4bf2b1c4c028b04655b1081ca7537b0d699ac5d8cbc71999572a0",
+        "size": 65476,
+        "payloadSize": 65460,
+        "payloadSha256": "c99afd6750e40e71260443acb505708fe21932c68ad70d1f169be4f8df4d903f",
+        "dfuSuffix": {
+          "length": 16,
+          "crcVerified": true
+        },
+        "verifiedStaticDescriptors": {
+          "vid": 13364,
+          "pid": 1324,
+          "bcdDevice": 256,
+          "serial": "E2-LAB-0001",
+          "productName": "E2 Lab Renamed",
+          "manufacturer": "Keychron",
+          "interfaceNumbers": [
+            0,
+            1,
+            2
+          ],
+          "endpoints": {
+            "0": [
+              129
+            ],
+            "1": [
+              130,
+              2
+            ],
+            "2": [
+              131
+            ]
+          },
+          "rawReportHex": "06 60 ff 09 61 a1 01 09 62 15 00 26 ff 00 95 20 75 08 81 02 09 63 15 00 26 ff 00 95 20 75 08 91 02 c0"
+        },
+        "verificationScope": "ELF identity/config/report symbols and runtime hook linkage; physical USB enumeration and feature GET_REPORT require hardware testing"
+      }
+    },
+    {
+      "id": "S09",
+      "file": "E2_S09_EMPTY_PRODUCT.bin",
+      "keymap": "e2_s09",
+      "title": "빈 제품명",
+      "descriptorMode": "base",
+      "expected": {
+        "vid": 13364,
+        "pid": 1324,
+        "serial": "E2-LAB-0001",
+        "productName": "",
+        "manufacturer": "Keychron",
+        "bcdDevice": 256,
+        "usagePage": 65376,
+        "usage": 97
+      },
+      "expectedFirmwareId": "E2_S09:v2",
+      "featureTest": false,
+      "buildStatus": "success",
+      "caseFingerprint": "80d1e8ff718e9714664363190d49ff370feb776e56b418c54501784db054ef8f",
+      "build": {
+        "file": "E2_S09_EMPTY_PRODUCT.bin",
+        "sha256": "148fb54f1bfe1ab0f3c2a30e3d47b214c9b1566029429e94449a89b83f1024b7",
+        "size": 65448,
+        "payloadSize": 65432,
+        "payloadSha256": "19efaaf8f6232b57addc78008c1c6dc31f80b7edf24cb3b05723a4841f784117",
+        "dfuSuffix": {
+          "length": 16,
+          "crcVerified": true
+        },
+        "verifiedStaticDescriptors": {
+          "vid": 13364,
+          "pid": 1324,
+          "bcdDevice": 256,
+          "serial": "E2-LAB-0001",
+          "productName": "",
+          "manufacturer": "Keychron",
+          "interfaceNumbers": [
+            0,
+            1,
+            2
+          ],
+          "endpoints": {
+            "0": [
+              129
+            ],
+            "1": [
+              130,
+              2
+            ],
+            "2": [
+              131
+            ]
+          },
+          "rawReportHex": "06 60 ff 09 61 a1 01 09 62 15 00 26 ff 00 95 20 75 08 81 02 09 63 15 00 26 ff 00 95 20 75 08 91 02 c0"
+        },
+        "verificationScope": "ELF identity/config/report symbols and runtime hook linkage; physical USB enumeration and feature GET_REPORT require hardware testing"
+      }
+    },
+    {
+      "id": "S10",
+      "file": "E2_S10_DEVICE_VERSION.bin",
+      "keymap": "e2_s10",
+      "title": "bcdDevice 변경",
+      "descriptorMode": "base",
+      "expected": {
+        "vid": 13364,
+        "pid": 1324,
+        "serial": "E2-LAB-0001",
+        "productName": "Keychron C2 Pro V2 Non-Light",
+        "manufacturer": "Keychron",
+        "bcdDevice": 257,
+        "usagePage": 65376,
+        "usage": 97
+      },
+      "expectedFirmwareId": "E2_S10:v2",
+      "featureTest": false,
+      "buildStatus": "success",
+      "caseFingerprint": "6a3cb9baab0027e683c3a20f89be9a2948eacf0f58f52ca5843b186c1b85b030",
+      "build": {
+        "file": "E2_S10_DEVICE_VERSION.bin",
+        "sha256": "b6f022f359b75497a5b49f20e056f3b5674368877d728627915a0638bfe4daf9",
+        "size": 65504,
+        "payloadSize": 65488,
+        "payloadSha256": "1140b2762e895e327eeccf05172b64fc3cfc0497878a20f20ff1180bac02ceac",
+        "dfuSuffix": {
+          "length": 16,
+          "crcVerified": true
+        },
+        "verifiedStaticDescriptors": {
+          "vid": 13364,
+          "pid": 1324,
+          "bcdDevice": 257,
+          "serial": "E2-LAB-0001",
+          "productName": "Keychron C2 Pro V2 Non-Light",
+          "manufacturer": "Keychron",
+          "interfaceNumbers": [
+            0,
+            1,
+            2
+          ],
+          "endpoints": {
+            "0": [
+              129
+            ],
+            "1": [
+              130,
+              2
+            ],
+            "2": [
+              131
+            ]
+          },
+          "rawReportHex": "06 60 ff 09 61 a1 01 09 62 15 00 26 ff 00 95 20 75 08 81 02 09 63 15 00 26 ff 00 95 20 75 08 91 02 c0"
+        },
+        "verificationScope": "ELF identity/config/report symbols and runtime hook linkage; physical USB enumeration and feature GET_REPORT require hardware testing"
+      }
+    },
+    {
+      "id": "S11",
+      "file": "E2_S11_SERIAL_CASE.bin",
+      "keymap": "e2_s11",
+      "title": "Serial 소문자 변경",
+      "descriptorMode": "base",
+      "expected": {
+        "vid": 13364,
+        "pid": 1324,
+        "serial": "e2-lab-0001",
+        "productName": "Keychron C2 Pro V2 Non-Light",
+        "manufacturer": "Keychron",
+        "bcdDevice": 256,
+        "usagePage": 65376,
+        "usage": 97
+      },
+      "expectedFirmwareId": "E2_S11:v2",
+      "featureTest": false,
+      "buildStatus": "success",
+      "caseFingerprint": "0c836f006b4e6c605ac27ac61085417715d0bde829954309ec8c5949f85257a0",
+      "build": {
+        "file": "E2_S11_SERIAL_CASE.bin",
+        "sha256": "7900259dd26f844d11b80559117fb9e904debf979c29c295636927e2c60e8245",
+        "size": 65504,
+        "payloadSize": 65488,
+        "payloadSha256": "c83fc6f5dfb359ccaa60f4178698502e7157257da7344dc441040b15508c1fab",
+        "dfuSuffix": {
+          "length": 16,
+          "crcVerified": true
+        },
+        "verifiedStaticDescriptors": {
+          "vid": 13364,
+          "pid": 1324,
+          "bcdDevice": 256,
+          "serial": "e2-lab-0001",
+          "productName": "Keychron C2 Pro V2 Non-Light",
+          "manufacturer": "Keychron",
+          "interfaceNumbers": [
+            0,
+            1,
+            2
+          ],
+          "endpoints": {
+            "0": [
+              129
+            ],
+            "1": [
+              130,
+              2
+            ],
+            "2": [
+              131
+            ]
+          },
+          "rawReportHex": "06 60 ff 09 61 a1 01 09 62 15 00 26 ff 00 95 20 75 08 81 02 09 63 15 00 26 ff 00 95 20 75 08 91 02 c0"
+        },
+        "verificationScope": "ELF identity/config/report symbols and runtime hook linkage; physical USB enumeration and feature GET_REPORT require hardware testing"
+      }
+    },
+    {
+      "id": "S12",
+      "file": "E2_S12_SERIAL_SPACE.bin",
+      "keymap": "e2_s12",
+      "title": "Serial 끝 공백 추가",
+      "descriptorMode": "base",
+      "expected": {
+        "vid": 13364,
+        "pid": 1324,
+        "serial": "E2-LAB-0001 ",
+        "productName": "Keychron C2 Pro V2 Non-Light",
+        "manufacturer": "Keychron",
+        "bcdDevice": 256,
+        "usagePage": 65376,
+        "usage": 97
+      },
+      "expectedFirmwareId": "E2_S12:v2",
+      "featureTest": false,
+      "buildStatus": "success",
+      "caseFingerprint": "4967d3895743c79c2d829f00ac10db59152fcdbeaf0872b8eb83b0816836567f",
+      "build": {
+        "file": "E2_S12_SERIAL_SPACE.bin",
+        "sha256": "d906880a4b1877a7e8aa46d764ebc82329d85dd124e618482408711e72f7d749",
+        "size": 65508,
+        "payloadSize": 65492,
+        "payloadSha256": "8276284f8ed52962cc55faee862cc2b03a6af7478d8840b2b77369fc2f100553",
+        "dfuSuffix": {
+          "length": 16,
+          "crcVerified": true
+        },
+        "verifiedStaticDescriptors": {
+          "vid": 13364,
+          "pid": 1324,
+          "bcdDevice": 256,
+          "serial": "E2-LAB-0001 ",
+          "productName": "Keychron C2 Pro V2 Non-Light",
+          "manufacturer": "Keychron",
+          "interfaceNumbers": [
+            0,
+            1,
+            2
+          ],
+          "endpoints": {
+            "0": [
+              129
+            ],
+            "1": [
+              130,
+              2
+            ],
+            "2": [
+              131
+            ]
+          },
+          "rawReportHex": "06 60 ff 09 61 a1 01 09 62 15 00 26 ff 00 95 20 75 08 81 02 09 63 15 00 26 ff 00 95 20 75 08 91 02 c0"
+        },
+        "verificationScope": "ELF identity/config/report symbols and runtime hook linkage; physical USB enumeration and feature GET_REPORT require hardware testing"
+      }
+    },
+    {
+      "id": "S13",
+      "file": "E2_S13_MANUFACTURER.bin",
+      "keymap": "e2_s13",
+      "title": "제조사명 변경",
+      "descriptorMode": "base",
+      "expected": {
+        "vid": 13364,
+        "pid": 1324,
+        "serial": "E2-LAB-0001",
+        "productName": "Keychron C2 Pro V2 Non-Light",
+        "manufacturer": "E2 Research Lab",
+        "bcdDevice": 256,
+        "usagePage": 65376,
+        "usage": 97
+      },
+      "expectedFirmwareId": "E2_S13:v2",
+      "featureTest": false,
+      "buildStatus": "success",
+      "caseFingerprint": "b6a55438380d978678a18c53011e1b043de304cee12e009ae61250b1f143230b",
+      "build": {
+        "file": "E2_S13_MANUFACTURER.bin",
+        "sha256": "d84111e2d1e048a696cf32ef26f83c159e461e39f052d798a65ece8033b6ac06",
+        "size": 65520,
+        "payloadSize": 65504,
+        "payloadSha256": "3fed326e88c4fd32dc74f16d704a17e7179f7ea8da75db9c6f5ce1a499623755",
+        "dfuSuffix": {
+          "length": 16,
+          "crcVerified": true
+        },
+        "verifiedStaticDescriptors": {
+          "vid": 13364,
+          "pid": 1324,
+          "bcdDevice": 256,
+          "serial": "E2-LAB-0001",
+          "productName": "Keychron C2 Pro V2 Non-Light",
+          "manufacturer": "E2 Research Lab",
+          "interfaceNumbers": [
+            0,
+            1,
+            2
+          ],
+          "endpoints": {
+            "0": [
+              129
+            ],
+            "1": [
+              130,
+              2
+            ],
+            "2": [
+              131
+            ]
+          },
+          "rawReportHex": "06 60 ff 09 61 a1 01 09 62 15 00 26 ff 00 95 20 75 08 81 02 09 63 15 00 26 ff 00 95 20 75 08 91 02 c0"
+        },
+        "verificationScope": "ELF identity/config/report symbols and runtime hook linkage; physical USB enumeration and feature GET_REPORT require hardware testing"
+      }
+    },
+    {
+      "id": "S14",
+      "file": "E2_S14_EMPTY_MANUFACTURER.bin",
+      "keymap": "e2_s14",
+      "title": "빈 제조사명",
+      "descriptorMode": "base",
+      "expected": {
+        "vid": 13364,
+        "pid": 1324,
+        "serial": "E2-LAB-0001",
+        "productName": "Keychron C2 Pro V2 Non-Light",
+        "manufacturer": "",
+        "bcdDevice": 256,
+        "usagePage": 65376,
+        "usage": 97
+      },
+      "expectedFirmwareId": "E2_S14:v2",
+      "featureTest": false,
+      "buildStatus": "success",
+      "caseFingerprint": "71a29fbff0f77128f7a424e85432cc70f5f1c055fb826bd7bce3538a0da83b4e",
+      "build": {
+        "file": "E2_S14_EMPTY_MANUFACTURER.bin",
+        "sha256": "cfd0818cc3bd897209a9026711bd59c3c82198c4aa0b2ec83c2cf1f91e355d87",
+        "size": 65488,
+        "payloadSize": 65472,
+        "payloadSha256": "096d90c43459202cb090022ed3d3971d36b533e30aed94860b86ec6480e1dd18",
+        "dfuSuffix": {
+          "length": 16,
+          "crcVerified": true
+        },
+        "verifiedStaticDescriptors": {
+          "vid": 13364,
+          "pid": 1324,
+          "bcdDevice": 256,
+          "serial": "E2-LAB-0001",
+          "productName": "Keychron C2 Pro V2 Non-Light",
+          "manufacturer": "",
+          "interfaceNumbers": [
+            0,
+            1,
+            2
+          ],
+          "endpoints": {
+            "0": [
+              129
+            ],
+            "1": [
+              130,
+              2
+            ],
+            "2": [
+              131
+            ]
+          },
+          "rawReportHex": "06 60 ff 09 61 a1 01 09 62 15 00 26 ff 00 95 20 75 08 81 02 09 63 15 00 26 ff 00 95 20 75 08 91 02 c0"
+        },
+        "verificationScope": "ELF identity/config/report symbols and runtime hook linkage; physical USB enumeration and feature GET_REPORT require hardware testing"
+      }
+    },
+    {
+      "id": "S15",
+      "file": "E2_S15_ADD_FEATURE_REPORT.bin",
+      "keymap": "e2_s15",
+      "title": "기존 collection에 Feature report 추가",
+      "descriptorMode": "add_feature",
+      "expected": {
+        "vid": 13364,
+        "pid": 1324,
+        "serial": "E2-LAB-0001",
+        "productName": "Keychron C2 Pro V2 Non-Light",
+        "manufacturer": "Keychron",
+        "bcdDevice": 256,
+        "usagePage": 65376,
+        "usage": 97
+      },
+      "expectedFirmwareId": "E2_S15:v2",
+      "featureTest": true,
+      "buildStatus": "success",
+      "caseFingerprint": "5ac62baf566f5df3419c8ed2096145eab28049c1d00320f8aa71d4a190a0c8f5",
+      "build": {
+        "file": "E2_S15_ADD_FEATURE_REPORT.bin",
+        "sha256": "3bf143be18d4198b29974f869610dd9020e505a53d304a2a4c7d49b786677886",
+        "size": 65636,
+        "payloadSize": 65620,
+        "payloadSha256": "409dd0a0be248c779981281d7714be567040cfa1319d6cd1e753b468edc14394",
+        "dfuSuffix": {
+          "length": 16,
+          "crcVerified": true
+        },
+        "verifiedStaticDescriptors": {
+          "vid": 13364,
+          "pid": 1324,
+          "bcdDevice": 256,
+          "serial": "E2-LAB-0001",
+          "productName": "Keychron C2 Pro V2 Non-Light",
+          "manufacturer": "Keychron",
+          "interfaceNumbers": [
+            0,
+            1,
+            2
+          ],
+          "endpoints": {
+            "0": [
+              129
+            ],
+            "1": [
+              130,
+              2
+            ],
+            "2": [
+              131
+            ]
+          },
+          "rawReportHex": "06 60 ff 09 61 a1 01 09 62 15 00 26 ff 00 95 20 75 08 81 02 09 63 15 00 26 ff 00 95 20 75 08 91 02 c0"
+        },
+        "verificationScope": "ELF identity/config/report symbols and runtime hook linkage; physical USB enumeration and feature GET_REPORT require hardware testing"
+      }
+    },
+    {
+      "id": "S16",
+      "file": "E2_S16_USAGE_PAGE.bin",
+      "keymap": "e2_s16",
+      "title": "Raw HID Usage Page 변경",
+      "descriptorMode": "usage_page",
+      "expected": {
+        "vid": 13364,
+        "pid": 1324,
+        "serial": "E2-LAB-0001",
+        "productName": "Keychron C2 Pro V2 Non-Light",
+        "manufacturer": "Keychron",
+        "bcdDevice": 256,
+        "usagePage": 65377,
+        "usage": 97
+      },
+      "expectedFirmwareId": "E2_S16:v2",
+      "featureTest": false,
+      "buildStatus": "success",
+      "caseFingerprint": "12396e388c60b7d72aac63bffc26426065079b3e185bedd5c9f747b8482446bb",
+      "build": {
+        "file": "E2_S16_USAGE_PAGE.bin",
+        "sha256": "92b7bbafd00784efda2f4c50c7e71c3db680ff07a2f4de9aa3a276ae5a0c891e",
+        "size": 65504,
+        "payloadSize": 65488,
+        "payloadSha256": "0801d17b93cad03ceece31527f4de9badc43a64f8bced6102126413061cf7aa0",
+        "dfuSuffix": {
+          "length": 16,
+          "crcVerified": true
+        },
+        "verifiedStaticDescriptors": {
+          "vid": 13364,
+          "pid": 1324,
+          "bcdDevice": 256,
+          "serial": "E2-LAB-0001",
+          "productName": "Keychron C2 Pro V2 Non-Light",
+          "manufacturer": "Keychron",
+          "interfaceNumbers": [
+            0,
+            1,
+            2
+          ],
+          "endpoints": {
+            "0": [
+              129
+            ],
+            "1": [
+              130,
+              2
+            ],
+            "2": [
+              131
+            ]
+          },
+          "rawReportHex": "06 61 ff 09 61 a1 01 09 62 15 00 26 ff 00 95 20 75 08 81 02 09 63 15 00 26 ff 00 95 20 75 08 91 02 c0"
+        },
+        "verificationScope": "ELF identity/config/report symbols and runtime hook linkage; physical USB enumeration and feature GET_REPORT require hardware testing"
+      }
+    },
+    {
+      "id": "S17",
+      "file": "E2_S17_USAGE.bin",
+      "keymap": "e2_s17",
+      "title": "Raw HID Usage 변경",
+      "descriptorMode": "usage",
+      "expected": {
+        "vid": 13364,
+        "pid": 1324,
+        "serial": "E2-LAB-0001",
+        "productName": "Keychron C2 Pro V2 Non-Light",
+        "manufacturer": "Keychron",
+        "bcdDevice": 256,
+        "usagePage": 65376,
+        "usage": 98
+      },
+      "expectedFirmwareId": "E2_S17:v2",
+      "featureTest": false,
+      "buildStatus": "success",
+      "caseFingerprint": "7bcac6d1dc4db836330840285fadc78d284b5d7253d61b50c76dcb995ab82c58",
+      "build": {
+        "file": "E2_S17_USAGE.bin",
+        "sha256": "7da1deecb2f55c0b938ec50da0fa0f27e396c1afe47baea6a3513efde62c5fe5",
+        "size": 65504,
+        "payloadSize": 65488,
+        "payloadSha256": "df9b7779eb271b48b3a26d2121acbee55248bd996c009ab7d61ebca2f2c8096f",
+        "dfuSuffix": {
+          "length": 16,
+          "crcVerified": true
+        },
+        "verifiedStaticDescriptors": {
+          "vid": 13364,
+          "pid": 1324,
+          "bcdDevice": 256,
+          "serial": "E2-LAB-0001",
+          "productName": "Keychron C2 Pro V2 Non-Light",
+          "manufacturer": "Keychron",
+          "interfaceNumbers": [
+            0,
+            1,
+            2
+          ],
+          "endpoints": {
+            "0": [
+              129
+            ],
+            "1": [
+              130,
+              2
+            ],
+            "2": [
+              131
+            ]
+          },
+          "rawReportHex": "06 60 ff 09 62 a1 01 09 62 15 00 26 ff 00 95 20 75 08 81 02 09 63 15 00 26 ff 00 95 20 75 08 91 02 c0"
+        },
+        "verificationScope": "ELF identity/config/report symbols and runtime hook linkage; physical USB enumeration and feature GET_REPORT require hardware testing"
+      }
+    },
+    {
+      "id": "S18",
+      "file": "E2_S18_INTERFACE_ORDER.bin",
+      "keymap": "e2_s18",
+      "title": "Raw / Shared 인터페이스 배치·번호 교환",
+      "descriptorMode": "interface_order",
+      "expected": {
+        "vid": 13364,
+        "pid": 1324,
+        "serial": "E2-LAB-0001",
+        "productName": "Keychron C2 Pro V2 Non-Light",
+        "manufacturer": "Keychron",
+        "bcdDevice": 256,
+        "usagePage": 65376,
+        "usage": 97
+      },
+      "expectedFirmwareId": "E2_S18:v2",
+      "featureTest": false,
+      "buildStatus": "success",
+      "caseFingerprint": "36386fcadec92f961a2ef0e0d0bb0533d4578ce1a542706c0c2eede87806736b",
+      "build": {
+        "file": "E2_S18_INTERFACE_ORDER.bin",
+        "sha256": "6b7e56944bdccb58425db77ab4a17b641f787410efc08804e767fe3c9477adbe",
+        "size": 65504,
+        "payloadSize": 65488,
+        "payloadSha256": "577541796ca67d4f1af930d7f61b20ba8aebf17980d979bbbd8e52bdb7021e0d",
+        "dfuSuffix": {
+          "length": 16,
+          "crcVerified": true
+        },
+        "verifiedStaticDescriptors": {
+          "vid": 13364,
+          "pid": 1324,
+          "bcdDevice": 256,
+          "serial": "E2-LAB-0001",
+          "productName": "Keychron C2 Pro V2 Non-Light",
+          "manufacturer": "Keychron",
+          "interfaceNumbers": [
+            0,
+            1,
+            2
+          ],
+          "endpoints": {
+            "0": [
+              129
+            ],
+            "1": [
+              131
+            ],
+            "2": [
+              130,
+              2
+            ]
+          },
+          "rawReportHex": "06 60 ff 09 61 a1 01 09 62 15 00 26 ff 00 95 20 75 08 81 02 09 63 15 00 26 ff 00 95 20 75 08 91 02 c0"
+        },
+        "verificationScope": "ELF identity/config/report symbols and runtime hook linkage; physical USB enumeration and feature GET_REPORT require hardware testing"
+      }
+    },
+    {
+      "id": "S19",
+      "file": "E2_S19_VID_PID.bin",
+      "keymap": "e2_s19",
+      "title": "VID+PID 변경",
+      "descriptorMode": "base",
+      "expected": {
+        "vid": 13365,
+        "pid": 1325,
+        "serial": "E2-LAB-0001",
+        "productName": "Keychron C2 Pro V2 Non-Light",
+        "manufacturer": "Keychron",
+        "bcdDevice": 256,
+        "usagePage": 65376,
+        "usage": 97
+      },
+      "expectedFirmwareId": "E2_S19:v2",
+      "featureTest": false,
+      "buildStatus": "success",
+      "caseFingerprint": "5a6168bde14ff76573a659a649532ea8415bd32451debf07201dd6484e510b3b",
+      "build": {
+        "file": "E2_S19_VID_PID.bin",
+        "sha256": "5d35d4e677e7ba3319e93144bf1f61e85e065172025cac121354d19add6f4fc1",
+        "size": 65504,
+        "payloadSize": 65488,
+        "payloadSha256": "987286171ceb0b25ef551341f1d23dd2e33187fa17bb33be1a61a3671778744c",
+        "dfuSuffix": {
+          "length": 16,
+          "crcVerified": true
+        },
+        "verifiedStaticDescriptors": {
+          "vid": 13365,
+          "pid": 1325,
+          "bcdDevice": 256,
+          "serial": "E2-LAB-0001",
+          "productName": "Keychron C2 Pro V2 Non-Light",
+          "manufacturer": "Keychron",
+          "interfaceNumbers": [
+            0,
+            1,
+            2
+          ],
+          "endpoints": {
+            "0": [
+              129
+            ],
+            "1": [
+              130,
+              2
+            ],
+            "2": [
+              131
+            ]
+          },
+          "rawReportHex": "06 60 ff 09 61 a1 01 09 62 15 00 26 ff 00 95 20 75 08 81 02 09 63 15 00 26 ff 00 95 20 75 08 91 02 c0"
+        },
+        "verificationScope": "ELF identity/config/report symbols and runtime hook linkage; physical USB enumeration and feature GET_REPORT require hardware testing"
+      }
+    },
+    {
+      "id": "S20",
+      "file": "E2_S20_ALL_IDS.bin",
+      "keymap": "e2_s20",
+      "title": "VID+PID+Serial 변경",
+      "descriptorMode": "base",
+      "expected": {
+        "vid": 13365,
+        "pid": 1325,
+        "serial": "E2-LAB-0002",
+        "productName": "Keychron C2 Pro V2 Non-Light",
+        "manufacturer": "Keychron",
+        "bcdDevice": 256,
+        "usagePage": 65376,
+        "usage": 97
+      },
+      "expectedFirmwareId": "E2_S20:v2",
+      "featureTest": false,
+      "buildStatus": "success",
+      "caseFingerprint": "0a50a8034c16e9771b2cfd17239f8b3663ee44a071c0a932e73044c10090486e",
+      "build": {
+        "file": "E2_S20_ALL_IDS.bin",
+        "sha256": "294e378338a49a7014b9efb8282c5ab52bed979a49163aa64ce140dfc37fa8d4",
+        "size": 65504,
+        "payloadSize": 65488,
+        "payloadSha256": "2ebb34b42d57bd0ed4ec6de23fe37befbfcdbe28dc653c4d3121cf5190a77a6b",
+        "dfuSuffix": {
+          "length": 16,
+          "crcVerified": true
+        },
+        "verifiedStaticDescriptors": {
+          "vid": 13365,
+          "pid": 1325,
+          "bcdDevice": 256,
+          "serial": "E2-LAB-0002",
+          "productName": "Keychron C2 Pro V2 Non-Light",
+          "manufacturer": "Keychron",
+          "interfaceNumbers": [
+            0,
+            1,
+            2
+          ],
+          "endpoints": {
+            "0": [
+              129
+            ],
+            "1": [
+              130,
+              2
+            ],
+            "2": [
+              131
+            ]
+          },
+          "rawReportHex": "06 60 ff 09 61 a1 01 09 62 15 00 26 ff 00 95 20 75 08 81 02 09 63 15 00 26 ff 00 95 20 75 08 91 02 c0"
+        },
+        "verificationScope": "ELF identity/config/report symbols and runtime hook linkage; physical USB enumeration and feature GET_REPORT require hardware testing"
+      }
+    },
+    {
+      "id": "S21",
+      "file": "E2_S21_NAME_SERIAL.bin",
+      "keymap": "e2_s21",
+      "title": "제품명+Serial 변경",
+      "descriptorMode": "base",
+      "expected": {
+        "vid": 13364,
+        "pid": 1324,
+        "serial": "E2-LAB-0002",
+        "productName": "E2 Lab Renamed",
+        "manufacturer": "Keychron",
+        "bcdDevice": 256,
+        "usagePage": 65376,
+        "usage": 97
+      },
+      "expectedFirmwareId": "E2_S21:v2",
+      "featureTest": false,
+      "buildStatus": "success",
+      "caseFingerprint": "a14cf8c118d05ccebd41f74b9fef6eac9718e8a77c76777baf737c1a728b7b40",
+      "build": {
+        "file": "E2_S21_NAME_SERIAL.bin",
+        "sha256": "17effebb17881fdc0d858c459b965a164960686645ecf37c99abbe03c0c59d21",
+        "size": 65476,
+        "payloadSize": 65460,
+        "payloadSha256": "7f93d7731b8dc5f460ca6ec8e2e1e44d29b7763f19a0bd49803cd6de8a7a98f8",
+        "dfuSuffix": {
+          "length": 16,
+          "crcVerified": true
+        },
+        "verifiedStaticDescriptors": {
+          "vid": 13364,
+          "pid": 1324,
+          "bcdDevice": 256,
+          "serial": "E2-LAB-0002",
+          "productName": "E2 Lab Renamed",
+          "manufacturer": "Keychron",
+          "interfaceNumbers": [
+            0,
+            1,
+            2
+          ],
+          "endpoints": {
+            "0": [
+              129
+            ],
+            "1": [
+              130,
+              2
+            ],
+            "2": [
+              131
+            ]
+          },
+          "rawReportHex": "06 60 ff 09 61 a1 01 09 62 15 00 26 ff 00 95 20 75 08 81 02 09 63 15 00 26 ff 00 95 20 75 08 91 02 c0"
+        },
+        "verificationScope": "ELF identity/config/report symbols and runtime hook linkage; physical USB enumeration and feature GET_REPORT require hardware testing"
+      }
+    },
+    {
+      "expected": {
+        "vid": 13364,
+        "pid": 1324,
+        "serial": "E2-LAB-0001",
+        "productName": "Keychron C2 Pro V2 Non-Light",
+        "manufacturer": "Keychron",
+        "bcdDevice": 256,
+        "usagePage": 65376,
+        "usage": 97
+      },
+      "id": "S06_REF",
+      "title": "복수 TLC 전용 기준 / Raw Report ID 1",
+      "keymap": "e2_s06_ref_numbered",
+      "file": "E2_S06_REF_NUMBERED.bin",
+      "descriptorMode": "base",
+      "expectedFirmwareId": "E2_S06_REF:v2",
+      "featureTest": false,
+      "referenceCase": "S06_REF",
+      "transport": {
+        "inputReportId": 1,
+        "outputReportId": 1,
+        "payloadBytes": 31,
+        "featureReportId": null
+      },
+      "isReference": true,
+      "buildStatus": "success",
+      "caseFingerprint": "467cc375b38d3ec3352bd1446d9315e5461969ba29225f1c65b7805456ee7fc5",
+      "build": {
+        "file": "E2_S06_REF_NUMBERED.bin",
+        "sha256": "a7f3a52ec0324d5770c820c88ccbdf479fcda35cba45570d2004243b65a3dc22",
+        "size": 65672,
+        "payloadSize": 65656,
+        "payloadSha256": "f4da1f31ad930245c5f0bc751d2d5d607be5d88facd45a2215a211912d32b13c",
+        "dfuSuffix": {
+          "length": 16,
+          "crcVerified": true
+        },
+        "verifiedStaticDescriptors": {
+          "vid": 13364,
+          "pid": 1324,
+          "bcdDevice": 256,
+          "serial": "E2-LAB-0001",
+          "productName": "Keychron C2 Pro V2 Non-Light",
+          "manufacturer": "Keychron",
+          "interfaceNumbers": [
+            0,
+            1,
+            2
+          ],
+          "endpoints": {
+            "0": [
+              129
+            ],
+            "1": [
+              130,
+              2
+            ],
+            "2": [
+              131
+            ]
+          },
+          "rawReportHex": "06 60 ff 09 61 a1 01 85 01 09 62 15 00 26 ff 00 95 1f 75 08 81 02 09 63 15 00 26 ff 00 95 1f 75 08 91 02 c0",
+          "effectiveRawReportHex": "06 60 ff 09 61 a1 01 85 01 09 62 15 00 26 ff 00 95 1f 75 08 81 02 09 63 15 00 26 ff 00 95 1f 75 08 91 02 c0",
+          "rawReportIds": [
+            1
+          ]
+        },
+        "verificationScope": "ELF identity/config/report symbols and runtime hook linkage; physical USB enumeration and feature GET_REPORT require hardware testing"
+      }
+    },
+    {
+      "expected": {
+        "vid": 13364,
+        "pid": 1324,
+        "serial": "E2-LAB-0001",
+        "productName": "Keychron C2 Pro V2 Non-Light",
+        "manufacturer": "Keychron",
+        "bcdDevice": 256,
+        "usagePage": 65376,
+        "usage": 97
+      },
+      "id": "S06_TLC",
+      "title": "같은 인터페이스에 TLC 추가 / Feature Report ID 2",
+      "keymap": "e2_s06_tlc_numbered",
+      "file": "E2_S06_TLC_NUMBERED.bin",
+      "descriptorMode": "add_collection",
+      "expectedFirmwareId": "E2_S06_TLC:v2",
+      "featureTest": true,
+      "referenceCase": "S06_REF",
+      "transport": {
+        "inputReportId": 1,
+        "outputReportId": 1,
+        "payloadBytes": 31,
+        "featureReportId": 2
+      },
+      "isReference": false,
+      "buildStatus": "success",
+      "caseFingerprint": "87be95a4acaf550713d237fbbd78e341f7bbfa02df44eefd9c6635b9dcb4573c",
+      "build": {
+        "file": "E2_S06_TLC_NUMBERED.bin",
+        "sha256": "b62d8dcf49577a1d34e6aaea851eef57460db208578c34643e7ab5426d2398eb",
+        "size": 65744,
+        "payloadSize": 65728,
+        "payloadSha256": "279880258bdc025213680c6dafe2d48729fd97bc1de4db57c508249c401ba296",
+        "dfuSuffix": {
+          "length": 16,
+          "crcVerified": true
+        },
+        "verifiedStaticDescriptors": {
+          "vid": 13364,
+          "pid": 1324,
+          "bcdDevice": 256,
+          "serial": "E2-LAB-0001",
+          "productName": "Keychron C2 Pro V2 Non-Light",
+          "manufacturer": "Keychron",
+          "interfaceNumbers": [
+            0,
+            1,
+            2
+          ],
+          "endpoints": {
+            "0": [
+              129
+            ],
+            "1": [
+              130,
+              2
+            ],
+            "2": [
+              131
+            ]
+          },
+          "rawReportHex": "06 60 ff 09 61 a1 01 85 01 09 62 15 00 26 ff 00 95 1f 75 08 81 02 09 63 15 00 26 ff 00 95 1f 75 08 91 02 c0",
+          "effectiveRawReportHex": "06 60 ff 09 61 a1 01 85 01 09 62 15 00 26 ff 00 95 1f 75 08 81 02 09 63 15 00 26 ff 00 95 1f 75 08 91 02 c0 06 62 ff 09 01 a1 01 85 02 09 03 15 00 26 ff 00 75 08 95 1f b1 02 c0",
+          "rawReportIds": [
+            1,
+            2
+          ]
+        },
+        "verificationScope": "ELF identity/config/report symbols and runtime hook linkage; physical USB enumeration and feature GET_REPORT require hardware testing"
+      }
+    }
+  ]
+}

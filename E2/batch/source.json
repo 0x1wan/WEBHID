@@ -1,0 +1,15 @@
+{
+  "repository": "https://github.com/KNU-NGWS-URP/qmk_firmware_keychron",
+  "branch": "c2-pro-v2-non-light",
+  "commit": "39482cf9bc84ba6bb0392447610be2223b2b70bc",
+  "keyboard": "keychron/c2_pro_v2/ansi/non_light",
+  "descriptorHeaderOriginalSha256": "1dcc86a1be07454c792319175c58bbcc6530c900b30f7afe40b455696b55c074",
+  "pinnedFiles": {
+    "keyboards/keychron/c2_pro_v2/info.json": "751125d31b851db02add08c001011d8e58aa006171c5b913b11735b029ce845e",
+    "keyboards/keychron/c2_pro_v2/ansi/non_light/keyboard.json": "2b76da97ca60d42b805b22b5e6f817cb232997a31783113ebf047dc6574cff18",
+    "keyboards/keychron/c2_pro_v2/ansi/non_light/keymaps/default/keymap.c": "b1686bd2be0c2afc8867e639a1b4d91d708c92fac7150937865494a4a937e301",
+    "tmk_core/protocol/usb_descriptor.c": "e9d7628289148d675cbc14c5b74d3d2394c49da096cb50983559a4097cf10149",
+    "tmk_core/protocol/chibios/usb_main.c": "dc02484f456fff392b43e7747bf2a050076f6d1485feaf9a1fbb86caba3c04ed",
+    "tmk_core/protocol/chibios/usb_report_handling.c": "4509d861943e5b1ceb73c8bd7658a43b34c1dc98c6a47575ee0bf99ecb8a7daa"
+  }
+}
