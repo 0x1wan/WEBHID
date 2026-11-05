@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>E1:X — WebHID Keyboard Data Probe</title>
+<style>
+  :root {
+    --bg: #0e1117;
+    --surface: #161b22;
+    --border: #30363d;
+    --text: #e6edf3;
+    --dim: #8b949e;
+    --accent: #58a6ff;
+    --green: #3fb950;
+    --red: #f85149;
+    --yellow: #d29922;
+    --mono: 'SF Mono', 'Cascadia Code', 'Fira Code', Consolas, monospace;
+    --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: var(--sans);
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    padding: 20px;
+    max-width: 960px;
+    margin: 0 auto;
+  }
+
+  header {
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 16px;
+    margin-bottom: 20px;
+  }
+
+  header h1 {
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+
+  header p {
+    color: var(--dim);
+    font-size: 13px;
+    margin-top: 4px;
+  }
+
+  .controls {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+  }
+
+  button {
+    font-family: var(--sans);
+    font-size: 13px;
+    font-weight: 500;
+    padding: 8px 16px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: var(--surface);
+    color: var(--text);
+    cursor: pointer;
+    transition: border-color 0.15s;
+  }
+
+  button:hover { border-color: var(--accent); }
+  button:disabled { opacity: 0.4; cursor: default; border-color: var(--border); }
+  button.primary { background: #1f6feb; border-color: #1f6feb; }
+  button.primary:hover { background: #388bfd; }
+  button.danger { border-color: var(--red); color: var(--red); }
+
+  .status {
+    font-family: var(--mono);
+    font-size: 12px;
+    padding: 10px 14px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    margin-bottom: 16px;
+    white-space: pre-wrap;
+    word-break: break-all;
+  }
+
+  .status .label { color: var(--dim); }
+  .status .ok { color: var(--green); }
+  .status .err { color: var(--red); }
+  .status .warn { color: var(--yellow); }
+
+  section { margin-bottom: 24px; }
+
+  section h2 {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--dim);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 8px;
+  }
+
+  #typebox {
+    font-family: var(--sans);
+    font-size: 16px;
+    width: 100%;
+    height: 80px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 12px 14px;
+    color: var(--text);
+    resize: vertical;
+    outline: none;
+    transition: border-color 0.15s;
+  }
+
+  #typebox:focus { border-color: var(--accent); }
+
+  #typebox::placeholder { color: var(--dim); font-size: 13px; }
+
+  #log {
+    font-family: var(--mono);
+    font-size: 12px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 12px 14px;
+    height: 420px;
+    overflow-y: auto;
+    white-space: pre;
+    line-height: 1.7;
+  }
+
+  #log .ts { color: var(--dim); }
+  #log .rid { color: var(--accent); }
+  #log .hex { color: var(--green); }
+  #log .key { color: var(--yellow); font-weight: 600; }
+  #log .info { color: var(--dim); }
+  #log .evt { color: var(--red); font-weight: 600; }
+
+  .counter {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--dim);
+    margin-left: 12px;
+  }
+
+  .counter .num {
+    color: var(--green);
+    font-size: 18px;
+    font-weight: 700;
+    min-width: 36px;
+    text-align: right;
+  }
+
+  .decode-box {
+    font-family: var(--mono);
+    font-size: 28px;
+    font-weight: 700;
+    text-align: center;
+    padding: 24px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: var(--accent);
+    letter-spacing: 0.05em;
+    min-height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .decode-box.idle { color: var(--dim); font-size: 14px; font-weight: 400; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>E1:X — WebHID Keyboard Data Probe</h1>
+  <p>Vendor(0xFF60) + Keyboard TLC, shared Report ID 1 — find_if misclassification data flow test</p>
+</header>
+
+<div class="controls">
+  <button class="primary" id="btnConnect" onclick="connectDevice()">Connect Device</button>
+  <button id="btnOpen" onclick="openDevice()" disabled>Open</button>
+  <button class="danger" id="btnClose" onclick="closeDevice()" disabled>Close</button>
+  <button id="btnClear" onclick="clearLog()">Clear Log</button>
+</div>
+
+<div class="status" id="status"><span class="label">Status:</span> Not connected</div>
+
+<section>
+  <h2>Last Key Received <span class="counter">Events: <span class="num" id="eventCount">0</span></span></h2>
+  <div class="decode-box idle" id="decode">Connect device and type on Keychron to see data here</div>
+</section>
+
+<section>
+  <h2>Type Here (OS Input)</h2>
+  <textarea id="typebox" placeholder="Click here and type on the Keychron. If the OS recognizes the keyboard, text appears here. Compare with WebHID events below." spellcheck="false"></textarea>
+</section>
+
+<section>
+  <h2>Event Log (WebHID)</h2>
+  <div id="log"></div>
+</section>
+
+<script>
+let device = null;
+let eventCounter = 0;
+
+const HID_USAGE_KEYS = {
+  0x04:'A',0x05:'B',0x06:'C',0x07:'D',0x08:'E',0x09:'F',0x0A:'G',0x0B:'H',
+  0x0C:'I',0x0D:'J',0x0E:'K',0x0F:'L',0x10:'M',0x11:'N',0x12:'O',0x13:'P',
+  0x14:'Q',0x15:'R',0x16:'S',0x17:'T',0x18:'U',0x19:'V',0x1A:'W',0x1B:'X',
+  0x1C:'Y',0x1D:'Z',0x1E:'1',0x1F:'2',0x20:'3',0x21:'4',0x22:'5',0x23:'6',
+  0x24:'7',0x25:'8',0x26:'9',0x27:'0',0x28:'Enter',0x29:'Esc',0x2A:'Bksp',
+  0x2B:'Tab',0x2C:'Space',0x2D:'-',0x2E:'=',0x2F:'[',0x30:']',0x31:'\\',
+  0x33:';',0x34:"'",0x35:'`',0x36:',',0x37:'.',0x38:'/',0x39:'CapsLk',
+  0x3A:'F1',0x3B:'F2',0x3C:'F3',0x3D:'F4',0x3E:'F5',0x3F:'F6',
+  0x40:'F7',0x41:'F8',0x42:'F9',0x43:'F10',0x44:'F11',0x45:'F12',
+  0x4F:'→',0x50:'←',0x51:'↓',0x52:'↑'
+};
+
+const MOD_BITS = [
+  [0x01,'LCtrl'],[0x02,'LShift'],[0x04,'LAlt'],[0x08,'LGUI'],
+  [0x10,'RCtrl'],[0x20,'RShift'],[0x40,'RAlt'],[0x80,'RGUI']
+];
+
+function decodeMods(byte) {
+  const parts = [];
+  for (const [mask, name] of MOD_BITS) {
+    if (byte & mask) parts.push(name);
+  }
+  return parts.length ? parts.join('+') : '';
+}
+
+function decodeKeycode(byte) {
+  if (byte === 0) return '';
+  return HID_USAGE_KEYS[byte] || `0x${byte.toString(16).toUpperCase().padStart(2,'0')}`;
+}
+
+function ts() {
+  const d = new Date();
+  return `${d.toTimeString().split(' ')[0]}.${String(d.getMilliseconds()).padStart(3,'0')}`;
+}
+
+function log(html) {
+  const el = document.getElementById('log');
+  el.innerHTML += html + '\n';
+  el.scrollTop = el.scrollHeight;
+}
+
+function setStatus(html) {
+  document.getElementById('status').innerHTML = `<span class="label">Status:</span> ${html}`;
+}
+
+function clearLog() {
+  document.getElementById('log').innerHTML = '';
+  eventCounter = 0;
+  document.getElementById('eventCount').textContent = '0';
+}
+
+async function connectDevice() {
+  try {
+    log(`<span class="ts">[${ts()}]</span> <span class="info">Requesting device (filter: usagePage 0xFF60)...</span>`);
+    const devices = await navigator.hid.requestDevice({
+      filters: [{ usagePage: 0xFF60 }]
+    });
+
+    if (!devices.length) {
+      setStatus('<span class="err">No device selected</span>');
+      return;
+    }
+
+    device = devices[0];
+    setStatus(`<span class="ok">Selected:</span> ${device.productName}`);
+
+    // Log collections
+    log(`<span class="ts">[${ts()}]</span> <span class="ok">Device:</span> ${device.productName}`);
+    log(`<span class="ts">[${ts()}]</span> <span class="info">VID: 0x${device.vendorId.toString(16).padStart(4,'0')}  PID: 0x${device.productId.toString(16).padStart(4,'0')}</span>`);
+
+    for (const c of device.collections) {
+      const up = `0x${c.usagePage.toString(16).padStart(4,'0')}`;
+      const u = `0x${c.usage.toString(16).padStart(2,'0')}`;
+      const inIds = c.inputReports.map(r => r.reportId).join(', ');
+      const outIds = c.outputReports.map(r => r.reportId).join(', ');
+      log(`<span class="ts">[${ts()}]</span> <span class="info">  Collection usagePage=${up} usage=${u}  in=[${inIds}]  out=[${outIds}]</span>`);
+    }
+
+    document.getElementById('btnConnect').disabled = true;
+    document.getElementById('btnOpen').disabled = false;
+  } catch (e) {
+    setStatus(`<span class="err">Error: ${e.message}</span>`);
+    log(`<span class="ts">[${ts()}]</span> <span class="err">ERROR: ${e.message}</span>`);
+  }
+}
+
+async function openDevice() {
+  if (!device) return;
+  try {
+    await device.open();
+    setStatus(`<span class="ok">Opened:</span> ${device.productName} — listening for inputreport`);
+    log(`<span class="ts">[${ts()}]</span> <span class="ok">Device opened. Listening...</span>`);
+    log(`<span class="ts">[${ts()}]</span> <span class="info">Type on the Keychron now. Key data should appear below.</span>`);
+
+    device.addEventListener('inputreport', onInputReport);
+
+    document.getElementById('btnOpen').disabled = true;
+    document.getElementById('btnClose').disabled = false;
+
+    const decodeEl = document.getElementById('decode');
+    decodeEl.textContent = 'Waiting for key input...';
+    decodeEl.className = 'decode-box idle';
+  } catch (e) {
+    setStatus(`<span class="err">Open failed: ${e.message}</span>`);
+    log(`<span class="ts">[${ts()}]</span> <span class="err">OPEN ERROR: ${e.message}</span>`);
+  }
+}
+
+function onInputReport(event) {
+  eventCounter++;
+  document.getElementById('eventCount').textContent = eventCounter;
+
+  const rid = event.reportId;
+  const data = new Uint8Array(event.data.buffer);
+  const hexStr = Array.from(data).map(b => b.toString(16).toUpperCase().padStart(2, '0')).join(' ');
+
+  // X3: 8 vendor bytes precede the standard keyboard payload.
+  const keyboardOffset = 8;
+  let decoded = '';
+  let displayKeys = '';
+
+  if (rid === 1 && data.length >= keyboardOffset + 8) {
+    const mod = data[keyboardOffset];
+    const keys = [];
+    for (let i = keyboardOffset + 2; i < keyboardOffset + 8; i++) {
+      if (data[i] !== 0) keys.push(data[i]);
+    }
+
+    const modStr = decodeMods(mod);
+    const keyNames = keys.map(k => decodeKeycode(k)).filter(Boolean);
+    const parts = [];
+    if (modStr) parts.push(modStr);
+    parts.push(...keyNames);
+    decoded = parts.join(' + ') || '(release)';
+    displayKeys = parts.join(' + ') || '—';
+  } else {
+    decoded = `(${data.length}B, non-keyboard format?)`;
+    displayKeys = `Raw ${data.length}B`;
+  }
+
+  log(
+    `<span class="ts">[${ts()}]</span> ` +
+    `<span class="evt">INPUT</span> ` +
+    `<span class="rid">reportId=${rid}</span> ` +
+    `<span class="hex">${hexStr}</span> ` +
+    `<span class="key">→ ${decoded}</span>`
+  );
+
+  const decodeEl = document.getElementById('decode');
+  decodeEl.className = 'decode-box';
+  decodeEl.textContent = displayKeys;
+}
+
+async function closeDevice() {
+  if (!device) return;
+  try {
+    device.removeEventListener('inputreport', onInputReport);
+    await device.close();
+    setStatus('Device closed');
+    log(`<span class="ts">[${ts()}]</span> <span class="info">Device closed.</span>`);
+  } catch (e) {
+    log(`<span class="ts">[${ts()}]</span> <span class="err">Close error: ${e.message}</span>`);
+  }
+
+  document.getElementById('btnConnect').disabled = false;
+  document.getElementById('btnOpen').disabled = true;
+  document.getElementById('btnClose').disabled = true;
+  device = null;
+}
+</script>
+
+</body>
+</html>

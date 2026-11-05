@@ -1,0 +1,51 @@
+{
+  "sourceRepository": "https://github.com/KNU-NGWS-URP/qmk_firmware_keychron",
+  "sourceCommit": "39482cf9bc84ba6bb0392447610be2223b2b70bc",
+  "keyboard": "keychron/c2_pro_v2/ansi/non_light",
+  "cases": [
+    {
+      "id": "X1",
+      "path": "X/X1",
+      "tlcOrder": [
+        "Vendor",
+        "Keyboard"
+      ],
+      "wireBytes": 9,
+      "inputId2Bytes": 8,
+      "keyboardOffset": 0
+    },
+    {
+      "id": "X2",
+      "path": "X/X2",
+      "tlcOrder": [
+        "Keyboard",
+        "Vendor"
+      ],
+      "wireBytes": 9,
+      "inputId2Bytes": 8,
+      "keyboardOffset": 0
+    },
+    {
+      "id": "X3",
+      "path": "X/X3",
+      "tlcOrder": [
+        "Vendor",
+        "Keyboard"
+      ],
+      "wireBytes": 17,
+      "inputId2Bytes": 16,
+      "keyboardOffset": 8
+    },
+    {
+      "id": "W",
+      "path": "W",
+      "tlcOrder": [
+        "Vendor"
+      ],
+      "nestedKeyboard": true,
+      "wireBytes": 32,
+      "inputId1Bytes": 31,
+      "keyboardOffset": 0
+    }
+  ]
+}
