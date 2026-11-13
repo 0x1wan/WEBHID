@@ -1,0 +1,46 @@
+'use strict';
+const {test}=require('node:test'),assert=require('node:assert/strict');
+const {analyze,shortcut}=require('../lib/ast.cjs');
+const {allowed,candidates,parseSitemap,canonical,classifyView}=require('../lib/discovery.cjs');
+const {annotate,buildRecords,classifyPage,actionsFrom,docsBindings}=require('../lib/core.cjs');
+const {agreement}=require('../agreement.cjs');
+function obs(dom={}){return {page_id:'p',site:'shop.example',page_type:'main',observed_at:'2026-11-13',final_url:'https://shop.example/',http_status:200,error:'',frames:[{is_top:true,visible:true,frame_url:'https://shop.example/',handlers:[],dom:{title:'Shop',body_text:'A public shopping site containing products and shopping categories. '.repeat(4),headings:[],overlays:[],controls:[],forms:[],...dom}}]};}
+test('AST resolves const keys, aliases, switch branches and function calls',()=>{
+ const a=analyze('function(e){const ENTER=13;const key=e.keyCode;switch(key){case ENTER: sendMessage();break;}}',{handler:true});
+ assert(a.parse_ok);assert(a.bindings.some(b=>b.output_sequence==='Enter'&&b.action_calls.includes('sendMessage')));
+});
+test('AST resolves object constants without executing any code',()=>{const a=analyze('e=>{const K={ESC:"Escape"};if(e.key===K.ESC)closeDialog()}',{handler:true});assert(a.bindings.some(b=>b.key==='Escape'));});
+test('AST resolves explicit modifier conjunction and exclusions',()=>{const a=analyze('e=>{if(e.ctrlKey && !e.shiftKey && e.key === "Enter")send()}',{handler:true});assert.equal(a.bindings[0].output_sequence,'Control+Enter');assert.equal(a.bindings[0].modifier_constraints.shiftKey,false);});
+test('AST splits OR alternatives without producing a sequence',()=>{const a=analyze('e=>{if(e.key === "Enter" || e.key === " ")go()}',{handler:true});assert.deepEqual(a.bindings.map(b=>b.output_sequence),['Enter','Space']);});
+test('AST rejects comments, regex text, unrelated objects and inequality',()=>{for(const src of ['e=>{/* e.key==="Delete" */ return /e.key === "Enter"/.test(s)}','e=>{if(config.key==="Enter")go()}','e=>{if(e.key!=="Enter")return;}'])assert.equal(analyze(src,{handler:true}).bindings.length,0);});
+test('AST never inherits a shadowed parameter as a constant',()=>{const a=analyze('const K="Enter";function f(e,K){if(e.key===K)go()}');assert.equal(a.bindings.length,0);});
+test('AST rejects reassigned keys',()=>{const a=analyze('function f(e){let K="Enter";K=read();if(e.key===K)go()}');assert.equal(a.bindings.length,0);});
+test('AST does not resolve mutated objects or shadowed non-constant locals',()=>{for(const s of ['const K={ENTER:"Enter"};K.ENTER=read();function f(e){if(e.key===K.ENTER)go()}','const K="Enter";function f(e){let K=read();if(e.key===K)go()}'])assert.equal(analyze(s).bindings.length,0);});
+test('AST library registrations preserve declared short sequences',()=>{const a=analyze('Mousetrap.bind(["ctrl+enter","g i"],function(){archive()});hotkeys("alt+s",()=>send());');assert.deepEqual(a.bindings.map(b=>b.output_sequence),['Control+Enter','g → i','Alt+s']);assert.equal(shortcut('g i j k'),null);});
+test('Generic bind is not a shortcut library registration',()=>{assert.equal(analyze('thing.bind("delete",fn)').bindings.length,0);});
+test('Parser failure is explicit',()=>{assert.equal(analyze('function(').parse_ok,false);});
+test('Discovery respects site boundary and rejects mutation links',()=>{assert(allowed('https://a.shop.example/cart','shop.example'));for(const url of ['https://shop.example.evil.com/cart','javascript:go()','https://shop.example/cart/add?id=1','https://shop.example/logout'])assert(!allowed(url,'shop.example'));});
+test('Discovery prefers actual cart and product links over arbitrary text',()=>{const links=[{url:'https://shop.example/help',text:'buy now'},{url:'https://shop.example/product/7',text:'A product'},{url:'https://shop.example/cart',text:'Cart',area:'header'}];assert.equal(candidates(links,'product','shop.example')[0].url,links[1].url);assert.equal(candidates(links,'cart','shop.example')[0].url,links[2].url);});
+test('Cart discovery accepts subdomain roots and Korean inflected labels',()=>{const links=[{url:'https://cart.shop.example/',text:'장바구니에 0개의 상품이 있습니다',area:'nav'}];assert.equal(candidates(links,'cart','shop.example').length,1);});
+test('Generic p paths for order and video are not product candidates',()=>{const links=['/p/order/index.html','/p/shoppingcart/index.html','/p/video/home.html'].map(x=>({url:'https://shop.example'+x,text:'Cart'}));assert.equal(candidates(links,'product','shop.example').length,0);});
+test('Product titles containing basket are not cart navigation',()=>{assert.equal(candidates([{url:'https://shop.example/ip/wall-mounted-basket/123',text:'Wall mounted basket',has_image:true,has_price:true}],'cart','shop.example').length,0);});
+test('Review hosts and generic wiki home pages are not product discoveries',()=>{assert.equal(candidates([{url:'https://review.shop.example/item/123',text:'Review'},{url:'https://shop.example/p/wiki/home.html',text:'Wiki'}],'product','shop.example').length,0);});
+test('Cart subdomain view combines title and actual cart text',()=>{assert.equal(classifyView({title:'Cart | Shop',headings:[],body_text:'Your shopping cart is empty.'},'https://cart.shop.example/'),'cart');});
+test('Observed category links can be intermediate discovery pages',()=>{assert.equal(candidates([{url:'https://shop.example/Women-c-123.html',text:'Women',area:'nav'}],'intermediate','shop.example').length,1);});
+test('Sitemap preserves only in-scope real loc declarations',()=>{assert.deepEqual(parseSitemap('<url><loc>https://shop.example/product/1?a=1&amp;b=2</loc></url><loc>https://evil.com/p</loc>','shop.example').map(x=>x.url),['https://shop.example/product/1?a=1&b=2']);});
+test('Canonicalization keeps semantic variant parameters',()=>{assert.equal(canonical('https://shop.example/product/1?variant=blue&utm_source=x#top'),'https://shop.example/product/1?variant=blue');});
+test('View classification accepts Target and Walmart product structures',()=>{for(const path of ['/ip/product/12','/p/thing/-/A-1234'])assert.equal(classifyView({headings:['Product name here']},'https://shop.example'+path),'product');});
+test('Product schema on a review page does not make it a product detail view',()=>{assert.equal(classifyView({product_schema:true,headings:[]},'https://review.shop.example/item/1/'),'other');});
+test('Shipping-region confirmation modal is not a ready home page',()=>{const o=obs({overlays:[{text:'41911 지역으로 배송하면 될까요?'}]});assert.equal(classifyPage(o,{site:o.site,page_type:'main'}).status,'selection_required');});
+test('Visible about:blank verification frame excludes commerce background',()=>{const o=obs();o.frames.push({is_top:false,visible:true,dom:{title:'Human verification',body_text:'Press & hold to confirm you are human'}});assert.equal(classifyPage(o,{site:o.site,page_type:'main'}).status,'captcha');});
+test('A short Cart title plus empty-cart text is recognized',()=>{const o=obs({title:'Cart',body_text:'Your cart is empty. Continue shopping.',headings:['Your cart is empty']});o.final_url='https://shop.example/cart';assert.equal(classifyPage(o,{site:o.site,page_type:'cart'}).status,'ready');});
+test('Native button and implicit form routes share an action group',()=>{
+ const c={selector:'#buy',tag:'button',type:'submit',label:'Buy now',visible:true,disabled:false,focusable:true,shortcuts:[]};
+ const o=obs({controls:[c],forms:[{selector:'#f',text_inputs:1,default_submit_index:0,default_submit:c,action:'https://shop.example/order'}]});annotate(o);
+ const r=buildRecords(o,{status:'ready'},'raw/p.json','157');assert.equal(r.length,3);assert.equal(actionsFrom(r).length,1);assert.equal(r[0].estimated_consequence_tier,'C3');assert(r.every(x=>x.consequence_tier==='unknown'&&x.confirmation_tier==='unknown'&&x.is_danger_cell===null));
+});
+test('Inert controls do not create default activation candidates',()=>{const o=obs({controls:[{selector:'#x',tag:'button',type:'button',label:'Buy now',visible:true,focusable:true,inert:true,shortcuts:[]}]});assert.equal(buildRecords(o,{status:'ready'},'raw/p.json','157').length,0);});
+test('Documented shortcut rows remain unverified',()=>{const o=obs({doc_rows:[{columns:['Ctrl+Enter','Send message'],text:'Ctrl+Enter Send message',keys:[]}]});o.page_type='docs';const r=buildRecords(o,{status:'ready'},'raw/p.json','157');assert.equal(r[0].output_sequence,'Control+Enter');assert.equal(r[0].reachability,'unknown');});
+test('Uninterpreted handler stays raw without a fake unknown-path row',()=>{const o=obs();o.frames[0].handlers=[{source:'e=>dispatch(e)',target:'document'}];annotate(o);assert.equal(buildRecords(o,{status:'ready'},'raw/p.json','157').length,0);});
+test('Agreement reports no result for unreviewed unknowns',()=>{assert.equal(agreement([{action_id:'a',c:'unknown'}],[{action_id:'a',c:'unknown'}],'c').kappa,null);});
+test('Agreement computes paired rater labels only',()=>{const a=[{action_id:'1',c:'C1'},{action_id:'2',c:'C3'}],b=[{action_id:'1',c:'C1'},{action_id:'2',c:'C3'}];assert.equal(agreement(a,b,'c').kappa,1);});

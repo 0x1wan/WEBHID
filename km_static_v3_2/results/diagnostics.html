@@ -1,0 +1,44 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><title>v2.2 진단 결과</title><style>body{font:17px/1.7 system-ui;max-width:1100px;margin:36px auto;padding:0 24px}table{border-collapse:collapse}td,th{border:1px solid #ddd;padding:8px 14px}pre{white-space:pre-wrap;background:#f4f7fa;padding:16px}</style><h1>v2.2: v3 구현을 위한 근거 진단</h1><p>경로 662개 · 대상 그룹 343개</p><p>확정 위험 등급과 아래 관측 진단은 별도다. 모르는 등급에 임의 값을 넣지 않고, 어떤 연결이 끊겼는지 기록했다.</p><h2>binding_states</h2><pre>{
+  "native_path_identified": 569,
+  "key_condition_resolved": 46,
+  "condition_partial": 46,
+  "declaration_only": 1
+}</pre><h2>target_states</h2><pre>{
+  "dom_target_identified": 570,
+  "global_listener_only": 21,
+  "dom_listener_identified": 71
+}</pre><h2>effect_states</h2><pre>{
+  "handler_source_linked": 314,
+  "effect_not_linked": 192,
+  "form_destination_observed": 34,
+  "handler_effect_syntax": 82,
+  "call_name_only": 35,
+  "label_only": 4,
+  "navigation_destination_observed": 1
+}</pre><h2>handler_primary_reasons</h2><pre>{
+  "indirect_dispatch_or_framework_wrapper": 536,
+  "key_used_without_supported_condition": 209,
+  "dynamic_key_operand": 20,
+  "no_key_condition_in_listener": 11,
+  "key_with_extra_conditions": 36,
+  "native_or_bound_function": 346,
+  "key_conditions_extracted": 26,
+  "source_truncated": 4
+}</pre><h2>근거 공백</h2><table><tr><th>이유</th><th>경로</th><th>대상 그룹</th></tr><tr><td>결과·복원 가능성 근거 미확보</td><td>662</td><td>343</td></tr><tr><td>추가 확인 흐름 미관측</td><td>662</td><td>343</td></tr><tr><td>실제 포커스·활성화 경로 미관측</td><td>570</td><td>280</td></tr><tr><td>호출된 함수의 실제 구현 연결 필요</td><td>349</td><td>188</td></tr><tr><td>활성화될 때 처리하는 코드 연결 필요</td><td>192</td><td>98</td></tr><tr><td>실제 키 실행 미관측</td><td>92</td><td>63</td></tr><tr><td>키 외의 실행 조건 해석 필요</td><td>46</td><td>36</td></tr><tr><td>전역 리스너의 적용 대상 확인 필요</td><td>21</td><td>21</td></tr><tr><td>전송 대상의 처리 의미 확인 필요</td><td>36</td><td>16</td></tr><tr><td>이름만으로 효과를 확정할 수 없음</td><td>4</td><td>2</td></tr><tr><td>browser_accesskey_chord_unresolved</td><td>1</td><td>1</td></tr></table><p>이유별 중복 집계다. 대상 그룹은 사이트 내 의미 중복 검토 전이다.</p><h2>v3 작업량의 출발점</h2><pre>[
+  {
+    "work_item": "resolve_called_function_and_scope",
+    "action_groups": 187
+  },
+  {
+    "work_item": "link_control_to_click_or_delegated_handler",
+    "action_groups": 98
+  },
+  {
+    "work_item": "trace_confirmation_and_result_evidence",
+    "action_groups": 42
+  },
+  {
+    "work_item": "resolve_destination_contract_and_confirmation_flow",
+    "action_groups": 16
+  }
+]</pre></html>

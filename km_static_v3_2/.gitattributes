@@ -1,0 +1,2 @@
+# Preserve exact bytes so run.json source SHA256 checks remain portable.
+* -text

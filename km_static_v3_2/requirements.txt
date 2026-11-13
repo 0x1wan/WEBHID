@@ -1,0 +1,2 @@
+# Optional review sheet only. Core collector uses Node.js; see package.json.
+openpyxl==3.1.5
