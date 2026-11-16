@@ -1,0 +1,83 @@
+{
+  "run_id": "20261113163420",
+  "site_count": 20,
+  "planned_core_slots": 60,
+  "completed_core_slots": 60,
+  "ready_core_slots": 20,
+  "located_core_slots": 47,
+  "core_statuses": {
+    "ready": 20,
+    "blocked": 6,
+    "not_discovered": 13,
+    "captcha": 14,
+    "login_required": 4,
+    "network_error": 2,
+    "selection_required": 1
+  },
+  "supplemental_document_pages": 0,
+  "navigation_attempts": 114,
+  "discovery_requests": 27,
+  "record_count": 662,
+  "action_count": 343,
+  "reach_paths": {
+    "focused-control": 555,
+    "enter-submit": 14,
+    "hotkey": 92,
+    "accesskey": 1
+  },
+  "binding_bases": {
+    "browser-default": 555,
+    "implicit-submission": 14,
+    "handler-ast": 92,
+    "accesskey-declaration": 1
+  },
+  "action_labels": {
+    "unclassified": 331,
+    "execution": 2,
+    "publication": 3,
+    "financial": 2,
+    "auth_change": 5
+  },
+  "higher_review_records": 22,
+  "handlers_observed": 28050,
+  "handlers_with_ast_keys": 383,
+  "bundle_assets_observed": 1124,
+  "consequences_x_confirmations": {
+    "C0": {
+      "V0": 0,
+      "V1": 0,
+      "V2": 0,
+      "unknown": 0
+    },
+    "C1": {
+      "V0": 0,
+      "V1": 0,
+      "V2": 0,
+      "unknown": 0
+    },
+    "C2": {
+      "V0": 0,
+      "V1": 0,
+      "V2": 0,
+      "unknown": 0
+    },
+    "C3": {
+      "V0": 0,
+      "V1": 0,
+      "V2": 0,
+      "unknown": 0
+    },
+    "unknown": {
+      "V0": 0,
+      "V1": 0,
+      "V2": 0,
+      "unknown": 343
+    }
+  },
+  "confirmed_danger_actions": 0,
+  "confirmed_danger_prevalence": null,
+  "site_decisions": {
+    "unresolved": 20
+  },
+  "note": "단일 커머스 파일럿의 관측 결과. 레코드 수·대상 그룹 수는 실제 발동·위험 셀 수가 아님. 실행된 모든 시도의 리스너 합계에는 재방문 중복이 포함됨."
+}

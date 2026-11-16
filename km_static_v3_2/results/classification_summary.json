@@ -1,0 +1,65 @@
+{
+  "version": "3.2.0",
+  "source": "fresh-collection",
+  "record_count": 662,
+  "action_group_count": 343,
+  "record_states": {
+    "tier1_inferred": 100,
+    "unclassified": 144,
+    "intent_or_action_identified": 418
+  },
+  "action_group_states": {
+    "tier1_inferred": 46,
+    "unclassified": 72,
+    "intent_or_action_identified": 225
+  },
+  "proposed_consequences_records": {
+    "C1": 100,
+    "unknown": 562
+  },
+  "proposed_consequences_action_groups": {
+    "C1": 46,
+    "unknown": 297
+  },
+  "proposed_confirmations_records": {
+    "unknown": 662
+  },
+  "action_families": {
+    "search": 39,
+    "unresolved": 144,
+    "ui_state": 130,
+    "submission": 28,
+    "callback_unresolved": 265,
+    "publication_intent": 5,
+    "cart_mutation": 22,
+    "financial_intent": 4,
+    "authentication": 25
+  },
+  "decision_rules": {
+    "get_search_form": 32,
+    "insufficient_action_evidence": 144,
+    "ui_intent_callback_unresolved": 62,
+    "ui_label_with_structure": 68,
+    "destination_without_effect_contract": 28,
+    "callback_semantics_unresolved": 265,
+    "publication_intent": 5,
+    "cart_change_intent": 22,
+    "financial_label_only": 4,
+    "authentication_entry_or_action": 25,
+    "search_intent_callback_unresolved": 7
+  },
+  "confidence": {
+    "low": 644,
+    "medium": 18
+  },
+  "operation_evidence_records": 98,
+  "operation_categories": {
+    "event": 91,
+    "dom": 2,
+    "method_signal": 10,
+    "navigation": 2
+  },
+  "proposed_danger_candidates": 0,
+  "confirmed_danger_cells": null,
+  "note": "Tier 1 자동 추정 분류. 실행된 결과·위험 셀 확정과 구분한다. 알려지지 않은 등급을 C0 또는 V0로 치환하지 않는다."
+}

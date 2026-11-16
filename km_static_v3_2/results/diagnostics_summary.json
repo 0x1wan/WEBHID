@@ -1,0 +1,144 @@
+{
+  "purpose": "v3 implementation diagnostics, not a final risk prevalence estimate",
+  "record_count": 662,
+  "action_group_count": 343,
+  "risk_states": {
+    "candidate": {
+      "records": 0,
+      "action_groups": 0
+    },
+    "confirmed": {
+      "records": 0,
+      "action_groups": 0
+    },
+    "excluded": {
+      "records": 0,
+      "action_groups": 0
+    },
+    "unresolved": {
+      "records": 662,
+      "action_groups": 343
+    }
+  },
+  "binding_states": {
+    "native_path_identified": 569,
+    "key_condition_resolved": 46,
+    "condition_partial": 46,
+    "declaration_only": 1
+  },
+  "target_states": {
+    "dom_target_identified": 570,
+    "global_listener_only": 21,
+    "dom_listener_identified": 71
+  },
+  "effect_states": {
+    "handler_source_linked": 314,
+    "effect_not_linked": 192,
+    "form_destination_observed": 34,
+    "handler_effect_syntax": 82,
+    "call_name_only": 35,
+    "label_only": 4,
+    "navigation_destination_observed": 1
+  },
+  "confirmation_states": {
+    "flow_not_observed": 662
+  },
+  "active_key_handlers_on_selected_pages": 1188,
+  "handler_primary_reasons": {
+    "indirect_dispatch_or_framework_wrapper": 536,
+    "key_used_without_supported_condition": 209,
+    "dynamic_key_operand": 20,
+    "no_key_condition_in_listener": 11,
+    "key_with_extra_conditions": 36,
+    "native_or_bound_function": 346,
+    "key_conditions_extracted": 26,
+    "source_truncated": 4
+  },
+  "evidence_gaps": [
+    {
+      "reason": "result_and_reversibility_unobserved",
+      "records": 662,
+      "action_groups": 343,
+      "sites": 10
+    },
+    {
+      "reason": "confirmation_flow_not_observed",
+      "records": 662,
+      "action_groups": 343,
+      "sites": 10
+    },
+    {
+      "reason": "focus_and_activation_not_observed",
+      "records": 570,
+      "action_groups": 280,
+      "sites": 10
+    },
+    {
+      "reason": "called_function_body_not_resolved",
+      "records": 349,
+      "action_groups": 188,
+      "sites": 8
+    },
+    {
+      "reason": "activation_handler_not_linked",
+      "records": 192,
+      "action_groups": 98,
+      "sites": 7
+    },
+    {
+      "reason": "key_execution_not_observed",
+      "records": 92,
+      "action_groups": 63,
+      "sites": 3
+    },
+    {
+      "reason": "additional_branch_conditions_unresolved",
+      "records": 46,
+      "action_groups": 36,
+      "sites": 3
+    },
+    {
+      "reason": "event_target_scope_unresolved",
+      "records": 21,
+      "action_groups": 21,
+      "sites": 3
+    },
+    {
+      "reason": "backend_effect_contract_unobserved",
+      "records": 36,
+      "action_groups": 16,
+      "sites": 7
+    },
+    {
+      "reason": "label_does_not_determine_effect",
+      "records": 4,
+      "action_groups": 2,
+      "sites": 2
+    },
+    {
+      "reason": "browser_accesskey_chord_unresolved",
+      "records": 1,
+      "action_groups": 1,
+      "sites": 1
+    }
+  ],
+  "v3_priorities": [
+    {
+      "work_item": "resolve_called_function_and_scope",
+      "action_groups": 187
+    },
+    {
+      "work_item": "link_control_to_click_or_delegated_handler",
+      "action_groups": 98
+    },
+    {
+      "work_item": "trace_confirmation_and_result_evidence",
+      "action_groups": 42
+    },
+    {
+      "work_item": "resolve_destination_contract_and_confirmation_flow",
+      "action_groups": 16
+    }
+  ],
+  "note": "진단 상태는 관측 근거를 요약하며 위험 등급을 대신하지 않는다. 한 항목에 여러 근거 공백이 있어 이유별 합계는 중복된다. 핸들러 원인은 선택된 정상 화면의 활성 키 리스너 기준이다."
+}
