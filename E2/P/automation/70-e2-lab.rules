@@ -1,0 +1,7 @@
+# Initial Linux workstation setup only. No browser permission is granted here.
+# Runtime Raw HID: restrict to the exact E2 VID/PID combinations.
+SUBSYSTEM=="hidraw", ATTRS{idVendor}=="3434", ATTRS{idProduct}=="052c", TAG+="uaccess"
+SUBSYSTEM=="hidraw", ATTRS{idVendor}=="3434", ATTRS{idProduct}=="052d", TAG+="uaccess"
+SUBSYSTEM=="hidraw", ATTRS{idVendor}=="3435", ATTRS{idProduct}=="052c", TAG+="uaccess"
+# STM32 ROM DFU is a separate device from the keyboard runtime.
+SUBSYSTEM=="usb", ATTR{idVendor}=="0483", ATTR{idProduct}=="df11", TAG+="uaccess"

@@ -1,5 +1,7 @@
 # E2 실행과 재현
 
+현재 기본 실행은 [MINIMAL.md](MINIMAL.md)의 자동 절차입니다. 아래는 원본 전체 재현 절차이며, 기본 8개를 제외한 펌웨어는 `archive/bins/`에서 선택합니다. Python이 PATH에 없는 이 Windows PC에서는 `start-lab.cmd`가 동봉 런타임을 찾습니다.
+
 ## 바로 실행
 
 장치는 **Keychron C2 Pro V2 ANSI Non-Light / STM32F401** 전용입니다. 다른 보드에 이 바이너리를 쓰지 않습니다.

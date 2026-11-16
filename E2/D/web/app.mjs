@@ -3,10 +3,15 @@ import {logData,compactRecord} from './logging.mjs';
 import {hex,sha256,sleep,frame,matches,unpackFirmware} from './core.mjs';
 import {DfuSe} from './dfuse.mjs';
 import {controlFilters,isControl,inspectFirmware,testFeature} from './experiment.mjs';
+import {installRunner} from './runner.mjs?v=9';
+import {waitForPairedDfu} from './paired-dfu.mjs';
 const $ = id => document.getElementById(id);
 const sessionId = crypto.randomUUID();
 let runId, db, devices=[], dfu=null, firmware=null, fileMeta=null, busy=false, buildManifest=null, catalog=[];
 let events=[], persist=Promise.resolve(), seq=0, phase='setup';
+const actions=new Map();
+let diskPersist=Promise.resolve();
+let diskFailure=null,cellExclusive=false,plannedReload=false;
 const started=performance.now();
 const errorData = error => ({name:error?.name || 'Error',message:error?.message || String(error),stack:error?.stack || null});
 try {runId=localStorage.getItem('e2.currentRun') || crypto.randomUUID(); localStorage.setItem('e2.currentRun',runId);} catch {runId=crypto.randomUUID();}
@@ -24,9 +29,15 @@ function appendLogLine(record){
 }
 function log(event,data={},level='info') {
   data=logData(event,data,level);if(data===null)return;
+  data=structuredClone(data); // Freeze evidence before queued persistence or later cell mutations.
   const record={schema:1,runId,sessionId,seq:++seq,time:new Date().toISOString(),
     elapsedMs:Math.round((performance.now()-started)*1000)/1000,phase,condition:$('condition').value,event,level,data};
   events.push(record);
+  diskPersist=diskPersist.then(async()=>{
+    const response=await fetch('/api/events',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(record)});
+    if(!response.ok)throw Error(`HTTP ${response.status}`);
+    if(!diskFailure)$('diskStatus').textContent='자동 저장 중 · E2/local-results/'+runId;
+  }).catch(e=>{diskFailure=e;$('diskStatus').textContent=`디스크 저장 실패: ${e.message} · JSON 로그 저장 버튼을 사용하세요.`;});
   console[level === 'error' ? 'error' : 'log'](event,record);
   // View resets never remove original records from memory or IndexedDB.
   if(inLogView(record))appendLogLine(record);
@@ -58,9 +69,12 @@ function state() {
   $('variant').disabled=busy;
   $('flash').disabled=busy||!dfu||!firmware||!$('confirmBoard').checked;
   for(const id of ['ping','boot'])$(id).disabled=busy||!current();
+  if(cellExclusive){
+    for(const id of ['variant','firmware','device','confirmBoard','newRun','probe','enumerate','grant','forgetHid','ping','boot','connectDfu','flash','note'])$(id).disabled=true;
+  }
 }
-function action(id,fn){$(id).addEventListener('click',async()=>{
-  if(busy)return;
+function action(id,fn){actions.set(id,fn);$(id).addEventListener('click',async()=>{
+  if(busy||cellExclusive)return;
   busy=true;state();log('ui.action.begin',{action:id});
   try {await fn();log('ui.action.end',{action:id});}
   catch(error){log('ui.action.error',{action:id,...errorData(error)},'error');
@@ -168,6 +182,7 @@ action('forgetHid',async()=>{
 action('grant',async()=>{phase='reauthorization';const filters=[...controlFilters,{usagePage:0xff62,usage:1}];log('hid.requestDevice.begin',{filters});
   const selected=await navigator.hid.requestDevice({filters});
   log('hid.requestDevice.result',{count:selected.length,devices:selected.map(hidInfo),cancelled:selected.length===0});await enumerate('after-explicit-grant');
+  return selected.length>0;
 });
 action('ping',async()=>{phase='control';const rx=await exchange(current(),2);log('firmware.info',{id:new TextDecoder().decode(rx.slice(12)).replace(/\0+$/,'')});await exchange(current(),1,crypto.getRandomValues(new Uint8Array(20)));});
 action('boot',async()=>{phase='boot-transition';await exchange(current(),3,new TextEncoder().encode('BOOT'));log('hid.boot.acknowledged',{expectedDisconnectAfterMs:500});});
@@ -178,8 +193,28 @@ action('connectDfu',async()=>{phase='dfu-authorization';
     note:'이 Serial은 DFU 부트로더의 값이며 실행 중 HID의 Serial로 해석하지 않습니다.'});
   if(dfu)await dfu.device.close().catch(()=>{});
   dfu=null;const candidate=new DfuSe(d,log);try{await candidate.open();dfu=candidate;}catch(e){await d.close().catch(()=>{});throw e;}
+  if(d.serialNumber)localStorage.setItem('e2.dfu.serial',d.serialNumber);
   $('flashStatus').textContent=`DFU 준비 완료 · ${dfu.transferSize}바이트 전송`;
 });
+
+async function connectSavedDfu(){
+  const device=await waitForPairedDfu({getDevices:()=>navigator.usb.getDevices(),sleep,log,serialNumber:localStorage.getItem('e2.dfu.serial')});
+  if(!device)return false;
+  if(dfu)await dfu.device.close().catch(()=>{});
+  dfu=null;const candidate=new DfuSe(device,log);
+  try{await candidate.open();dfu=candidate;if(device.serialNumber)localStorage.setItem('e2.dfu.serial',device.serialNumber);return true;}catch(e){await candidate.device.close().catch(()=>{});throw e;}
+}
+async function loadPackaged(id){
+  const row=catalog.find(v=>v.id===id);if(!row)throw Error(`알 수 없는 조건: ${id}`);
+  const response=await fetch('/bins/'+encodeURIComponent(row.file),{cache:'no-store'});
+  if(!response.ok)throw Error(`펌웨어 로드 실패: ${response.status}`);
+  const bytes=new Uint8Array(await response.arrayBuffer());const hash=await sha256(bytes);
+  if(hash!==row.build.sha256)throw Error('배포 펌웨어 SHA-256 불일치');
+  const unpacked=unpackFirmware(bytes);
+  firmware=unpacked.payload;fileMeta={name:row.file,size:bytes.length,sha256:hash,payloadSha256:await sha256(firmware),caseId:id,caseVerifiedByHash:true};
+  $('variant').value=id;showCase('runner-sha256');$('fileInfo').textContent=`${row.file} · SHA-256 검증 완료`;
+  log('firmware.selected',fileMeta);state();
+}
 action('flash',async()=>{phase='flash';const selectedFirmware=firmware;const selectedMeta=fileMeta;
   const plan=dfu.plan(selectedFirmware);log('flash.begin',{file:selectedMeta,plan});
   await dfu.flash(selectedFirmware,(step,done,total)=>{$('progress').value=done/total;$('flashStatus').textContent=`${step}: ${done.toLocaleString()} / ${total.toLocaleString()}바이트`;});
@@ -195,7 +230,7 @@ action('flash',async()=>{phase='flash';const selectedFirmware=firmware;const sel
   log('flash.runtime_observation',{hidAuthorizedDeviceSeen:seen,grantPromptCalled:false,
     note:'미노출은 새 식별자의 권한 미적용일 수 있습니다. 실행 실패로 단정하지 않습니다.'});
   $('flashStatus').textContent=seen?'쓰기·읽기 검증 완료 · 승인된 HID 재노출 관측':'쓰기·읽기 검증 완료 · 10초 내 승인된 HID 미노출 (원인 미판정)';
-  await measure('post-flash-without-requestDevice');
+  return measure('post-flash-without-requestDevice');
 });
 $('firmware').addEventListener('change',async()=>{
   firmware=null;fileMeta=null;state();const file=$('firmware').files[0];if(!file)return;
@@ -264,7 +299,7 @@ action('newRun',async()=>{await persist;log('run.end');await persist;runId=crypt
 });
 window.addEventListener('error',e=>log('window.error',errorData(e.error||e.message),'error'));
 window.addEventListener('unhandledrejection',e=>log('window.unhandledrejection',errorData(e.reason),'error'));
-window.addEventListener('beforeunload',e=>{if(busy){e.preventDefault();e.returnValue='';}});
+window.addEventListener('beforeunload',e=>{if(busy&&!plannedReload){e.preventDefault();e.returnValue='';}});
 if(navigator.hid)for(const type of ['connect','disconnect'])navigator.hid.addEventListener(type,e=>log(`hid.${type}`,hidInfo(e.device)));
 if(navigator.usb)for(const type of ['connect','disconnect'])navigator.usb.addEventListener(type,e=>log(`usb.${type}`,{vendorId:e.device.vendorId,productId:e.device.productId,productName:e.device.productName,serialNumber:e.device.serialNumber}));
 try{
@@ -275,12 +310,13 @@ $('runInfo').textContent=`실험 ${runId} · 세션 ${sessionId}`;
 const supported=isSecureContext&&!!navigator.hid&&!!navigator.usb;
 $('capability').textContent=supported?'WebHID · WebUSB 사용 가능':'Chrome/Edge의 localhost에서 실행하세요';
 log('session.begin',{url:location.href,origin:location.origin,secureContext:isSecureContext,userAgent:navigator.userAgent,
-  toolVersion:'e2-s00-s21-v2.5-numbered-tlc',
+  toolVersion:'e2-cell-v9-paired-dfu-navigation',
   userAgentData:navigator.userAgentData?.toJSON(),language:navigator.language,platform:navigator.platform,
   timeZone:Intl.DateTimeFormat().resolvedOptions().timeZone,hid:!!navigator.hid,usb:!!navigator.usb,
   legacyReference:{board:'keychron/c2_pro_v2/ansi/non_light',firmwareId:'E2_BASE:v1',vid:0x3434,pid:0x052c,serial:'E2-LAB-0001'},
   note:'legacyReference는 이전 실증용 설계값입니다. S00~S21 예상값은 선택한 실험과 variant manifest에 기록합니다. 브라우저 전체 버전과 OS 빌드도 실험 메모에 기록하세요.'});
 if(navigator.userAgentData?.getHighEntropyValues)navigator.userAgentData.getHighEntropyValues(['fullVersionList','platformVersion','architecture','bitness']).then(value=>log('environment.highEntropyUA',value)).catch(e=>log('environment.ua.unavailable',errorData(e)));
+try{const response=await fetch('/api/environment');if(!response.ok)throw Error(`HTTP ${response.status}`);log('environment.host',await response.json());}catch(e){log('environment.host.unavailable',errorData(e));}
 try{const response=await fetch('./build.json',{cache:'no-store'});if(!response.ok)throw Error(`HTTP ${response.status}`);buildManifest=await response.json();log('package.build_manifest',buildManifest);}
 catch(e){log('package.build_manifest.unavailable',errorData(e));}
 try{const response=await fetch('./variants.json',{cache:'no-store'});if(!response.ok)throw Error(`HTTP ${response.status}`);const manifest=await response.json();catalog=manifest.variants;
@@ -288,3 +324,8 @@ try{const response=await fetch('./variants.json',{cache:'no-store'});if(!respons
   log('package.variant_manifest',manifest);showCase('initial-load');
 }catch(e){log('package.variant_manifest.unavailable',errorData(e));}
 state();
+installRunner({actions,log,measure,enumerate,loadPackaged,connectSavedDfu,sleep,isControl:isLab,
+  current,selectedCase,select:id=>{$('variant').value=id;showCase('runner');},
+  catalog,flush:async()=>{await persist;await diskPersist;if(diskFailure)throw Error(`디스크 저장 미완료: ${diskFailure.message}`);},run:()=>runId,
+  reload:()=>{plannedReload=true;location.reload();},exclusive:value=>{cellExclusive=value;if(value)for(const id of ['variant','firmware','device','confirmBoard','newRun','probe','enumerate','grant','forgetHid','ping','boot','connectDfu','flash','note'])$(id).disabled=true;},
+  lock:value=>{busy=value;state();},boardConfirmed:()=>$('runnerBoard').checked});

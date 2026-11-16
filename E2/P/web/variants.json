@@ -1,0 +1,164 @@
+{
+  "variants": [
+    {
+      "id": "S00",
+      "file": "E2_S00_BASE.bin",
+      "expectedFirmwareId": "E2_S00:v2",
+      "expected": {
+        "vid": 13364,
+        "pid": 1324,
+        "serial": "E2-LAB-0001",
+        "productName": "Keychron C2 Pro V2 Non-Light",
+        "manufacturer": "Keychron",
+        "bcdDevice": 256,
+        "usagePage": 65376,
+        "usage": 97
+      },
+      "descriptorMode": "base",
+      "build": {
+        "sha256": "a14f2685da0da097785a33ee98e74c723adcaca5a1def31522b87ceea3fbb75c",
+        "payloadSha256": "aec713c99b57ccd77777479bb842b9db06f58b65e436dffbcfc5fa7c4d1716d5"
+      }
+    },
+    {
+      "id": "S01",
+      "file": "E2_S01_SERIAL.bin",
+      "expectedFirmwareId": "E2_S01:v2",
+      "expected": {
+        "vid": 13364,
+        "pid": 1324,
+        "serial": "E2-LAB-0002",
+        "productName": "Keychron C2 Pro V2 Non-Light",
+        "manufacturer": "Keychron",
+        "bcdDevice": 256,
+        "usagePage": 65376,
+        "usage": 97
+      },
+      "descriptorMode": "base",
+      "build": {
+        "sha256": "9404a59823d4fb02e1bc16883372dbf1e2141e356142900fe3675ae62e61d5d2",
+        "payloadSha256": "df90d9097d6e181c7fb54ffcf34001fafd788185b9eb71f07f1c9811871923ac"
+      }
+    },
+    {
+      "id": "S02",
+      "file": "E2_S02_PID.bin",
+      "expectedFirmwareId": "E2_S02:v2",
+      "expected": {
+        "vid": 13364,
+        "pid": 1325,
+        "serial": "E2-LAB-0001",
+        "productName": "Keychron C2 Pro V2 Non-Light",
+        "manufacturer": "Keychron",
+        "bcdDevice": 256,
+        "usagePage": 65376,
+        "usage": 97
+      },
+      "descriptorMode": "base",
+      "build": {
+        "sha256": "3201e36721e16c84dae3a068259501b3f87dbf71eeb89d61ecb2ad9ed4fe454c",
+        "payloadSha256": "f1754852a3722d7c77a97c13cae24be3fe8e0dc130e2fd7cbdccc634f20fd894"
+      }
+    },
+    {
+      "id": "S03",
+      "file": "E2_S03_VID.bin",
+      "expectedFirmwareId": "E2_S03:v2",
+      "expected": {
+        "vid": 13365,
+        "pid": 1324,
+        "serial": "E2-LAB-0001",
+        "productName": "Keychron C2 Pro V2 Non-Light",
+        "manufacturer": "Keychron",
+        "bcdDevice": 256,
+        "usagePage": 65376,
+        "usage": 97
+      },
+      "descriptorMode": "base",
+      "build": {
+        "sha256": "61f2ebb41f913a029ed25ebf60a5de9e8195e9ddd7de4fd4749f4c62e54b9c7c",
+        "payloadSha256": "c0873b73a099497dc94d3cd09ff67189cb2df15759ae2b9df1d2277616c81cce"
+      }
+    },
+    {
+      "id": "S04",
+      "file": "E2_S04_NO_SERIAL.bin",
+      "expectedFirmwareId": "E2_S04:v2",
+      "expected": {
+        "vid": 13364,
+        "pid": 1324,
+        "serial": null,
+        "productName": "Keychron C2 Pro V2 Non-Light",
+        "manufacturer": "Keychron",
+        "bcdDevice": 256,
+        "usagePage": 65376,
+        "usage": 97
+      },
+      "descriptorMode": "base",
+      "build": {
+        "sha256": "e1b2868c72d5f2a772a4e5799d5a036550dc483534864caa61d925165595f475",
+        "payloadSha256": "54e1d431fba26cbbc3701f2f30d7261a614cbe568d6949c336a7c1c919ad00a7"
+      }
+    },
+    {
+      "id": "S05",
+      "file": "E2_S05_EMPTY_SERIAL.bin",
+      "expectedFirmwareId": "E2_S05:v2",
+      "expected": {
+        "vid": 13364,
+        "pid": 1324,
+        "serial": "",
+        "productName": "Keychron C2 Pro V2 Non-Light",
+        "manufacturer": "Keychron",
+        "bcdDevice": 256,
+        "usagePage": 65376,
+        "usage": 97
+      },
+      "descriptorMode": "base",
+      "build": {
+        "sha256": "000195a9a40712ff748c1f36fecb7a5b9093b7000df0a23e24ce0334dbde56cb",
+        "payloadSha256": "17aac589fd92cd7501a192658ff1dadc93a2a8573eb6ec5aa4dbe59e41571688"
+      }
+    },
+    {
+      "id": "S08",
+      "file": "E2_S08_PRODUCT_NAME.bin",
+      "expectedFirmwareId": "E2_S08:v2",
+      "expected": {
+        "vid": 13364,
+        "pid": 1324,
+        "serial": "E2-LAB-0001",
+        "productName": "E2 Lab Renamed",
+        "manufacturer": "Keychron",
+        "bcdDevice": 256,
+        "usagePage": 65376,
+        "usage": 97
+      },
+      "descriptorMode": "base",
+      "build": {
+        "sha256": "a2c0249104e4bf2b1c4c028b04655b1081ca7537b0d699ac5d8cbc71999572a0",
+        "payloadSha256": "c99afd6750e40e71260443acb505708fe21932c68ad70d1f169be4f8df4d903f"
+      }
+    },
+    {
+      "id": "S15",
+      "file": "E2_S15_ADD_FEATURE_REPORT.bin",
+      "expectedFirmwareId": "E2_S15:v2",
+      "expected": {
+        "vid": 13364,
+        "pid": 1324,
+        "serial": "E2-LAB-0001",
+        "productName": "Keychron C2 Pro V2 Non-Light",
+        "manufacturer": "Keychron",
+        "bcdDevice": 256,
+        "usagePage": 65376,
+        "usage": 97
+      },
+      "descriptorMode": "add_feature",
+      "build": {
+        "sha256": "3bf143be18d4198b29974f869610dd9020e505a53d304a2a4c7d49b786677886",
+        "payloadSha256": "409dd0a0be248c779981281d7714be567040cfa1319d6cd1e753b468edc14394"
+      }
+    }
+  ]
+}

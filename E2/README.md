@@ -1,7 +1,4 @@
 # E2
 
-USB 식별자와 HID descriptor를 바꿨을 때 브라우저 승인이 유지되는지 확인하는 실험입니다.
-
-Keychron C2 Pro V2 Non-Light를 사용해 19개 변경 조건과 Serial 없는 장치의 5개 연결 조건을 관찰했습니다. Windows Chrome에서 확인한 결과이며, 다른 환경은 별도 검증이 필요합니다.
-
-[실행 방법](SETUP.md) · [결과 표](results/RESULTS.md) · [실험 절차와 인계](results/HANDOVER.txt)
+- [D](D/): 기존 실험 코드와 자료
+- [P](P/): WebHID 권한 기본 회차
