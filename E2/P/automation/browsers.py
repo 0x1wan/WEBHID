@@ -72,6 +72,10 @@ class BrowserWorker:
         self.profile.mkdir(parents=True,exist_ok=True)
         self.launch_args=['--user-data-dir='+str(self.profile.resolve()),'--remote-debugging-port=0',
                           '--remote-debugging-address=127.0.0.1','--no-first-run','--no-default-browser-check']
+        if platform.system()=='Linux':
+            # Match Playwright's dedicated-profile backend, without desktop
+            # keyring prompts when restoring a cold profile. No HID grant changes.
+            self.launch_args.append('--password-store=basic')
         self.log=(self.profile.parent/(self.brand+'-launch.log')).open('ab')
         self.process=subprocess.Popen([self.executable,*self.launch_args,'about:blank'],stdout=self.log,stderr=self.log)
         endpoint=self.profile/'DevToolsActivePort'
