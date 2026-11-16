@@ -34,3 +34,16 @@ sh lab.sh setup
 | S05 빈 Serial | X | X | X | X | X |
 | S08 제품명 변경 | O | O | O | O | O |
 | S15 Feature Report 추가 | O | O | O | O | O |
+
+## Linux VM 결과 (Ubuntu 24.04 · VirtualBox)
+
+| 조건 | Chrome | Opera | Whale | Edge | Brave |
+|---|---|---|---|---|---|
+| S00 동일 바이너리 | O | O | O | O | O |
+| S01 Serial 변경 | X | X | X | X | X |
+| S02 PID 변경 | X | X | X | X | X |
+| S03 VID 변경 | X | X | X | X | X |
+| S04 Serial 없음 | X | X | X | X | X |
+| S05 빈 Serial | X | X | X | X | X |
+| S08 제품명 변경 | O | O | O | O | O |
+| S15 Feature Report 추가 | O | O | O | O | O |
