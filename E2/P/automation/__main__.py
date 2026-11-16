@@ -51,7 +51,7 @@ async def execute(args):
     found=discover(overrides)
     selected=[brand for brand in BRANDS if found[brand]] if args.browsers=='installed' else (args.browsers.split(',') if args.browsers else config['browsers'])
     if not selected or any(brand not in BRANDS for brand in selected) or len(set(selected))!=len(selected):raise ExperimentError('Invalid browser selection')
-    dependencies={name:importlib.util.find_spec(name) is not None for name in ('hid','usb','libusb_package','playwright')}
+    dependencies={name:importlib.util.find_spec(name) is not None for name in ('hidraw' if platform.system()=='Linux' else 'hid','usb','libusb_package','playwright')}
     if args.command=='doctor':
         if args.save_paths:
             saved[platform.system()]={brand:path for brand,path in found.items() if path}
@@ -91,6 +91,7 @@ def main():
     args=parser.parse_args()
     try:
         result=asyncio.run(execute(args))
+        if args.command=='doctor' and not result['readyForPrepare']:raise SystemExit(2)
         if isinstance(result,dict) and result.get('status')=='completed-with-errors':raise SystemExit(2)
     except KeyboardInterrupt:raise SystemExit('Stopped; partial evidence preserved, no automatic resume')
     except Exception as error:raise SystemExit(type(error).__name__+': '+str(error))

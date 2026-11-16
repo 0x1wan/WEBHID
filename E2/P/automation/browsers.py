@@ -36,6 +36,14 @@ def discover(overrides=None):
     for brand in BRANDS:
         options=[Path(overrides[brand]).expanduser()] if overrides.get(brand) else candidates[brand]
         found[brand]=next((str(path.resolve()) for path in options if path.is_file()),None)
+        if system=='Linux' and found[brand]:
+            # Vendor shell wrappers can stay unchanged across browser updates.
+            # Pin and launch the actual sibling binary instead.
+            name={'chrome':'chrome','edge':'msedge','brave':'brave','whale':'whale','opera':'opera'}[brand]
+            binary=Path(found[brand]).with_name(name)
+            if binary.is_file():
+                with binary.open('rb') as stream:elf=stream.read(4)==b'\x7fELF'
+                if elf:found[brand]=str(binary.resolve())
     return found
 
 def validate_origin(origin):

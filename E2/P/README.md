@@ -18,6 +18,8 @@ sh lab.sh setup
 .venv/bin/python -m automation run --confirm-board keychron/c2_pro_v2/ansi/non_light
 ```
 
+가상머신 준비는 [vm](vm/)을 참고합니다.
+
 ## Windows 결과
 
 변경 후 기존 권한 적용 여부입니다. O: 적용, X: 미적용.

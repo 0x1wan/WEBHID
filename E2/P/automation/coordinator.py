@@ -109,7 +109,14 @@ async def _prepare(config,found,selected,playwright,board,state,seed_timeout,evi
     evidence.log('preparation.complete',{'browsers':selected})
     return index
 
-async def observe_all(workers,row,config,evidence,phase):
+async def observe_all(workers,row,config,evidence,phase,board=None):
+    checkpoint=None
+    if board is not None and hasattr(board,'observation_checkpoint'):
+        try:checkpoint=await asyncio.to_thread(board.observation_checkpoint,row)
+        except Exception as error:
+            result={worker.brand:{'status':'error','E':None,'osVerificationError':str(error)} for worker in workers}
+            for brand,observation in result.items():evidence.log('browser.observation',{'phase':phase,'caseId':row['id'],'browser':brand,'observation':observation})
+            return result
     observations=await asyncio.gather(*(worker.observe(row,config['samples'],config['sampleIntervalMs']) for worker in workers))
     result={worker.brand:observation for worker,observation in zip(workers,observations)}
     # Permission enumeration is concurrent; actual HID opens are strictly serial.
@@ -118,7 +125,15 @@ async def observe_all(workers,row,config,evidence,phase):
         if observation.get('status')=='ok' and observation.get('E') is True:
             check=await worker.verify(row);observation['firmwareVerification']=check
             if check['status']!='ok':observation['status']='error'
-        evidence.log('browser.observation',{'phase':phase,'caseId':row['id'],'browser':worker.brand,'observation':observation})
+    if checkpoint is not None:
+        try:
+            after=await asyncio.to_thread(board.observation_checkpoint,row)
+            board.validate_observation_window(checkpoint,after)
+            for observation in result.values():observation['osVerification']={'before':checkpoint,'after':after}
+        except Exception as error:
+            for observation in result.values():observation.update(status='error',osVerificationError=str(error))
+    for brand,observation in result.items():
+        evidence.log('browser.observation',{'phase':phase,'caseId':row['id'],'browser':brand,'observation':observation})
     return result
 
 async def hardware_transition(board,case,force):
@@ -155,6 +170,8 @@ async def run(config,found,selected,playwright,board,state,worker_class=BrowserW
     evidence=Evidence(Path(state)/'runs'/identifier)
     board.log=evidence.log
     summary={'schema':'e2-unattended-summary-v1','id':identifier,'startedAt':utc(),'os':platform.system(),
+             'kernel':platform.release(),
+             'deployment':json.loads((Path(state)/'environment.json').read_text(encoding='utf-8')) if (Path(state)/'environment.json').exists() else {},
              'osVersion':platform.version(),'config':config,'browsers':selected,'results':[],'status':'running',
              'scope':{'permission':'WebHID getDevices exposure','approvalDuringRun':False,'firmwareShared':True,
                       'physicalReconnect':'excluded','featureD':'not-measured','profilePerCondition':'cold seed clone',
@@ -178,17 +195,17 @@ async def run(config,found,selected,playwright,board,state,worker_class=BrowserW
                     environment=await worker.launch(playwright)
                     if environment['executableSha256']!=metadata['executableSha256']:raise ExperimentError('Browser updated after preflight')
                     evidence.log('browser.environment',{'caseId':case,'environment':environment,'seed':str(folder)})
-                before=await observe_all(workers,catalog()['S00'],config,evidence,'A_before')
+                before=await observe_all(workers,catalog()['S00'],config,evidence,'A_before',board)
                 if any(row.get('status')!='ok' or row.get('E') is not True for row in before.values()):
                     raise ExperimentError('A_before baseline is not valid for every selected browser')
                 target=await hardware_transition(board,case,True)
                 evidence.log('runtime.B',target)
                 await asyncio.sleep(config['settleSeconds'])
-                observed=await observe_all(workers,catalog()[case],config,evidence,'B')
+                observed=await observe_all(workers,catalog()[case],config,evidence,'B',board)
                 restored=await hardware_transition(board,'S00',False)
                 evidence.log('runtime.A_after',restored)
                 await asyncio.sleep(config['settleSeconds'])
-                after=await observe_all(workers,catalog()['S00'],config,evidence,'A_after')
+                after=await observe_all(workers,catalog()['S00'],config,evidence,'A_after',board)
                 for brand in selected:
                     result={'case':case,'browser':brand,'A_before':before[brand],'B':observed[brand],'A_after':after[brand],
                             'classification':classify(before[brand],observed[brand],after[brand],case)}

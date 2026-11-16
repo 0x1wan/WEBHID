@@ -1,12 +1,26 @@
 """Real HIDAPI + PyUSB controller; no browser permission is changed here."""
 import os
+import platform
 import struct
 import time
 from .protocol import BASE, ExperimentError, catalog, erase_pages, frame, load_firmware, matches, memory_map, sha
 
 class NativeBoard:
+    def observation_checkpoint(self,row):
+        if platform.system()!='Linux':return None
+        from .linux_guard import checkpoint
+        return checkpoint(self,row)
+
+    @staticmethod
+    def validate_observation_window(before,after):
+        from .linux_guard import validate_window
+        validate_window(before,after)
+
     def __init__(self,log=lambda *_:None,rom_serial=None):
-        import hid
+        if platform.system()=='Linux':
+            import hidraw as hid
+        else:
+            import hid
         import usb.core
         import usb.util
         import usb.backend.libusb1
@@ -79,7 +93,7 @@ class NativeBoard:
                 raise ExperimentError('Unexpected control interface capabilities')
             return {'caseId':row['id'],'firmwareId':firmware,'identity':identity,'osSerial':os_serial,
                     'descriptorSource':'firmware-reported; VID/PID/serial cross-checked with HIDAPI',
-                    'controlReportSha256':sha(report),'nativeInfoAndPing':True}
+                    'controlReportSha256':sha(report),'nativeInfoAndPing':True,'hidBackend':self.hid.__name__}
         finally:handle.close()
 
     def wait_runtime(self,expected=None,timeout=45):
@@ -108,7 +122,8 @@ class NativeBoard:
             try:
                 devices=list(self.usb.find(find_all=True,idVendor=0x0483,idProduct=0xdf11,backend=self.backend))
                 serial=devices[0].serial_number if len(devices)==1 else None
-            except (self.usb.USBError,NotImplementedError) as error:
+            except (self.usb.USBError,NotImplementedError,ValueError) as error:
+                if isinstance(error,ValueError) and 'langid' not in str(error).lower():raise
                 last=f'{type(error).__name__}: {error}'
                 self.log('native.dfu.enumeration.retry',{'error':last})
                 time.sleep(.25);continue

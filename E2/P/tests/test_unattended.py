@@ -38,6 +38,15 @@ class DfuDiscoveryTest(unittest.TestCase):
             with self.assertRaises(ExperimentError):board._find_dfu()
             self.assertEqual(board.usb.find.call_count,1)
 
+    def test_langid_not_ready_is_retried_but_other_value_errors_are_not(self):
+        board=self.board();device=Mock(serial_number='ROM')
+        board.usb.find.side_effect=[ValueError('The device has no langid (permission issue)'),iter([device])]
+        with patch('automation.native.time.sleep'):self.assertIs(board._find_dfu(),device)
+        self.assertEqual(board.usb.find.call_count,2)
+        board=self.board();board.usb.find.side_effect=ValueError('malformed descriptor')
+        with self.assertRaisesRegex(ValueError,'malformed'):board._find_dfu()
+        self.assertEqual(board.usb.find.call_count,1)
+
 class ProtocolTest(unittest.TestCase):
     def test_all_core_payloads_validate_suffix_hash_and_vectors(self):
         for case in CASES:
