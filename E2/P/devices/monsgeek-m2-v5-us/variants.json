@@ -1,0 +1,341 @@
+{
+  "board": "monsgeek/m2_v5/m2_v5_us",
+  "variants": [
+    {
+      "id": "S00",
+      "file": "M2V5_S00.bin",
+      "expected": {
+        "vid": 13357,
+        "pid": 58579,
+        "serial": "E2-M2V5-A",
+        "productName": "MonsGeek Keyboard",
+        "manufacturer": "AKKO",
+        "bcdDevice": 4,
+        "usagePage": 65376,
+        "usage": 97
+      },
+      "expectedFirmwareId": "E2_M2_S00:v1",
+      "descriptorMode": "base",
+      "build": {
+        "size": 67968,
+        "sha256": "a06d770083da3cce36585042e75abd8fd55d49619fc76480953bd15c041e365e",
+        "elfSha256": "98de8da63a060f9bd2589879544a5dc9f208244f7143e9dd1fd7f777cf0f2e99",
+        "identity": {
+          "vid": 13357,
+          "pid": 58579,
+          "bcdDevice": 4,
+          "manufacturer": "AKKO",
+          "product": "MonsGeek Keyboard",
+          "iSerialNumber": 3,
+          "serial": "E2-M2V5-A"
+        },
+        "deviceDescriptorHex": "12010002000000402d34d3e4040001020301",
+        "rawReportHex": "0660ff0961a1010962150026ff009520750881020963150026ff00952075089102c0",
+        "configurationDescriptorHex": "09025b00030100a0fa09040000010301010009211101000122440007058103080001090401000203000000092111010001222200070582032000010705020320000109040200010300000009211101000122b60007058303200001",
+        "hardwareVerified": true,
+        "payloadSha256": "a06d770083da3cce36585042e75abd8fd55d49619fc76480953bd15c041e365e",
+        "hardwareVerification": {
+          "date": "2026-11-17",
+          "os": "Windows",
+          "nativeInfoPingDescriptors": true,
+          "payloadReadback": true,
+          "presenceGuard": true
+        }
+      }
+    },
+    {
+      "id": "S01",
+      "file": "M2V5_S01.bin",
+      "expected": {
+        "vid": 13357,
+        "pid": 58579,
+        "serial": "E2-M2V5-B",
+        "productName": "MonsGeek Keyboard",
+        "manufacturer": "AKKO",
+        "bcdDevice": 4,
+        "usagePage": 65376,
+        "usage": 97
+      },
+      "expectedFirmwareId": "E2_M2_S01:v1",
+      "descriptorMode": "base",
+      "build": {
+        "size": 67976,
+        "sha256": "998e9603a86581711503cd66f409955a8735e4cf44f18d2b758e2c1c4e86ae3f",
+        "elfSha256": "3677f9d5aa6ef484375e49045e0692837bc3d20fa4924564d7bc6d63af6dee19",
+        "identity": {
+          "vid": 13357,
+          "pid": 58579,
+          "bcdDevice": 4,
+          "manufacturer": "AKKO",
+          "product": "MonsGeek Keyboard",
+          "iSerialNumber": 3,
+          "serial": "E2-M2V5-B"
+        },
+        "deviceDescriptorHex": "12010002000000402d34d3e4040001020301",
+        "rawReportHex": "0660ff0961a1010962150026ff009520750881020963150026ff00952075089102c0",
+        "configurationDescriptorHex": "09025b00030100a0fa09040000010301010009211101000122440007058103080001090401000203000000092111010001222200070582032000010705020320000109040200010300000009211101000122b60007058303200001",
+        "hardwareVerified": true,
+        "payloadSha256": "998e9603a86581711503cd66f409955a8735e4cf44f18d2b758e2c1c4e86ae3f",
+        "hardwareVerification": {
+          "date": "2026-11-17",
+          "os": "Windows",
+          "nativeInfoPingDescriptors": true,
+          "payloadReadback": true,
+          "presenceGuard": true
+        }
+      }
+    },
+    {
+      "id": "S02",
+      "file": "M2V5_S02.bin",
+      "expected": {
+        "vid": 13357,
+        "pid": 58580,
+        "serial": "E2-M2V5-A",
+        "productName": "MonsGeek Keyboard",
+        "manufacturer": "AKKO",
+        "bcdDevice": 4,
+        "usagePage": 65376,
+        "usage": 97
+      },
+      "expectedFirmwareId": "E2_M2_S02:v1",
+      "descriptorMode": "base",
+      "build": {
+        "size": 67976,
+        "sha256": "da892d5b11016764bbb0b7bb9ea925756c00b698ad7033d344ded95dbab4784b",
+        "elfSha256": "bbb6c409aaf140e53c45fee8d837040fd9609d2125b2e15f29c79d3c32f7d5af",
+        "identity": {
+          "vid": 13357,
+          "pid": 58580,
+          "bcdDevice": 4,
+          "manufacturer": "AKKO",
+          "product": "MonsGeek Keyboard",
+          "iSerialNumber": 3,
+          "serial": "E2-M2V5-A"
+        },
+        "deviceDescriptorHex": "12010002000000402d34d4e4040001020301",
+        "rawReportHex": "0660ff0961a1010962150026ff009520750881020963150026ff00952075089102c0",
+        "configurationDescriptorHex": "09025b00030100a0fa09040000010301010009211101000122440007058103080001090401000203000000092111010001222200070582032000010705020320000109040200010300000009211101000122b60007058303200001",
+        "hardwareVerified": true,
+        "payloadSha256": "da892d5b11016764bbb0b7bb9ea925756c00b698ad7033d344ded95dbab4784b",
+        "hardwareVerification": {
+          "date": "2026-11-17",
+          "os": "Windows",
+          "nativeInfoPingDescriptors": true,
+          "payloadReadback": true,
+          "presenceGuard": true
+        }
+      }
+    },
+    {
+      "id": "S03",
+      "file": "M2V5_S03.bin",
+      "expected": {
+        "vid": 13358,
+        "pid": 58579,
+        "serial": "E2-M2V5-A",
+        "productName": "MonsGeek Keyboard",
+        "manufacturer": "AKKO",
+        "bcdDevice": 4,
+        "usagePage": 65376,
+        "usage": 97
+      },
+      "expectedFirmwareId": "E2_M2_S03:v1",
+      "descriptorMode": "base",
+      "build": {
+        "size": 67976,
+        "sha256": "61016fdc431278e8be1db103201aa492745e6414c6625d610cdfd5a0054c91d9",
+        "elfSha256": "0d83a1e129eb57f54361c9fb65d93a99d896ab7ce7520fb3d02eb3bdbd2c5650",
+        "identity": {
+          "vid": 13358,
+          "pid": 58579,
+          "bcdDevice": 4,
+          "manufacturer": "AKKO",
+          "product": "MonsGeek Keyboard",
+          "iSerialNumber": 3,
+          "serial": "E2-M2V5-A"
+        },
+        "deviceDescriptorHex": "12010002000000402e34d3e4040001020301",
+        "rawReportHex": "0660ff0961a1010962150026ff009520750881020963150026ff00952075089102c0",
+        "configurationDescriptorHex": "09025b00030100a0fa09040000010301010009211101000122440007058103080001090401000203000000092111010001222200070582032000010705020320000109040200010300000009211101000122b60007058303200001",
+        "hardwareVerified": true,
+        "payloadSha256": "61016fdc431278e8be1db103201aa492745e6414c6625d610cdfd5a0054c91d9",
+        "hardwareVerification": {
+          "date": "2026-11-17",
+          "os": "Windows",
+          "nativeInfoPingDescriptors": true,
+          "payloadReadback": true,
+          "presenceGuard": true
+        }
+      }
+    },
+    {
+      "id": "S04",
+      "file": "M2V5_S04.bin",
+      "expected": {
+        "vid": 13357,
+        "pid": 58579,
+        "serial": null,
+        "productName": "MonsGeek Keyboard",
+        "manufacturer": "AKKO",
+        "bcdDevice": 4,
+        "usagePage": 65376,
+        "usage": 97
+      },
+      "expectedFirmwareId": "E2_M2_S04:v1",
+      "descriptorMode": "base",
+      "build": {
+        "size": 67948,
+        "sha256": "1c6fd0456e62060819f8572ce1609a6e61290cb97d308df9ae5f350cbb9396e0",
+        "elfSha256": "565855d95fe102aedc4841c714d1c6b89e265dc97baa2f87dce9bfa262c3bc9d",
+        "identity": {
+          "vid": 13357,
+          "pid": 58579,
+          "bcdDevice": 4,
+          "manufacturer": "AKKO",
+          "product": "MonsGeek Keyboard",
+          "iSerialNumber": 0,
+          "serial": null
+        },
+        "deviceDescriptorHex": "12010002000000402d34d3e4040001020001",
+        "rawReportHex": "0660ff0961a1010962150026ff009520750881020963150026ff00952075089102c0",
+        "configurationDescriptorHex": "09025b00030100a0fa09040000010301010009211101000122440007058103080001090401000203000000092111010001222200070582032000010705020320000109040200010300000009211101000122b60007058303200001",
+        "hardwareVerified": true,
+        "payloadSha256": "1c6fd0456e62060819f8572ce1609a6e61290cb97d308df9ae5f350cbb9396e0",
+        "hardwareVerification": {
+          "date": "2026-11-17",
+          "os": "Windows",
+          "nativeInfoPingDescriptors": true,
+          "payloadReadback": true,
+          "presenceGuard": true
+        }
+      }
+    },
+    {
+      "id": "S05",
+      "file": "M2V5_S05.bin",
+      "expected": {
+        "vid": 13357,
+        "pid": 58579,
+        "serial": "",
+        "productName": "MonsGeek Keyboard",
+        "manufacturer": "AKKO",
+        "bcdDevice": 4,
+        "usagePage": 65376,
+        "usage": 97
+      },
+      "expectedFirmwareId": "E2_M2_S05:v1",
+      "descriptorMode": "base",
+      "build": {
+        "size": 67956,
+        "sha256": "11b2715a58500b1b4a3a019c571c633d7f4dc4fc508bb0825bb097d6fcd9075b",
+        "elfSha256": "103799ebbdc6916c03eec448060572855b12433900524a4aa8f9e7456b21c90c",
+        "identity": {
+          "vid": 13357,
+          "pid": 58579,
+          "bcdDevice": 4,
+          "manufacturer": "AKKO",
+          "product": "MonsGeek Keyboard",
+          "iSerialNumber": 3,
+          "serial": ""
+        },
+        "deviceDescriptorHex": "12010002000000402d34d3e4040001020301",
+        "rawReportHex": "0660ff0961a1010962150026ff009520750881020963150026ff00952075089102c0",
+        "configurationDescriptorHex": "09025b00030100a0fa09040000010301010009211101000122440007058103080001090401000203000000092111010001222200070582032000010705020320000109040200010300000009211101000122b60007058303200001",
+        "hardwareVerified": true,
+        "payloadSha256": "11b2715a58500b1b4a3a019c571c633d7f4dc4fc508bb0825bb097d6fcd9075b",
+        "hardwareVerification": {
+          "date": "2026-11-17",
+          "os": "Windows",
+          "nativeInfoPingDescriptors": true,
+          "payloadReadback": true,
+          "presenceGuard": true
+        }
+      }
+    },
+    {
+      "id": "S08",
+      "file": "M2V5_S08.bin",
+      "expected": {
+        "vid": 13357,
+        "pid": 58579,
+        "serial": "E2-M2V5-A",
+        "productName": "MonsGeek E2 renamed",
+        "manufacturer": "AKKO",
+        "bcdDevice": 4,
+        "usagePage": 65376,
+        "usage": 97
+      },
+      "expectedFirmwareId": "E2_M2_S08:v1",
+      "descriptorMode": "base",
+      "build": {
+        "size": 67984,
+        "sha256": "32ca0fa22a7f0018eef51e1fd153904e4438f694ed2de58a464cacb180d0f222",
+        "elfSha256": "3fd2e8d99bb19ca3de0bd7d783d986f6a6dc05878dd1eab19853e36046d416f6",
+        "identity": {
+          "vid": 13357,
+          "pid": 58579,
+          "bcdDevice": 4,
+          "manufacturer": "AKKO",
+          "product": "MonsGeek E2 renamed",
+          "iSerialNumber": 3,
+          "serial": "E2-M2V5-A"
+        },
+        "deviceDescriptorHex": "12010002000000402d34d3e4040001020301",
+        "rawReportHex": "0660ff0961a1010962150026ff009520750881020963150026ff00952075089102c0",
+        "configurationDescriptorHex": "09025b00030100a0fa09040000010301010009211101000122440007058103080001090401000203000000092111010001222200070582032000010705020320000109040200010300000009211101000122b60007058303200001",
+        "hardwareVerified": true,
+        "payloadSha256": "32ca0fa22a7f0018eef51e1fd153904e4438f694ed2de58a464cacb180d0f222",
+        "hardwareVerification": {
+          "date": "2026-11-17",
+          "os": "Windows",
+          "nativeInfoPingDescriptors": true,
+          "payloadReadback": true,
+          "presenceGuard": true
+        }
+      }
+    },
+    {
+      "id": "S15",
+      "file": "M2V5_S15.bin",
+      "expected": {
+        "vid": 13357,
+        "pid": 58579,
+        "serial": "E2-M2V5-A",
+        "productName": "MonsGeek Keyboard",
+        "manufacturer": "AKKO",
+        "bcdDevice": 4,
+        "usagePage": 65376,
+        "usage": 97
+      },
+      "expectedFirmwareId": "E2_M2_S15:v1",
+      "descriptorMode": "add_feature",
+      "build": {
+        "size": 68068,
+        "sha256": "5211213a2e132c500e2f107b6f70a8bee25182f3afd9beece9863c06b307e741",
+        "elfSha256": "de526a8c6d4ef88be08e8631c4fbdb163649ee0d923a25a6a2412c9f7374df2c",
+        "identity": {
+          "vid": 13357,
+          "pid": 58579,
+          "bcdDevice": 4,
+          "manufacturer": "AKKO",
+          "product": "MonsGeek Keyboard",
+          "iSerialNumber": 3,
+          "serial": "E2-M2V5-A"
+        },
+        "deviceDescriptorHex": "12010002000000402d34d3e4040001020301",
+        "rawReportHex": "0660ff0961a1010962150026ff009520750881020963150026ff009520750891020964150026ff0075089520b102c0",
+        "configurationDescriptorHex": "09025b00030100a0fa09040000010301010009211101000122440007058103080001090401000203000000092111010001222f00070582032000010705020320000109040200010300000009211101000122b60007058303200001",
+        "hardwareVerified": true,
+        "payloadSha256": "5211213a2e132c500e2f107b6f70a8bee25182f3afd9beece9863c06b307e741",
+        "hardwareVerification": {
+          "date": "2026-11-17",
+          "os": "Windows",
+          "nativeInfoPingDescriptors": true,
+          "payloadReadback": true,
+          "presenceGuard": true
+        }
+      }
+    }
+  ]
+}

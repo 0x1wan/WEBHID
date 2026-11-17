@@ -1,7 +1,11 @@
 import {frame,matches,sleep} from './core.mjs';
 const mode=new URL(location.href).searchParams.get('mode');
-const lab=d=>[0x3434,0x3435].includes(d.vendorId)&&[0x052c,0x052d].includes(d.productId)&&
-  d.collections.some(c=>c.usagePage===0xff60&&c.usage===0x61);
+const response=await fetch('./variants.json',{cache:'no-store'});
+if(!response.ok)throw Error('실험 catalog를 불러오지 못했습니다.');
+const {variants}=await response.json();
+const baseline=variants.find(row=>row.id==='S00');
+const lab=d=>variants.some(row=>d.vendorId===row.expected.vid&&d.productId===row.expected.pid&&
+  d.collections.some(c=>c.usagePage===row.expected.usagePage&&c.usage===row.expected.usage));
 const info=d=>({vendorId:d.vendorId,productId:d.productId,productName:d.productName,
   collections:d.collections.map(c=>({usagePage:c.usagePage,usage:c.usage}))});
 const status=text=>{document.getElementById('observerStatus').textContent=text;};
@@ -57,10 +61,10 @@ button.hidden=mode!=='seed'||!supported;
 button.addEventListener('click',async()=>{
   if(mode!=='seed')return;
   try{
-    const selected=await navigator.hid.requestDevice({filters:[{vendorId:0x3434,productId:0x052c,usagePage:0xff60,usage:0x61}]});
+    const e=baseline.expected;
+    const selected=await navigator.hid.requestDevice({filters:[{vendorId:e.vid,productId:e.pid,usagePage:e.usagePage,usage:e.usage}]});
     if(!selected.length){status('선택하지 않았습니다. 다시 승인할 수 있습니다.');return;}
-    const expected={id:'S00',expected:{vid:0x3434,pid:0x052c},expectedFirmwareId:'E2_S00:v2'};
-    const check=await verify(expected);
+    const check=await verify(baseline);
     if(check.status!=='ok')throw Error(check.error.message);
     seedReady=true;button.disabled=true;status('S00 승인·실행ID 확인 완료. 실행기가 브라우저를 닫고 기준 프로필을 보관합니다.');
   }catch(error){status('승인 준비 오류: '+error.message);}

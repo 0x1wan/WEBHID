@@ -6,7 +6,7 @@ import shutil
 import subprocess
 from pathlib import Path
 from urllib.parse import urlsplit
-from .protocol import ExperimentError, sha
+from .protocol import DEVICE, ExperimentError, sha
 
 BRANDS=['chrome','opera','whale','edge','brave']
 
@@ -91,7 +91,7 @@ class BrowserWorker:
 
     async def launch(self,playwright,mode='run'):
         self.launch_args=['--no-first-run','--no-default-browser-check','--disable-session-crashed-bubble']
-        if self.brand=='whale':await self.launch_cdp(playwright)
+        if self.brand=='whale' or (self.brand=='opera' and DEVICE=='monsgeek-m2-v5-us'):await self.launch_cdp(playwright)
         else:
             self.context=await playwright.chromium.launch_persistent_context(
                 str(self.profile),executable_path=self.executable,headless=False,no_viewport=True,

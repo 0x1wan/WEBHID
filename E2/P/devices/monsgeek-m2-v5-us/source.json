@@ -1,0 +1,21 @@
+{
+  "repository": "https://github.com/MonsGeek/qmk_firmware",
+  "branch": "wireless",
+  "commit": "1cdb8864a8d5155c529102fb2b1f3acd35ec844a",
+  "keyboard": "monsgeek/m2_v5/m2_v5_us",
+  "submodules": {
+    "lib/chibios": "8bd61b804303f1614d574546c2dd735eeabb09f5",
+    "lib/chibios-contrib": "8d863d9ee4eecea68ad8d15f7e7c2b451aea79d9",
+    "lib/printf": "c2e3b4e10d281e7f0f694d3ecbd9f320977288cc"
+  },
+  "pinnedFiles": {
+    "keyboards/monsgeek/m2_v5/m2_v5_us/wls/wls.c": "c168892798c9020e36d56ca505a0d6c0e63af0325dd5b2f67baf3a00031d3ba7",
+    "keyboards/monsgeek/m2_v5/m2_v5_us/m2_v5_us.c": "7f2eb39f1b84c0fc0949c076d963ae6abf1a03bf37c105594870ec682a7c4340",
+    "keyboards/monsgeek/m2_v5/m2_v5_us/keyboard.json": "763a2dff0301187fb9426dd9a2647f512edd29e9c94d69c4153e0d9610cbd2ad",
+    "keyboards/monsgeek/m2_v5/m2_v5_us/keymaps/via/keymap.c": "7b5ee254bac2037a00cdddb7d2a04a1a7a13d19e033c1261c2d756353be5e0d1",
+    "quantum/via.c": "808242addc97ca21444fa8a78bc17f89f511c48dc7f64dd74224345e8f4d2c43",
+    "platforms/chibios/bootloaders/wb32_dfu.c": "1a297eb8bdc70868834bb91be144867b4abb9933e2919b7c0a8a6a456db1aa1a",
+    "tmk_core/protocol/usb_descriptor.c": "7a9b1102235cbbe30bd51f9d7d01d9b17c59eafba166d5dd2ff7a7ff9cdf7161",
+    "tmk_core/protocol/chibios/usb_report_handling.c": "4509d861943e5b1ceb73c8bd7658a43b34c1dc98c6a47575ee0bf99ecb8a7daa"
+  }
+}

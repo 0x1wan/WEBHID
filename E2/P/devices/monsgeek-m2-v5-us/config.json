@@ -1,0 +1,11 @@
+{
+  "origin": "http://localhost:8765",
+  "browsers": ["chrome", "opera", "whale", "edge", "brave"],
+  "executables": {},
+  "cases": ["S00", "S01", "S02", "S03", "S04", "S05", "S08", "S15"],
+  "samples": 3,
+  "sampleIntervalMs": 750,
+  "settleSeconds": 15,
+  "coldSeedCheck": true,
+  "serialBrowserStartup": true
+}

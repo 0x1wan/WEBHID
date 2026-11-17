@@ -1,0 +1,3 @@
+VIA_ENABLE = yes
+ENCODER_MAP_ENABLE = yes
+SRC += $(KEYMAP_PATH)/e2lab.c

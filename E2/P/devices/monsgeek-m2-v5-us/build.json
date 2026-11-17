@@ -1,0 +1,77 @@
+{
+  "schema": 1,
+  "board": "monsgeek/m2_v5/m2_v5_us",
+  "source": {
+    "repository": "https://github.com/MonsGeek/qmk_firmware",
+    "branch": "wireless",
+    "commit": "1cdb8864a8d5155c529102fb2b1f3acd35ec844a",
+    "keyboard": "monsgeek/m2_v5/m2_v5_us",
+    "submodules": {
+      "lib/chibios": "8bd61b804303f1614d574546c2dd735eeabb09f5",
+      "lib/chibios-contrib": "8d863d9ee4eecea68ad8d15f7e7c2b451aea79d9",
+      "lib/printf": "c2e3b4e10d281e7f0f694d3ecbd9f320977288cc"
+    },
+    "pinnedFiles": {
+      "keyboards/monsgeek/m2_v5/m2_v5_us/wls/wls.c": "c168892798c9020e36d56ca505a0d6c0e63af0325dd5b2f67baf3a00031d3ba7",
+      "keyboards/monsgeek/m2_v5/m2_v5_us/m2_v5_us.c": "7f2eb39f1b84c0fc0949c076d963ae6abf1a03bf37c105594870ec682a7c4340",
+      "keyboards/monsgeek/m2_v5/m2_v5_us/keyboard.json": "763a2dff0301187fb9426dd9a2647f512edd29e9c94d69c4153e0d9610cbd2ad",
+      "keyboards/monsgeek/m2_v5/m2_v5_us/keymaps/via/keymap.c": "7b5ee254bac2037a00cdddb7d2a04a1a7a13d19e033c1261c2d756353be5e0d1",
+      "quantum/via.c": "808242addc97ca21444fa8a78bc17f89f511c48dc7f64dd74224345e8f4d2c43",
+      "platforms/chibios/bootloaders/wb32_dfu.c": "1a297eb8bdc70868834bb91be144867b4abb9933e2919b7c0a8a6a456db1aa1a",
+      "tmk_core/protocol/usb_descriptor.c": "7a9b1102235cbbe30bd51f9d7d01d9b17c59eafba166d5dd2ff7a7ff9cdf7161",
+      "tmk_core/protocol/chibios/usb_report_handling.c": "4509d861943e5b1ceb73c8bd7658a43b34c1dc98c6a47575ee0bf99ecb8a7daa"
+    }
+  },
+  "compiler": "arm-none-eabi-gcc (15:13.2.rel1-2) 13.2.1 20231009",
+  "qmkCli": "1.1.8",
+  "patchSha256": {
+    "config.h": "ee0bb57073de337f98e27c67c7d8803d64edb2045b1445f34cd71a108c5f4b89",
+    "e2lab.c": "97efa6233def14d6d7c1084594952d28fbd32644920d8c0a5fd4dc9708a45e29",
+    "e2lab.h": "704569f7102c0b24f84c93ac38f3a47242de5182e5ca99c117c12cf2359abb4e",
+    "keymap.c": "9cbb83747212f9fbca14cfbb5a7a8ffcfd332de4d45cb840093d0d63d8df07a5",
+    "rules.mk": "136729ebe0aaad01ca9574a9f0bdcb8239055dc9981037350a3e05160726934b"
+  },
+  "files": {
+    "M2V5_VENDOR_VIA.bin": {
+      "size": 67560,
+      "sha256": "583ec19cf9266c91c54320d58df447c121e828f7895b258642953c3596a3c9c0",
+      "elfSha256": "caa4e502d7ba002bdaa5702cae14202db0c586c0e5f077b08d408081a6187afa",
+      "identity": {
+        "vid": 13357,
+        "pid": 58579,
+        "bcdDevice": 4,
+        "manufacturer": "AKKO",
+        "product": "MonsGeek Keyboard",
+        "iSerialNumber": 0
+      },
+      "deviceDescriptorHex": "12010002000000402d34d3e4040001020001",
+      "rawReportHex": "0660ff0961a1010962150026ff009520750881020963150026ff00952075089102c0",
+      "configurationDescriptorHex": "09025b00030100a0fa09040000010301010009211101000122440007058103080001090401000203000000092111010001222200070582032000010705020320000109040200010300000009211101000122b60007058303200001",
+      "hardwareVerified": false
+    },
+    "M2V5_S00.bin": {
+      "size": 67968,
+      "sha256": "a06d770083da3cce36585042e75abd8fd55d49619fc76480953bd15c041e365e",
+      "elfSha256": "98de8da63a060f9bd2589879544a5dc9f208244f7143e9dd1fd7f777cf0f2e99",
+      "identity": {
+        "vid": 13357,
+        "pid": 58579,
+        "bcdDevice": 4,
+        "manufacturer": "AKKO",
+        "product": "MonsGeek Keyboard",
+        "iSerialNumber": 3,
+        "serial": "E2-M2V5-A"
+      },
+      "deviceDescriptorHex": "12010002000000402d34d3e4040001020301",
+      "rawReportHex": "0660ff0961a1010962150026ff009520750881020963150026ff00952075089102c0",
+      "configurationDescriptorHex": "09025b00030100a0fa09040000010301010009211101000122440007058103080001090401000203000000092111010001222200070582032000010705020320000109040200010300000009211101000122b60007058303200001",
+      "hardwareVerified": true,
+      "hardwareVerification": {
+        "date": "2026-11-17",
+        "os": "Windows",
+        "nativeInfoPingDescriptors": true,
+        "payloadReadback": true
+      }
+    }
+  }
+}

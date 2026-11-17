@@ -9,7 +9,7 @@ import uuid
 from datetime import datetime,timezone
 from pathlib import Path
 from .browsers import BrowserWorker,clone_profile
-from .protocol import ROOT,ExperimentError,catalog,classify,sha
+from .protocol import ROOT,CATALOG_PATH,BOARD,ExperimentError,catalog,classify,sha
 
 def utc():return datetime.now(timezone.utc).isoformat(timespec='milliseconds').replace('+00:00','Z')
 
@@ -56,9 +56,16 @@ def seed_index(state):
     return json.loads(path.read_text(encoding='utf-8')) if path.exists() else {}
 
 def validate_seed(metadata,brand,executable,origin,rom_serial):
-    if not rom_serial:raise ExperimentError('Seed has no DFU ROM serial binding')
+    if not rom_serial:raise ExperimentError('Seed has no physical device binding')
     expected={'brand':brand,'origin':origin,'os':platform.system(),'osVersion':platform.version(),
               'executableSha256':sha(Path(executable).read_bytes()),'baseline':'S00','romSerial':rom_serial}
+    if metadata.get('board',BOARD)!=BOARD:raise ExperimentError('Seed belongs to a different keyboard model')
+    if BOARD == 'monsgeek/m2_v5/m2_v5_us':
+        from .protocol import load_firmware
+        if metadata.get('board')!=BOARD or metadata.get('baselineFile',{}).get('sha256')!=load_firmware('S00')[1]['sha256']:
+            raise ExperimentError('M2 seed baseline does not match this build')
+        if metadata.get('observerSha256')!=sha((ROOT/'web/observer.mjs').read_bytes()):
+            raise ExperimentError('Observer changed since M2 seed preparation')
     for key,value in expected.items():
         if metadata.get(key)!=value:raise ExperimentError(f'Seed {brand} mismatch: {key}; prepare a new seed')
     if metadata.get('baselineVerified') is not True:raise ExperimentError('Unverified seed')
@@ -93,12 +100,29 @@ async def _prepare(config,found,selected,playwright,board,state,seed_timeout,evi
             verify=await worker.verify(rows['S00'])
             if baseline.get('status')!='ok' or baseline.get('E') is not True or verify['status']!='ok':
                 raise ExperimentError('Seed baseline could not be validated')
+            if config.get('coldSeedCheck'):
+                # Allow the browser's own delayed preference writes to finish.
+                await asyncio.sleep(5)
             metadata={'schema':'e2-seed-v1','brand':brand,'origin':config['origin'],'os':platform.system(),
                       'osVersion':platform.version(),'executableSha256':environment['executableSha256'],
-                      'baseline':'S00','baselineVerified':True,'runtime':runtime,'romSerial':board.rom_serial,
+                      'baseline':'S00','baselineVerified':True,'runtime':runtime,'romSerial':board.rom_serial,'board':BOARD,
+                      'deviceBinding':getattr(board,'device_binding',None),
                       'createdAt':utc(),'environment':environment,'observation':baseline,'info':verify,
                       'baselineFile':load_firmware('S00')[1],'observerSha256':sha((ROOT/'web/observer.mjs').read_bytes())}
         finally:await worker.close()
+        if config.get('coldSeedCheck'):
+            cold=folder/'cold-check'
+            clone_profile(folder/'profile',cold)
+            worker=BrowserWorker(brand,found[brand],cold,config['origin'])
+            try:
+                await worker.launch(playwright)
+                restored=await worker.observe(rows['S00'],3,750)
+                check=await worker.verify(rows['S00']) if restored.get('E') else None
+                evidence.log('preparation.cold.validation',{'browser':brand,'observation':restored,'info':check})
+                if restored.get('status')!='ok' or restored.get('E') is not True or not check or check['status']!='ok':
+                    raise ExperimentError('Browser did not retain the seed permission after a cold restart: '+brand)
+            finally:await worker.close()
+            metadata['coldRestartVerified']=True
         # Only a successfully closed browser may become an immutable seed.
         (folder/'metadata.json').write_text(json.dumps(metadata,ensure_ascii=False,indent=2),encoding='utf-8')
         index[platform.system()+':'+brand]=str(folder.resolve())
@@ -173,10 +197,11 @@ async def run(config,found,selected,playwright,board,state,worker_class=BrowserW
              'kernel':platform.release(),
              'deployment':json.loads((Path(state)/'environment.json').read_text(encoding='utf-8')) if (Path(state)/'environment.json').exists() else {},
              'osVersion':platform.version(),'config':config,'browsers':selected,'results':[],'status':'running',
+             'board':BOARD,
              'scope':{'permission':'WebHID getDevices exposure','approvalDuringRun':False,'firmwareShared':True,
                       'physicalReconnect':'excluded','featureD':'not-measured','profilePerCondition':'cold seed clone',
                       'permissionRecordDeletion':'not-inferred'},
-             'source':{'catalogSha256':sha((ROOT/'web/variants.json').read_bytes()),
+             'source':{'catalogSha256':sha(CATALOG_PATH.read_bytes()),
                        'observerSha256':sha((ROOT/'web/observer.mjs').read_bytes()),
                        'standardReference':'README.md Windows permission table; A return checked separately'}}
     try:
@@ -195,6 +220,16 @@ async def run(config,found,selected,playwright,board,state,worker_class=BrowserW
                     environment=await worker.launch(playwright)
                     if environment['executableSha256']!=metadata['executableSha256']:raise ExperimentError('Browser updated after preflight')
                     evidence.log('browser.environment',{'caseId':case,'environment':environment,'seed':str(folder)})
+                    if config.get('serialBrowserStartup'):
+                        deadline=time.monotonic()+45
+                        while True:
+                            initial=await worker.observe(catalog()['S00'],config['samples'],config['sampleIntervalMs'])
+                            evidence.log('browser.baseline.startup',{'caseId':case,'browser':brand,'observation':initial})
+                            if initial.get('status')=='ok' and initial.get('E') is True:break
+                            if initial.get('status')!='ok' or time.monotonic()>=deadline:
+                                raise ExperimentError('Cold baseline unavailable before launching next browser: '+brand)
+                            # Wait only for initial A readiness, never retry a B result.
+                            await asyncio.sleep(2)
                 before=await observe_all(workers,catalog()['S00'],config,evidence,'A_before',board)
                 if any(row.get('status')!='ok' or row.get('E') is not True for row in before.values()):
                     raise ExperimentError('A_before baseline is not valid for every selected browser')

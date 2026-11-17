@@ -12,8 +12,13 @@ from pathlib import Path
 from urllib.parse import urlsplit
 from .browsers import BRANDS,BrowserWorker,discover,validate_origin
 from .coordinator import DeviceLock,prepare,run,seed_index
-from .native import NativeBoard
-from .protocol import BOARD,CASES,ROOT,ExperimentError,load_firmware
+from .native import NativeBoard as KeychronBoard
+from .protocol import BOARD,CASES,ROOT,DEVICE,CATALOG_PATH,STATE_ROOT,FIRMWARE_ROOT,ExperimentError,load_firmware
+
+def NativeBoard():
+    if DEVICE == 'keychron':return KeychronBoard()
+    from .monsgeek import M2Board
+    return M2Board()
 
 class ObserverServer:
     def __init__(self,origin):self.origin=origin;self.server=None
@@ -23,10 +28,20 @@ class ObserverServer:
         try:
             with urllib.request.urlopen(self.origin+'/observer.html',timeout=3) as response:actual=response.read()
             if actual!=expected:raise ExperimentError('A different server is using the observer origin')
+            with urllib.request.urlopen(self.origin+'/variants.json',timeout=3) as response:actual=response.read()
+            if actual!=CATALOG_PATH.read_bytes():raise ExperimentError('A different board catalog is using the observer origin')
         except urllib.error.URLError as error:
             if isinstance(error,urllib.error.HTTPError):raise ExperimentError('Existing server cannot serve observer.html') from error
             port=urlsplit(self.origin).port or 80
-            handler=partial(SimpleHTTPRequestHandler,directory=str(ROOT/'web'))
+            class Handler(SimpleHTTPRequestHandler):
+                def do_GET(self):
+                    if urlsplit(self.path).path == '/variants.json':
+                        data=CATALOG_PATH.read_bytes()
+                        self.send_response(200);self.send_header('Content-Type','application/json')
+                        self.send_header('Cache-Control','no-store');self.send_header('Content-Length',str(len(data)))
+                        self.end_headers();self.wfile.write(data)
+                    else:super().do_GET()
+            handler=partial(Handler,directory=str(ROOT/'web'))
             self.server=ThreadingHTTPServer(('127.0.0.1',port),handler)
             threading.Thread(target=self.server.serve_forever,daemon=True).start()
         return self
@@ -81,8 +96,8 @@ async def execute(args):
 def main():
     parser=argparse.ArgumentParser(description='E2 unattended permission-only A→B→A experiment')
     parser.add_argument('command',choices=['doctor','prepare','run'])
-    parser.add_argument('--config',default=str(ROOT/'automation/config.json'))
-    parser.add_argument('--state',default=str(ROOT/'local-results/unattended'))
+    parser.add_argument('--config',default=str(ROOT/'automation/config.json' if DEVICE=='keychron' else FIRMWARE_ROOT/'config.json'))
+    parser.add_argument('--state',default=str(STATE_ROOT))
     parser.add_argument('--browsers',help='comma-separated products, or installed; default requires all configured browsers')
     parser.add_argument('--confirm-board',default='')
     parser.add_argument('--hardware',action='store_true',help='doctor: also identify the connected runtime (read only)')

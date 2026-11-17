@@ -20,6 +20,8 @@ sh lab.sh setup
 
 가상머신 준비는 [vm](vm/)을 참고합니다.
 
+MonsGeek M2 V5 US의 별도 기준 펌웨어와 준비 상태는 [기기 폴더](devices/monsgeek-m2-v5-us/)에 있습니다.
+
 ## Windows 결과
 
 변경 후 기존 권한 적용 여부입니다. O: 적용, X: 미적용.

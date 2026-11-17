@@ -1,4 +1,5 @@
 import hashlib
+import os
 import json
 import re
 import struct
@@ -8,6 +9,14 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 BASE = 0x08000000
 BOARD = 'keychron/c2_pro_v2/ansi/non_light'
+DEVICE = os.environ.get('E2_DEVICE', 'keychron')
+if DEVICE not in ('keychron', 'monsgeek-m2-v5-us'):
+    raise ValueError('Unknown E2_DEVICE')
+FIRMWARE_ROOT = ROOT if DEVICE == 'keychron' else ROOT / 'devices' / DEVICE
+CATALOG_PATH = ROOT / 'web/variants.json' if DEVICE == 'keychron' else FIRMWARE_ROOT / 'variants.json'
+STATE_ROOT = ROOT / 'local-results/unattended' if DEVICE == 'keychron' else ROOT / 'local-results' / DEVICE
+if DEVICE != 'keychron':
+    BOARD = 'monsgeek/m2_v5/m2_v5_us'
 CASES = ['S00', 'S01', 'S02', 'S03', 'S04', 'S05', 'S08', 'S15']
 
 class ExperimentError(RuntimeError):
@@ -17,12 +26,12 @@ def sha(data):
     return hashlib.sha256(data).hexdigest()
 
 def catalog():
-    data=json.loads((ROOT/'web/variants.json').read_text(encoding='utf-8'))
+    data=json.loads(CATALOG_PATH.read_text(encoding='utf-8'))
     return {row['id']:row for row in data['variants']}
 
 def load_firmware(case):
     row=catalog()[case]
-    path=ROOT/'bins'/row['file']
+    path=FIRMWARE_ROOT/'bins'/row['file']
     data=path.read_bytes()
     if sha(data)!=row['build']['sha256']:
         raise ExperimentError('Firmware file hash mismatch: '+case)
@@ -39,8 +48,10 @@ def load_firmware(case):
     if not 256<=len(payload)<=1024*1024:
         raise ExperimentError('Invalid firmware size')
     sp,reset=struct.unpack_from('<II',payload)
-    if not 0x20000000<=sp<=0x20020000 or sp%8 or not reset&1 or not BASE<=reset&~1<BASE+len(payload):
-        raise ExperimentError('Invalid STM32F401 vectors')
+    ram_end = 0x20020000 if DEVICE == 'keychron' else 0x20007000
+    flash_limit = 1024*1024 if DEVICE == 'keychron' else 128*1024
+    if not 0x20000000<sp<=ram_end or sp%8 or not reset&1 or not BASE<=reset&~1<BASE+len(payload) or len(payload)>flash_limit:
+        raise ExperimentError('Invalid application vectors or flash size for '+BOARD)
     return payload,{'caseId':case,'file':row['file'],'sha256':sha(data),'payloadSha256':sha(payload),'payloadSize':len(payload)}
 
 def frame(opcode,nonce,payload=b''):
