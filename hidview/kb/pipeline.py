@@ -298,6 +298,7 @@ def build(names):
         locate_support,
     )
     from review import apply_reviews
+    from vial_keyboard import integrate_vial
 
     kb = {
         "schemaVersion": 2,
@@ -406,6 +407,7 @@ def build(names):
     integrate(kb, fingerprints, CACHE / "raw")
     integrate_rates(kb, fingerprints, CACHE / "raw")
     integrate_battery(kb, fingerprints)
+    integrate_vial(kb, fingerprints)
     # Parent definitions and USB IDs can be joined only after all files are available.
     resolved = {
         e["sha256"]
