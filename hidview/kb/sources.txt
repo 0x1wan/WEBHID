@@ -27,7 +27,8 @@ ckb-next-driver|ckb-next/ckb-next|src/daemon/led_keyboard*.c|review
 via-client|the-via/app|src/utils/keyboard-api.ts|review
 keychron-via|Keychron/keyboards|src/keychron/*.json v3/keychron/*.json|via
 keychron-firmware|Keychron/qmk_firmware|keyboards/keychron/*/keyboard.json keyboards/keychron/*/info.json|qmk
-rivalcfg|flozz/rivalcfg|rivalcfg/devices/*.py rivalcfg/mouse.py rivalcfg/usbhid.py test/devices/*.py|rival
+rivalcfg|flozz/rivalcfg|rivalcfg/devices/*.py rivalcfg/mouse.py rivalcfg/usbhid.py rivalcfg/handlers/choice.py rivalcfg/helpers.py test/devices/*.py test/devices/specs/*.txt|rival
 battery-hub|battery-hub/battery-hub|src/main/hid/drivers/*.js test/*.js|battery
 mouse-hwdb|systemd/systemd|hwdb.d/70-mouse.hwdb|mousehwdb
 g-helper-keyboards|seerge/g-helper|app/Peripherals/Keyboard/AsusKeyboard.cs app/Peripherals/Keyboard/Models/*.cs|battery
+halobattery|HeyOkay/HaloBattery|docs/protocols.md providers/steelseries.py tests/test_steelseries_aerox.py providers/keychron.py tests/test_keychron.py|review

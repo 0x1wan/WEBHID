@@ -290,6 +290,7 @@ def build(names):
     from command_layer import records, role
     from crawl_wave import integrate
     from extract import extract
+    from iterate import integrate_battery, integrate_rates
     from offline_analysis import (
         analyze,
         group_remaining,
@@ -403,6 +404,8 @@ def build(names):
     compile_batch(kb, command_candidates, fingerprints, CACHE / "raw")
     analyze(kb, command_candidates, fingerprints, CACHE / "raw")
     integrate(kb, fingerprints, CACHE / "raw")
+    integrate_rates(kb, fingerprints, CACHE / "raw")
+    integrate_battery(kb, fingerprints)
     # Parent definitions and USB IDs can be joined only after all files are available.
     resolved = {
         e["sha256"]
