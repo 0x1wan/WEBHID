@@ -232,6 +232,8 @@ def snapshot(name, source, limit, refresh):
                     blob_ids[path] = upstream[path]
             if parser == "vial":
                 for definition in paths.copy():
+                    if "/keymaps/" not in definition:
+                        continue
                     board = definition.split("/keymaps/")[0]
                     for filename in ("keyboard.json", "info.json"):
                         metadata = f"{board}/{filename}"
@@ -284,10 +286,11 @@ def snapshot(name, source, limit, refresh):
 
 
 def build(names):
+    from command_layer import records, role
     from extract import extract
 
     kb = {
-        "schemaVersion": 1,
+        "schemaVersion": 2,
         "sources": [],
         "devices": [],
         "vendors": [],
@@ -296,6 +299,7 @@ def build(names):
         "commands": [],
         "inputFormats": [],
     }
+    command_candidates = []
     queue = []
     coverage = {}
     for name in names:
@@ -309,8 +313,22 @@ def build(names):
             devices=0,
             candidates=0,
             parseIssues=0,
+            commandSourceFiles=0,
+            commandCandidates=0,
+            commands=0,
         )
         coverage[name] = counts
+        dispatch = ""
+        dispatch_evidence = None
+        if name == "qmk":
+            for f in manifest["files"]:
+                if f["path"] == "quantum/via.c":
+                    dispatch = (CACHE / "raw" / f["sha256"]).read_text("utf8")
+                    dispatch_evidence = {
+                        "path": f["path"],
+                        "sha256": f["sha256"],
+                        "source": name,
+                    }
         for record in manifest["files"]:
             evidence = {
                 "source": name,
@@ -323,11 +341,18 @@ def build(names):
             issue = None
             try:
                 rows = list(extract(manifest["parser"], record["path"], data))
+                counts["commandSourceFiles"] += int(role(name, record["path"]))
+                rows.extend(records(name, record["path"], data, dispatch))
             except (ValueError, SyntaxError, UnicodeError) as exc:
                 rows = []
                 issue = f"{type(exc).__name__}: {str(exc)[:240]}"
             for table, row in rows:
-                kb[table].append(dict(row, evidence=evidence))
+                if table == "commandCandidates":
+                    command_candidates.append(dict(row, evidence=evidence))
+                else:
+                    if name == "qmk" and table == "commands":
+                        row["dispatchEvidence"] = dispatch_evidence
+                    kb[table].append(dict(row, evidence=evidence))
                 counts[table] += 1
             structured = manifest["parser"] in {
                 "qmkapi",
@@ -364,11 +389,13 @@ def build(names):
                 )
             )
     candidates = b"".join(dump(row) + b"\n" for row in queue)
-    kb["kbVersion"] = hashlib.sha256(dump(kb) + candidates).hexdigest()
+    command_bytes = b"".join(dump(row) + b"\n" for row in command_candidates)
+    kb["kbVersion"] = hashlib.sha256(dump(kb) + candidates + command_bytes).hexdigest()
     # Immutable paired outputs; current.json is published only after both succeed.
     folder = BUILD / kb["kbVersion"]
     atomic(folder / "kb.json", dump(kb))
     atomic(folder / "candidates.jsonl", candidates)
+    atomic(folder / "command-candidates.jsonl", command_bytes)
     atomic(folder / "coverage.json", dump(coverage))
     atomic(BUILD / "current.json", dump({"version": kb["kbVersion"]}))
     print(

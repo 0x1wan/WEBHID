@@ -44,3 +44,9 @@ Git 출처는 기존 스냅샷 또는 kb/revisions.json의 커밋에 고정한�
 | Logitech 문서 아카이브·cvuchener/hidpp | 명세 PDF·TXT, 인터페이스 헤더와 문서를 원본 후보로 보존한다. |
 | input-db·hid-tools | 덤프 파일명에서 USB ID와 제품명을 추출한다. hid-tools는 디스크립터 처리용 도구 출처로 기록한다. |
 | VCV 커뮤니티 목록 | 구현서에 언급된 게시글을 후보로 보존한다. 비공개 HID Probe 검증 자료는 공개 수집 목록에서 제외한다. |
+
+## 명령층 재수집
+
+빌드는 같은 리비전의 QMK 명령 선언과 처리 코드를 대조하고, Logitech 공식 문서에서 함수 표를 읽는다. 스키마 버전 2의 commands에서 VIA 규칙은 확인된 프로토콜 버전·채널과 바이트 패턴을 함께 사용한다. 조명 규칙은 해당 표준 QMK 조명 채널의 지원 여부도 요구한다. HID++ 규칙의 decodedMatch는 요청으로 해석된 프레임의 피처 ID·함수 번호에 적용한다. 세션의 피처 인덱스를 피처 ID로 해석할 근거가 없으면 해당 규칙은 적용을 보류한다.
+
+버전 폴더의 command-candidates.jsonl에는 함수·열거형·문서의 작업 이름과 근거 파일의 줄 또는 PDF 페이지가 들어간다. 한 명령이 여러 위치에서 후보로 등장할 수 있다. coverage.json의 commandSourceFiles는 명령 조사용으로 선택한 원본 파일 수, commandCandidates는 후보 등장 건수, commands는 조건부 식별 규칙 수다. ckb-next는 기존 위키와 별도로 같은 프로젝트의 LED 드라이버를 수집한다.

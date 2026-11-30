@@ -67,6 +67,8 @@ def parse_json(text):
 
 
 def extract(parser, path, data):
+    if path == "quantum/vial.h" or (parser == "fwupd" and not path.endswith(".quirk")):
+        return
     if parser in {"archive", "review", "tool"}:
         return
     try:
@@ -78,23 +80,8 @@ def extract(parser, path, data):
     if parser == "qmkapi":
         for folder, obj in json.loads(t)["keyboards"].items():
             yield from qmk_device(obj, folder)
-    elif parser == "qmk" and path.endswith("via.h"):
-        m = re.search(r"\bid_get_protocol_version\s*=\s*(0x\w+)", t)
-        if m:
-            yield (
-                "commands",
-                {
-                    "protocol": "VIA",
-                    "vid": None,
-                    "usagePage": None,
-                    "reportId": None,
-                    "direction": "output",
-                    "pattern": {"offset": 0, "bytes": [int(m[1], 16)]},
-                    "meaning": "get protocol version",
-                    "risk": "low",
-                    "confidence": "medium",
-                },
-            )
+    elif parser == "qmk" and path.endswith((".h", ".c")) or parser == "ratbag" and not path.endswith(".device"):
+        return
     elif parser == "qmk" and path.endswith(".hjson"):
         if "/extras/" not in path:
             for keycode, entry in parse_json(t).get("keycodes", {}).items():

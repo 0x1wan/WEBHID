@@ -1,25 +1,26 @@
 # id | repository or URL | selected upstream paths (shell globs) | adapter
 analogsense|AnalogSense/JavaScript-SDK|AnalogSense.js|analog
 wooting-analog|WootingKb/wooting-analog-sdk|wooting-analog-sdk/src/plugin/wooting.rs|wooting
-wooting-rgb|WootingKb/wooting-rgb-sdk|src/wooting-usb.c|constants
-qmk|qmk/qmk_firmware|keyboards/*/keyboard.json keyboards/*/info.json quantum/via.h data/constants/keycodes/*.hjson|qmk
+wooting-rgb|WootingKb/wooting-rgb-sdk|src/wooting-usb.c src/wooting-rgb-sdk.c src/wooting-rgb-sdk.h|constants
+qmk|qmk/qmk_firmware|keyboards/*/keyboard.json keyboards/*/info.json quantum/via.h quantum/via.c data/constants/keycodes/*.hjson|qmk
 qmk-api|https://api.qmk.fm/v1/keyboards/all||qmkapi
 via|the-via/keyboards|src/*/*.json v3/*/*.json|via
-vial|vial-kb/vial-qmk|keyboards/*/keymaps/vial/vial.json|vial
-solaar|pwr-Solaar/Solaar|lib/logitech_receiver/descriptors.py|solaar
+vial|vial-kb/vial-qmk|keyboards/*/keymaps/vial/vial.json quantum/vial.h|vial
+solaar|pwr-Solaar/Solaar|lib/logitech_receiver/descriptors.py lib/logitech_receiver/hidpp20.py|solaar
 signalrgb|https://gitlab.com/signalrgb/signal-plugins.git|Plugins/*.js|signal
-sinowealth|carlossless/sinowealth-kb-tool|src/device_spec.rs|sino
-openrazer|openrazer/openrazer|README.md|openrazer
+sinowealth|carlossless/sinowealth-kb-tool|src/device_spec.rs README.md|sino
+openrazer|openrazer/openrazer|README.md driver/razerchromacommon.h|openrazer
 ckb-next|https://github.com/ckb-next/ckb-next.wiki.git|Supported-*.md|corsair
-openrgb|CalcProgrammer1/OpenRGB|Controllers/*Detect.cpp|openrgb
-fwupd|fwupd/fwupd|plugins/*/*.quirk|fwupd
-libratbag|libratbag/libratbag|data/devices/*.device|ratbag
+openrgb|CalcProgrammer1/OpenRGB|Controllers/*Detect.cpp Controllers/*Keyboard*/*Controller.cpp Controllers/*Keyboard*/*Controller.h|openrgb
+fwupd|fwupd/fwupd|plugins/*/*.quirk plugins/logitech-hidpp/README.md|fwupd
+libratbag|libratbag/libratbag|data/devices/*.device src/libratbag.h|ratbag
 linux-hid|torvalds/linux|drivers/hid/hid-ids.h|constants
 usb-ids|usbids/usbids|usb.ids|vendors
 logitech-cpg|Logitech/cpg-docs|hidpp20/features/*.rst|featuredoc
 logitech-archive|https://lekensteyn.nl/files/logitech/||archive
 solaar-features|pwr-Solaar/Solaar|docs/features.md|features
-hidpp|cvuchener/hidpp|src/libhidpp/hidpp20/I*.h README.md|review
+hidpp|cvuchener/hidpp|src/libhidpp/hidpp20/I*.h src/libhidpp/hidpp20/IBattery*.cpp src/libhidpp/hidpp20/IRoot.cpp src/libhidpp/hidpp20/ILEDControl.cpp src/libhidpp/hidpp20/IFeatureSet.cpp README.md|review
 input-db|ivyl/input-db|devices/USB-*.md|descriptor
 hid-tools|https://gitlab.freedesktop.org/libevdev/hid-tools.git|README.md hidtools/hid.py|tool
 community|https://community.vcvrack.com/t/ideas-about-advanced-computer-keyboard-interfaces/25928/18||review
+ckb-next-driver|ckb-next/ckb-next|src/daemon/led_keyboard*.c|review
