@@ -1,0 +1,7 @@
+{
+    "keyboard_name": "Keychron C2 Pro V2 Non-Light",
+    "usb": {
+        "pid": "0x052C",
+        "device_version": "1.0.0"
+    }
+}
