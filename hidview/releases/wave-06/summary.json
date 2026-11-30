@@ -1,0 +1,97 @@
+{
+  "baseVersion": "b89e56404fcf7286668c466e46527a8655c7c60f6f2f5219a978ceb887d9e3d2",
+  "kbVersion": "cc1e10823d3534c165dd21142defc1af18ecbf35deb93671c6ca8b40fd5dbc68",
+  "kbJsonSha256": "cbcd02663dcc39a8454e46a0d3fc1659deec8e9c86ac5646643a373c88707669",
+  "scope": "Six priority keyboard read features; additional adjacent layout checks.",
+  "targets": [
+    {
+      "area": "VIA keymap",
+      "formatIds": [
+        "via-v13-keycode",
+        "via-v13-keymap-buffer",
+        "via-v13-layout-options"
+      ],
+      "reviewed": true,
+      "evidence": "RMK의 키코드 테스트와 별도 앱의 레이아웃 테스트에서 응답 필드를 재현했다. Quefrency 공개 로그의 어긋난 응답도 확인했다.",
+      "gap": "범위 읽기의 정상 실기기 캡처는 미확보."
+    },
+    {
+      "area": "VIA layers",
+      "formatIds": [
+        "via-v13-layer-count"
+      ],
+      "reviewed": true,
+      "evidence": "QMK, VIA 클라이언트, RMK 구현을 대조했다. 호스트가 구버전에 기본값 4를 반환하는 경로는 제외했다.",
+      "gap": "독립적인 정상 실기기 응답 표본은 미확보."
+    },
+    {
+      "area": "VIA encoder",
+      "formatIds": [
+        "via-v13-encoder"
+      ],
+      "reviewed": true,
+      "evidence": "Keychron Q2·Q5 실패 로그를 재생했다. RMK의 기본 VIA 엔코더 핸들러는 미지원이다.",
+      "gap": "정상 응답은 앱·펌웨어 소스 대조 수준."
+    },
+    {
+      "area": "Vial identity",
+      "formatIds": [
+        "vial-v6-identity"
+      ],
+      "reviewed": true,
+      "evidence": "Vial-QMK·Vial GUI·RMK 및 OLSK60 프로젝트의 두 프로필을 대조했다.",
+      "gap": "RMK에서 QMK 전용 USB 시리얼 표식을 필수 조건으로 적용하지 않는다. 정상 실기기 패킷은 미확보."
+    },
+    {
+      "area": "HID++ layout",
+      "formatIds": [
+        "hidpp-layout-4540"
+      ],
+      "reviewed": true,
+      "evidence": "G512 ABNT2와 G915 TKL의 공개 보고를 대조했다. 장치의 피처 목록만으로 응답값을 추정하지 않는다.",
+      "gap": "다른 모델·코드는 숫자로 보존한다. 전체 국가 코드표의 기기 간 일반화는 미검증."
+    },
+    {
+      "area": "Razer switch",
+      "formatIds": [
+        "razer-huntsman-v2-switch-optimization"
+      ],
+      "reviewed": true,
+      "evidence": "드라이버의 제품 분기·상태·응답 오프셋을 대조했다. 원 개발자의 Wireshark 검증 보고가 있다.",
+      "gap": "독립 재생 가능한 원본 정상 응답 패킷은 미확보."
+    }
+  ],
+  "before": {
+    "commands": 148,
+    "inputFormats": 17,
+    "keyboardProfiles": 422,
+    "sources": 35
+  },
+  "after": {
+    "commands": 152,
+    "inputFormats": 24,
+    "keyboardProfiles": 424,
+    "sources": 43
+  },
+  "pendingBefore": 728,
+  "pendingAfter": 725,
+  "stop": {
+    "scope": "This priority set and examined sources",
+    "actionableOpenPriorityLeads": [],
+    "knownUnresolvedFalseMatches": [],
+    "lastTwoFullPasses": [
+      "terminal-pass-1.json",
+      "terminal-pass-2.json"
+    ],
+    "novelActionableItems": [
+      0,
+      0
+    ]
+  },
+  "validation": {
+    "testsPassed": 29,
+    "localHardwareTests": 0,
+    "publicDeviceNegativeFrames": 26,
+    "externalTestVectorsReplayed": 2
+  }
+}

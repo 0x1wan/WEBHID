@@ -307,6 +307,7 @@ def build(names):
     from crawl_wave import integrate
     from extract import extract
     from iterate import integrate_battery, integrate_rates
+    from keyboard_coverage import apply_coverage
     from offline_analysis import (
         analyze,
         group_remaining,
@@ -434,8 +435,6 @@ def build(names):
     for item in queue:
         if item["source"] == "vial" and item["path"] in promoted:
             item["registeredKeyboardProfile"] = promoted[item["path"]]
-    if "vial" in coverage:
-        coverage["vial"]["keyboardProfiles"] = len(kb["keyboardProfiles"])
     # Parent definitions and USB IDs can be joined only after all files are available.
     resolved = {
         e["sha256"]
@@ -453,9 +452,13 @@ def build(names):
     ]
     link_feature_notes(kb, command_candidates)
     rounds = review_candidates(kb, command_candidates, fingerprints, CACHE / "raw")
+    apply_coverage(kb, command_candidates, fingerprints)
     remaining = group_remaining(command_candidates)
     locate_support(remaining, queue, CACHE / "raw")
     for source, counts in coverage.items():
+        counts["keyboardProfiles"] = sum(
+            p["evidence"]["source"] == source for p in kb["keyboardProfiles"]
+        )
         counts["devices"] = sum(
             d["evidence"]["source"] == source for d in kb["devices"]
         )

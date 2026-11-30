@@ -302,8 +302,4 @@ def review_candidates(kb, candidates, fingerprints, raw):
                 "note": note,
             }
         )
-        if len(rounds) >= 3 and all(
-            not (r["newRules"] or r["newMeanings"]) for r in rounds[-3:]
-        ):
-            break
     return rounds

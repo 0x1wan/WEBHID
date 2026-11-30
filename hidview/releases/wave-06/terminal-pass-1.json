@@ -1,0 +1,98 @@
+{
+  "VIA keymap": [
+    {
+      "url": "https://github.com/qmk/qmk_firmware/blob/261e936c14c7b732a2fd6c9bd2a5ac4f405a987f/quantum/via.c",
+      "sha256": "002f68bbe024ca3b5bdfbbcc0b677b6fdbb4c8bf632540e3733d61a61cabcd7a",
+      "baselineSha256": "002f68bbe024ca3b5bdfbbcc0b677b6fdbb4c8bf632540e3733d61a61cabcd7a",
+      "identical": true
+    },
+    {
+      "url": "https://github.com/srwi/qmk-via-api/blob/708f3e040060bf7d32a256d978b356e8d6bfa4d5/src/api.rs",
+      "sha256": "2e06c65f83ebf86d6a90968c84cb4b2c2d7a3883a05808b1cb83576359ca5883",
+      "baselineSha256": "2e06c65f83ebf86d6a90968c84cb4b2c2d7a3883a05808b1cb83576359ca5883",
+      "identical": true
+    }
+  ],
+  "VIA layers": [
+    {
+      "url": "https://github.com/qmk/qmk_firmware/blob/261e936c14c7b732a2fd6c9bd2a5ac4f405a987f/quantum/via.h",
+      "sha256": "fdf2231eb0ba8699019b973ba68b685a9782b2fff87be6827bd899e299b76b1a",
+      "baselineSha256": "fdf2231eb0ba8699019b973ba68b685a9782b2fff87be6827bd899e299b76b1a",
+      "identical": true
+    },
+    {
+      "url": "https://github.com/the-via/app/blob/75a7275fd4e13b20f6d646583c5b6cbac8a9e92d/src/utils/keyboard-api.ts",
+      "sha256": "67070f92ee8ef0591d56667f50a4148b33cb2c976c97e96d2f064b0f97ba2b6a",
+      "baselineSha256": "67070f92ee8ef0591d56667f50a4148b33cb2c976c97e96d2f064b0f97ba2b6a",
+      "identical": true
+    }
+  ],
+  "VIA encoder": [
+    {
+      "url": "https://github.com/qmk/qmk_firmware/blob/261e936c14c7b732a2fd6c9bd2a5ac4f405a987f/quantum/via.c",
+      "sha256": "002f68bbe024ca3b5bdfbbcc0b677b6fdbb4c8bf632540e3733d61a61cabcd7a",
+      "baselineSha256": "002f68bbe024ca3b5bdfbbcc0b677b6fdbb4c8bf632540e3733d61a61cabcd7a",
+      "identical": true
+    },
+    {
+      "url": "https://github.com/HaoboGu/rmk/blob/20669be80320b66f2cffc8103a4134683bea239a/rmk/src/host/via/mod.rs",
+      "sha256": "7648a8dd0b10ea84c999bd5f2c455bea396eb4d15f3b17c84137554b11cde2fd",
+      "baselineSha256": "7648a8dd0b10ea84c999bd5f2c455bea396eb4d15f3b17c84137554b11cde2fd",
+      "identical": true
+    }
+  ],
+  "Vial identity": [
+    {
+      "url": "https://github.com/vial-kb/vial-qmk/blob/dd43959ae5c08d8a28d38a1acf7b04e86b14a344/quantum/vial.c",
+      "sha256": "713c5a9ba680a3bd39f25fea00cbff66d9506ef8951be33b36aed50b0cc4b52b",
+      "baselineSha256": "713c5a9ba680a3bd39f25fea00cbff66d9506ef8951be33b36aed50b0cc4b52b",
+      "identical": true
+    },
+    {
+      "url": "https://github.com/vial-kb/vial-gui/blob/aef8222a2d0429a183b2ed692d5f9efcfd383f08/src/main/python/util.py",
+      "sha256": "729fddb4792774cfebc149d303a640f353d585c4cf133c0cec76d1fb5de52336",
+      "baselineSha256": "729fddb4792774cfebc149d303a640f353d585c4cf133c0cec76d1fb5de52336",
+      "identical": true
+    },
+    {
+      "url": "https://github.com/techmech-keeb/keyboard_and_pointer_tester/blob/be57175062726883386f89216fa6d0269f03c868/ui/layouts/olsk60.js",
+      "sha256": "cfa4c97e6e287174d63dc5ca924673abeab2efa4c0fab138f132fdca2c221255",
+      "baselineSha256": "cfa4c97e6e287174d63dc5ca924673abeab2efa4c0fab138f132fdca2c221255",
+      "identical": true
+    }
+  ],
+  "HID++ layout": [
+    {
+      "url": "https://github.com/pwr-Solaar/Solaar/blob/e7304c4c451cc9bb4f206a914844525e67856a28/lib/logitech_receiver/hidpp20.py",
+      "sha256": "b6dfbd88bba8dcbf6b3eb2de5ea1345c2b02f56a67e23799a1b2a5c7f635aaa7",
+      "baselineSha256": "b6dfbd88bba8dcbf6b3eb2de5ea1345c2b02f56a67e23799a1b2a5c7f635aaa7",
+      "identical": true
+    },
+    {
+      "url": "https://github.com/pwr-Solaar/Solaar/blob/b51b9333dd8753d0c725874d9c36fedd97af1ffb/lib/logitech_receiver/hidpp20_constants.py",
+      "sha256": "53ce0935412bae460e51286aaf6b33f82bae3f30b89b44056272fd6f9a74676f",
+      "baselineSha256": "53ce0935412bae460e51286aaf6b33f82bae3f30b89b44056272fd6f9a74676f",
+      "identical": true
+    },
+    {
+      "url": "https://github.com/pwr-Solaar/Solaar/blob/b6c930162a51b6271dfc26c349152b15be76e5c7/lib/solaar/ui/perkey/layouts/__init__.py",
+      "sha256": "8b14e402c478ce2d9b4ba17a4e8e21a169d7c89100be99a8d03027b6f009786a",
+      "baselineSha256": "8b14e402c478ce2d9b4ba17a4e8e21a169d7c89100be99a8d03027b6f009786a",
+      "identical": true
+    }
+  ],
+  "Razer switch": [
+    {
+      "url": "https://github.com/openrazer/openrazer/blob/dac0e0ed67b8d66cc0f9edd9e2e3dd37230b1f84/driver/razerkbd_driver.c",
+      "sha256": "def24b0df424aa5d92d21394eee4fe869c77d9e832ee2603d1aedbaac106e521",
+      "baselineSha256": "def24b0df424aa5d92d21394eee4fe869c77d9e832ee2603d1aedbaac106e521",
+      "identical": true
+    },
+    {
+      "url": "https://github.com/openrazer/openrazer/blob/dac0e0ed67b8d66cc0f9edd9e2e3dd37230b1f84/driver/razerchromacommon.c",
+      "sha256": "1a0c9be75e82f1bf09d19f10aa3df17387e56813a2dfc443314da241f7dbbe64",
+      "baselineSha256": "1a0c9be75e82f1bf09d19f10aa3df17387e56813a2dfc443314da241f7dbbe64",
+      "identical": true
+    }
+  ]
+}

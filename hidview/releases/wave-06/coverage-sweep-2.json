@@ -1,0 +1,239 @@
+{
+  "sourceTypes": "host-docs-and-observations",
+  "manifestSources": [
+    "via-rust-client",
+    "via-client",
+    "vial-client",
+    "vial-layout-tests",
+    "logirgb-observations",
+    "keyboard-protocol-docs",
+    "perihub-notes"
+  ],
+  "inspectedFiles": [
+    [
+      "via-rust-client",
+      "src/api.rs"
+    ],
+    [
+      "via-rust-client",
+      "src/api_commands.rs"
+    ],
+    [
+      "via-client",
+      "src/utils/keyboard-api.ts"
+    ],
+    [
+      "vial-client",
+      "src/main/python/protocol/alt_repeat_key.py"
+    ],
+    [
+      "vial-client",
+      "src/main/python/protocol/base_protocol.py"
+    ],
+    [
+      "vial-client",
+      "src/main/python/protocol/combo.py"
+    ],
+    [
+      "vial-client",
+      "src/main/python/protocol/constants.py"
+    ],
+    [
+      "vial-client",
+      "src/main/python/protocol/dynamic.py"
+    ],
+    [
+      "vial-client",
+      "src/main/python/protocol/key_override.py"
+    ],
+    [
+      "vial-client",
+      "src/main/python/protocol/keyboard_comm.py"
+    ],
+    [
+      "vial-client",
+      "src/main/python/protocol/tap_dance.py"
+    ],
+    [
+      "vial-client",
+      "src/main/python/util.py"
+    ],
+    [
+      "vial-layout-tests",
+      "docs/research/2026-09-06_rmk-0.9-vial-integration-check.md"
+    ],
+    [
+      "vial-layout-tests",
+      "tools/vial-layout.test.js"
+    ],
+    [
+      "vial-layout-tests",
+      "ui/boards.js"
+    ],
+    [
+      "vial-layout-tests",
+      "ui/layouts/olsk60.js"
+    ],
+    [
+      "vial-layout-tests",
+      "ui/vial.js"
+    ],
+    [
+      "logirgb-observations",
+      "research/hardware-log.md"
+    ],
+    [
+      "keyboard-protocol-docs",
+      "docs/razer-support.md"
+    ],
+    [
+      "perihub-notes",
+      "docs/protocols/logitech-usb-hidpp.md"
+    ],
+    [
+      "perihub-notes",
+      "docs/protocols/qmk-via-vial.md"
+    ]
+  ],
+  "results": {
+    "VIA keymap": [
+      {
+        "source": "via-rust-client",
+        "path": "src/api.rs",
+        "sha256": "2e06c65f83ebf86d6a90968c84cb4b2c2d7a3883a05808b1cb83576359ca5883",
+        "lines": [
+          354,
+          375,
+          399,
+          406
+        ]
+      },
+      {
+        "source": "via-rust-client",
+        "path": "src/api_commands.rs",
+        "sha256": "fa43e7c36f6ab79c79eec1670fff1b8810bf8833c3317311133122fa066768bb",
+        "lines": [
+          11
+        ]
+      },
+      {
+        "source": "via-client",
+        "path": "src/utils/keyboard-api.ts",
+        "sha256": "67070f92ee8ef0591d56667f50a4148b33cb2c976c97e96d2f064b0f97ba2b6a",
+        "lines": [
+          25,
+          242
+        ]
+      }
+    ],
+    "VIA layers": [
+      {
+        "source": "via-rust-client",
+        "path": "src/api.rs",
+        "sha256": "2e06c65f83ebf86d6a90968c84cb4b2c2d7a3883a05808b1cb83576359ca5883",
+        "lines": [
+          346
+        ]
+      },
+      {
+        "source": "via-rust-client",
+        "path": "src/api_commands.rs",
+        "sha256": "fa43e7c36f6ab79c79eec1670fff1b8810bf8833c3317311133122fa066768bb",
+        "lines": [
+          24
+        ]
+      },
+      {
+        "source": "via-client",
+        "path": "src/utils/keyboard-api.ts",
+        "sha256": "67070f92ee8ef0591d56667f50a4148b33cb2c976c97e96d2f064b0f97ba2b6a",
+        "lines": [
+          39,
+          252
+        ]
+      },
+      {
+        "source": "vial-layout-tests",
+        "path": "docs/research/2026-09-06_rmk-0.9-vial-integration-check.md",
+        "sha256": "88f34c23a4af40ebe19052a9b37d741bd370bcf455fd5e3f6614f9de8e6b5d92",
+        "lines": [
+          73
+        ]
+      }
+    ],
+    "VIA encoder": [
+      {
+        "source": "via-rust-client",
+        "path": "src/api.rs",
+        "sha256": "2e06c65f83ebf86d6a90968c84cb4b2c2d7a3883a05808b1cb83576359ca5883",
+        "lines": [
+          509
+        ]
+      },
+      {
+        "source": "via-rust-client",
+        "path": "src/api_commands.rs",
+        "sha256": "fa43e7c36f6ab79c79eec1670fff1b8810bf8833c3317311133122fa066768bb",
+        "lines": [
+          27
+        ]
+      },
+      {
+        "source": "via-client",
+        "path": "src/utils/keyboard-api.ts",
+        "sha256": "67070f92ee8ef0591d56667f50a4148b33cb2c976c97e96d2f064b0f97ba2b6a",
+        "lines": [
+          42,
+          393
+        ]
+      }
+    ],
+    "Vial identity": [
+      {
+        "source": "vial-client",
+        "path": "src/main/python/protocol/constants.py",
+        "sha256": "e944a87d6bf508aaefbe0bc29f9d95dfd8ada5fc4bce28d45bf0cd794f9e86f4",
+        "lines": [
+          30
+        ]
+      },
+      {
+        "source": "vial-client",
+        "path": "src/main/python/protocol/keyboard_comm.py",
+        "sha256": "d71b73a6217c5d12a05ff0cd3c85ea06b8f9df798cfb5f1a783207af4623ecdb",
+        "lines": [
+          16,
+          125,
+          448
+        ]
+      },
+      {
+        "source": "vial-client",
+        "path": "src/main/python/util.py",
+        "sha256": "729fddb4792774cfebc149d303a640f353d585c4cf133c0cec76d1fb5de52336",
+        "lines": [
+          20
+        ]
+      },
+      {
+        "source": "vial-layout-tests",
+        "path": "ui/vial.js",
+        "sha256": "a469df894fc7c7f46d4d288e8098fce71c04c0e8eb04ad89adf9f03bbb76bffe",
+        "lines": [
+          11,
+          75
+        ]
+      },
+      {
+        "source": "perihub-notes",
+        "path": "docs/protocols/qmk-via-vial.md",
+        "sha256": "68be3c1ebf6df048eedd1867158a75d96c99efe9d52c51c8c90aaf376a2f0419",
+        "lines": [
+          27
+        ]
+      }
+    ],
+    "HID++ layout": [],
+    "Razer switch": []
+  }
+}

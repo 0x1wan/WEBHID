@@ -1,0 +1,670 @@
+{
+  "files": {
+    "qmk/quantum/via.h": {
+      "source": "qmk",
+      "path": "quantum/via.h",
+      "sha256": "fdf2231eb0ba8699019b973ba68b685a9782b2fff87be6827bd899e299b76b1a"
+    },
+    "qmk/quantum/via.c": {
+      "source": "qmk",
+      "path": "quantum/via.c",
+      "sha256": "002f68bbe024ca3b5bdfbbcc0b677b6fdbb4c8bf632540e3733d61a61cabcd7a"
+    },
+    "via-client/src/utils/keyboard-api.ts": {
+      "source": "via-client",
+      "path": "src/utils/keyboard-api.ts",
+      "sha256": "67070f92ee8ef0591d56667f50a4148b33cb2c976c97e96d2f064b0f97ba2b6a"
+    },
+    "qmk/tmk_core/protocol/usb_descriptor.h": {
+      "source": "qmk",
+      "path": "tmk_core/protocol/usb_descriptor.h",
+      "sha256": "c296979db9157171e67edcabb2c0fbc15bc65f72af462b7b35ff8768b14af16c"
+    },
+    "solaar/lib/logitech_receiver/hidpp20.py": {
+      "source": "solaar",
+      "path": "lib/logitech_receiver/hidpp20.py",
+      "sha256": "b6dfbd88bba8dcbf6b3eb2de5ea1345c2b02f56a67e23799a1b2a5c7f635aaa7"
+    },
+    "solaar/lib/logitech_receiver/hidpp20_constants.py": {
+      "source": "solaar",
+      "path": "lib/logitech_receiver/hidpp20_constants.py",
+      "sha256": "a6010b0053d992ef9f6d4604dca5ecfda961367d71422c05b6c50606c7a17e5d"
+    },
+    "openrazer/driver/razerkbd_driver.c": {
+      "source": "openrazer",
+      "path": "driver/razerkbd_driver.c",
+      "sha256": "def24b0df424aa5d92d21394eee4fe869c77d9e832ee2603d1aedbaac106e521"
+    },
+    "openrazer/driver/razerkbd_driver.h": {
+      "source": "openrazer",
+      "path": "driver/razerkbd_driver.h",
+      "sha256": "3d69f8a6e4f608d99d05634bdeaa1526d6852c81b1952b4ba54b52b30ccc3072"
+    },
+    "openrazer/driver/razercommon.h": {
+      "source": "openrazer",
+      "path": "driver/razercommon.h",
+      "sha256": "a914dfdc96095da5cd3f2ba404dd445c5530fb5d902b8ff4815bc068423bbc00"
+    },
+    "openrazer/driver/razerchromacommon.c": {
+      "source": "openrazer",
+      "path": "driver/razerchromacommon.c",
+      "sha256": "1a0c9be75e82f1bf09d19f10aa3df17387e56813a2dfc443314da241f7dbbe64"
+    },
+    "rmk-via-tests/rmk/src/host/via/vial.rs": {
+      "source": "rmk-via-tests",
+      "path": "rmk/src/host/via/vial.rs",
+      "sha256": "ea622ae39b89a999f35de194195ada65f56af206eee3d614dd77b5ddd86f1d15"
+    },
+    "vial/quantum/vial.c": {
+      "path": "quantum/vial.c",
+      "sha256": "713c5a9ba680a3bd39f25fea00cbff66d9506ef8951be33b36aed50b0cc4b52b",
+      "source": "vial"
+    },
+    "vial-layout-tests/ui/layouts/olsk60.js": {
+      "path": "ui/layouts/olsk60.js",
+      "sha256": "cfa4c97e6e287174d63dc5ca924673abeab2efa4c0fab138f132fdca2c221255",
+      "source": "vial-layout-tests"
+    },
+    "vial-layout-tests/docs/research/2026-09-06_rmk-0.9-vial-integration-check.md": {
+      "path": "docs/research/2026-09-06_rmk-0.9-vial-integration-check.md",
+      "sha256": "88f34c23a4af40ebe19052a9b37d741bd370bcf455fd5e3f6614f9de8e6b5d92",
+      "source": "vial-layout-tests"
+    },
+    "vial-client/src/main/python/protocol/keyboard_comm.py": {
+      "path": "src/main/python/protocol/keyboard_comm.py",
+      "sha256": "d71b73a6217c5d12a05ff0cd3c85ea06b8f9df798cfb5f1a783207af4623ecdb",
+      "source": "vial-client"
+    },
+    "rmk-via-tests/rmk/tests/integration/vial.rs": {
+      "path": "rmk/tests/integration/vial.rs",
+      "sha256": "4e19b4dabcbb1212eb258f57e102d55ffafa4fc77dd44c014471164053c97561",
+      "source": "rmk-via-tests"
+    },
+    "vial/builddefs/build_vial.mk": {
+      "source": "vial",
+      "path": "builddefs/build_vial.mk",
+      "sha256": "bd228ea3422351321b604be57d1b471d56aa710faaf07684825263bc5e13725c"
+    },
+    "vial-client/src/main/python/util.py": {
+      "source": "vial-client",
+      "path": "src/main/python/util.py",
+      "sha256": "729fddb4792774cfebc149d303a640f353d585c4cf133c0cec76d1fb5de52336"
+    },
+    "solaar-g512-layout/lib/logitech_receiver/hidpp20_constants.py": {
+      "source": "solaar-g512-layout",
+      "path": "lib/logitech_receiver/hidpp20_constants.py",
+      "sha256": "53ce0935412bae460e51286aaf6b33f82bae3f30b89b44056272fd6f9a74676f"
+    },
+    "solaar-g512-layout/tests/solaar/ui/test_perkey_layouts.py": {
+      "source": "solaar-g512-layout",
+      "path": "tests/solaar/ui/test_perkey_layouts.py",
+      "sha256": "19882d5ecd846319c064798186cea11ed9951276f630b276e1bb5086f63e67d0"
+    },
+    "solaar-g915-layout/lib/solaar/ui/perkey/layouts/__init__.py": {
+      "source": "solaar-g915-layout",
+      "path": "lib/solaar/ui/perkey/layouts/__init__.py",
+      "sha256": "8b14e402c478ce2d9b4ba17a4e8e21a169d7c89100be99a8d03027b6f009786a"
+    }
+  },
+  "cases": [
+    {
+      "protocol": "VIA",
+      "meaning": "Read keycode at layer, row and column",
+      "evidence": [
+        "qmk/quantum/via.h",
+        "qmk/quantum/via.c",
+        "via-client/src/utils/keyboard-api.ts",
+        "qmk/tmk_core/protocol/usb_descriptor.h"
+      ],
+      "request": {
+        "reportId": 0,
+        "usagePage": 65376,
+        "requires": {
+          "deviceKind": "keyboard",
+          "confirmedViaChannel": true,
+          "confirmedProtocolVersion": 13,
+          "usage": 97,
+          "standardViaHandler": true
+        },
+        "pattern": {
+          "offset": 0,
+          "bytes": [
+            4
+          ],
+          "exactPayloadLength": 32,
+          "fields": [
+            {
+              "name": "layer",
+              "byteOffset": 1,
+              "type": "uint8"
+            },
+            {
+              "name": "row",
+              "byteOffset": 2,
+              "type": "uint8"
+            },
+            {
+              "name": "column",
+              "byteOffset": 3,
+              "type": "uint8"
+            }
+          ]
+        }
+      },
+      "reply": {
+        "id": "via-v13-keycode",
+        "direction": "input",
+        "reportId": 0,
+        "usagePage": 65376,
+        "exactPayloadLength": 32,
+        "echoRequestPrefixBytes": 4,
+        "requires": {
+          "deviceKind": "keyboard",
+          "confirmedViaChannel": true,
+          "confirmedProtocolVersion": 13,
+          "usage": 97,
+          "standardViaHandler": true,
+          "matchedQuery": "Read keycode at layer, row and column",
+          "sameDeviceAndChannel": true,
+          "singleOutstandingQuery": true
+        },
+        "fields": [
+          {
+            "name": "keycode",
+            "byteOffset": 4,
+            "type": "uint16be"
+          }
+        ],
+        "payloadBase": "WebHID data excluding report ID"
+      },
+      "candidate": [
+        "qmk",
+        "id_dynamic_keymap_get_keycode"
+      ]
+    },
+    {
+      "protocol": "VIA",
+      "meaning": "dynamic keymap get layer count",
+      "evidence": [
+        "qmk/quantum/via.h",
+        "qmk/quantum/via.c",
+        "via-client/src/utils/keyboard-api.ts",
+        "qmk/tmk_core/protocol/usb_descriptor.h"
+      ],
+      "request": {
+        "reportId": 0,
+        "usagePage": 65376,
+        "requires": {
+          "deviceKind": "keyboard",
+          "confirmedViaChannel": true,
+          "confirmedProtocolVersion": 13,
+          "usage": 97,
+          "standardViaHandler": true
+        },
+        "pattern": {
+          "offset": 0,
+          "bytes": [
+            17
+          ],
+          "exactPayloadLength": 32,
+          "fields": []
+        }
+      },
+      "reply": {
+        "id": "via-v13-layer-count",
+        "direction": "input",
+        "reportId": 0,
+        "usagePage": 65376,
+        "exactPayloadLength": 32,
+        "echoRequestPrefixBytes": 1,
+        "requires": {
+          "deviceKind": "keyboard",
+          "confirmedViaChannel": true,
+          "confirmedProtocolVersion": 13,
+          "usage": 97,
+          "standardViaHandler": true,
+          "matchedQuery": "dynamic keymap get layer count",
+          "sameDeviceAndChannel": true,
+          "singleOutstandingQuery": true
+        },
+        "fields": [
+          {
+            "name": "layers",
+            "byteOffset": 1,
+            "type": "uint8"
+          }
+        ],
+        "payloadBase": "WebHID data excluding report ID"
+      },
+      "candidate": [
+        "qmk",
+        "id_dynamic_keymap_get_layer_count"
+      ]
+    },
+    {
+      "protocol": "VIA",
+      "meaning": "Read keyboard keymap bytes by offset",
+      "evidence": [
+        "qmk/quantum/via.h",
+        "qmk/quantum/via.c",
+        "via-client/src/utils/keyboard-api.ts",
+        "qmk/tmk_core/protocol/usb_descriptor.h"
+      ],
+      "request": {
+        "reportId": 0,
+        "usagePage": 65376,
+        "requires": {
+          "deviceKind": "keyboard",
+          "confirmedViaChannel": true,
+          "confirmedProtocolVersion": 13,
+          "usage": 97,
+          "standardViaHandler": true
+        },
+        "pattern": {
+          "offset": 0,
+          "bytes": [
+            18
+          ],
+          "exactPayloadLength": 32,
+          "fields": [
+            {
+              "name": "offset",
+              "byteOffset": 1,
+              "type": "uint16be"
+            },
+            {
+              "name": "length",
+              "byteOffset": 3,
+              "type": "uint8",
+              "max": 28
+            }
+          ]
+        }
+      },
+      "reply": {
+        "id": "via-v13-keymap-buffer",
+        "direction": "input",
+        "reportId": 0,
+        "usagePage": 65376,
+        "exactPayloadLength": 32,
+        "echoRequestPrefixBytes": 4,
+        "requires": {
+          "deviceKind": "keyboard",
+          "confirmedViaChannel": true,
+          "confirmedProtocolVersion": 13,
+          "usage": 97,
+          "standardViaHandler": true,
+          "matchedQuery": "Read keyboard keymap bytes by offset",
+          "sameDeviceAndChannel": true,
+          "singleOutstandingQuery": true
+        },
+        "fields": [
+          {
+            "name": "keymapBytes",
+            "byteOffset": 4,
+            "type": "bytes",
+            "lengthFromRequestOffset": 3
+          }
+        ],
+        "payloadBase": "WebHID data excluding report ID"
+      },
+      "candidate": [
+        "qmk",
+        "id_dynamic_keymap_get_buffer"
+      ]
+    },
+    {
+      "protocol": "VIA",
+      "meaning": "Read VIA encoder direction keycode",
+      "evidence": [
+        "qmk/quantum/via.h",
+        "qmk/quantum/via.c",
+        "via-client/src/utils/keyboard-api.ts",
+        "qmk/tmk_core/protocol/usb_descriptor.h"
+      ],
+      "request": {
+        "reportId": 0,
+        "usagePage": 65376,
+        "requires": {
+          "deviceKind": "keyboard",
+          "confirmedViaChannel": true,
+          "confirmedProtocolVersion": 13,
+          "usage": 97,
+          "standardViaHandler": true,
+          "encoderMapEnabled": true
+        },
+        "pattern": {
+          "offset": 0,
+          "bytes": [
+            20
+          ],
+          "exactPayloadLength": 32,
+          "fields": [
+            {
+              "name": "layer",
+              "byteOffset": 1,
+              "type": "uint8"
+            },
+            {
+              "name": "encoderIndex",
+              "byteOffset": 2,
+              "type": "uint8"
+            },
+            {
+              "name": "clockwise",
+              "byteOffset": 3,
+              "type": "uint8",
+              "allowed": [
+                0,
+                1
+              ]
+            }
+          ]
+        }
+      },
+      "reply": {
+        "id": "via-v13-encoder",
+        "direction": "input",
+        "reportId": 0,
+        "usagePage": 65376,
+        "exactPayloadLength": 32,
+        "echoRequestPrefixBytes": 4,
+        "requires": {
+          "deviceKind": "keyboard",
+          "confirmedViaChannel": true,
+          "confirmedProtocolVersion": 13,
+          "usage": 97,
+          "standardViaHandler": true,
+          "encoderMapEnabled": true,
+          "matchedQuery": "Read VIA encoder direction keycode",
+          "sameDeviceAndChannel": true,
+          "singleOutstandingQuery": true
+        },
+        "fields": [
+          {
+            "name": "keycode",
+            "byteOffset": 4,
+            "type": "uint16be"
+          }
+        ],
+        "payloadBase": "WebHID data excluding report ID"
+      },
+      "candidate": [
+        "qmk",
+        "id_dynamic_keymap_get_encoder"
+      ]
+    },
+    {
+      "protocol": "VIA",
+      "meaning": "Query keyboard layout options",
+      "evidence": [
+        "qmk/quantum/via.h",
+        "qmk/quantum/via.c",
+        "via-client/src/utils/keyboard-api.ts",
+        "qmk/tmk_core/protocol/usb_descriptor.h"
+      ],
+      "request": {
+        "reportId": 0,
+        "usagePage": 65376,
+        "requires": {
+          "deviceKind": "keyboard",
+          "confirmedViaChannel": true,
+          "confirmedProtocolVersion": 13,
+          "usage": 97,
+          "standardViaHandler": true
+        },
+        "pattern": {
+          "offset": 0,
+          "bytes": [
+            2,
+            2
+          ],
+          "exactPayloadLength": 32,
+          "fields": []
+        }
+      },
+      "reply": {
+        "id": "via-v13-layout-options",
+        "direction": "input",
+        "reportId": 0,
+        "usagePage": 65376,
+        "exactPayloadLength": 32,
+        "echoRequestPrefixBytes": 2,
+        "requires": {
+          "deviceKind": "keyboard",
+          "confirmedViaChannel": true,
+          "confirmedProtocolVersion": 13,
+          "usage": 97,
+          "standardViaHandler": true,
+          "matchedQuery": "Query keyboard layout options",
+          "sameDeviceAndChannel": true,
+          "singleOutstandingQuery": true
+        },
+        "fields": [
+          {
+            "name": "layoutOptions",
+            "byteOffset": 2,
+            "type": "uint32be"
+          }
+        ],
+        "payloadBase": "WebHID data excluding report ID"
+      },
+      "candidate": [
+        "qmk",
+        "id_layout_options"
+      ]
+    },
+    {
+      "protocol": "HID++ 2.0",
+      "meaning": "Query keyboard layout through HID++ feature 0x4540",
+      "evidence": [
+        "solaar/lib/logitech_receiver/hidpp20.py",
+        "solaar/lib/logitech_receiver/hidpp20_constants.py",
+        "solaar-g512-layout/lib/logitech_receiver/hidpp20_constants.py",
+        "solaar-g512-layout/tests/solaar/ui/test_perkey_layouts.py",
+        "solaar-g915-layout/lib/solaar/ui/perkey/layouts/__init__.py"
+      ],
+      "request": {
+        "decodedMatch": {
+          "featureId": 17728,
+          "functionId": 0
+        },
+        "requires": {
+          "deviceKind": "keyboard",
+          "decodedHidpp20Request": true
+        }
+      },
+      "reply": {
+        "id": "hidpp-layout-4540",
+        "direction": "input",
+        "minimumBytes": 1,
+        "payloadBase": "decoded successful reply parameters",
+        "requires": {
+          "matchedQuery": "Query keyboard layout through HID++ feature 0x4540",
+          "sameDeviceAndChannel": true,
+          "resolvedFeatureId": 17728,
+          "functionId": 0,
+          "matchedSoftwareId": true,
+          "successfulReply": true
+        },
+        "fields": [
+          {
+            "name": "vendorLayoutCode",
+            "byteOffset": 0,
+            "type": "uint8",
+            "unmapped": "retain-raw",
+            "modelObservations": [
+              {
+                "vid": 1133,
+                "pid": 49980,
+                "model": "G512 ABNT2",
+                "value": 56,
+                "observedLayout": "Brazilian ABNT2"
+              },
+              {
+                "modelId": "B35F408EC343",
+                "wirelessPid": 16526,
+                "model": "G915 TKL",
+                "value": 4,
+                "observedLayout": "UK ISO QWERTY"
+              }
+            ]
+          }
+        ]
+      },
+      "candidate": [
+        "solaar",
+        "get_keyboard_layout"
+      ]
+    },
+    {
+      "protocol": "Razer keyboard control",
+      "meaning": "Get keyswitch optimization",
+      "evidence": [
+        "openrazer/driver/razerkbd_driver.c",
+        "openrazer/driver/razerkbd_driver.h",
+        "openrazer/driver/razercommon.h",
+        "openrazer/driver/razerchromacommon.c"
+      ],
+      "request": {
+        "requires": {
+          "productIds": [
+            619,
+            620
+          ]
+        }
+      },
+      "reply": {
+        "id": "razer-huntsman-v2-switch-optimization",
+        "direction": "feature-receive",
+        "reportId": 0,
+        "exactPayloadLength": 90,
+        "payloadBase": "WebHID feature data excluding report ID",
+        "requires": {
+          "productIds": [
+            619,
+            620
+          ],
+          "vid": 5426,
+          "matchedQuery": "Get keyswitch optimization",
+          "sameDeviceAndChannel": true,
+          "singleOutstandingQuery": true,
+          "validRazerResponseEnvelope": true
+        },
+        "fixedBytes": [
+          {
+            "offset": 0,
+            "bytes": [
+              2
+            ]
+          },
+          {
+            "offset": 6,
+            "bytes": [
+              2,
+              130
+            ]
+          }
+        ],
+        "fields": [
+          {
+            "name": "switchMode",
+            "byteOffset": 9,
+            "type": "uint8",
+            "values": {
+              "0": "gaming",
+              "20": "typing"
+            }
+          }
+        ]
+      },
+      "candidate": [
+        "openrazer",
+        "razer_chroma_misc_get_keyswitch_optimization"
+      ]
+    },
+    {
+      "protocol": "Vial",
+      "meaning": "Query Vial keyboard identity",
+      "evidence": [
+        "rmk-via-tests/rmk/src/host/via/vial.rs",
+        "vial/quantum/vial.c",
+        "vial/builddefs/build_vial.mk",
+        "vial-client/src/main/python/util.py"
+      ],
+      "request": {},
+      "reply": {
+        "id": "vial-v6-identity"
+      },
+      "candidate": [
+        "vial",
+        "vial_get_keyboard_id"
+      ],
+      "hostIdentificationHint": {
+        "scope": "Vial-QMK build using the upstream serial marker",
+        "keyboardFirmwareSerial": "vial:f64c2b3c",
+        "bootloaderSerial": "vibl:d4f8159c",
+        "alsoRequireRawCollection": true,
+        "identifiesIndividualBoard": false
+      }
+    },
+    {
+      "protocol": "Vial",
+      "meaning": "Query encoder key assignments",
+      "evidence": [
+        "vial/quantum/vial.c",
+        "vial-client/src/main/python/protocol/keyboard_comm.py",
+        "rmk-via-tests/rmk/tests/integration/vial.rs"
+      ],
+      "request": {},
+      "reply": {
+        "id": "vial-v6-encoder"
+      },
+      "replyConditions": {
+        "confirmedValidLayerAndEncoderIndex": true
+      },
+      "candidate": [
+        "vial",
+        "vial_get_encoder"
+      ]
+    }
+  ],
+  "profiles": [
+    {
+      "keyboard": "OLSK60 v2 QMK",
+      "protocol": "Vial",
+      "vid": 29805,
+      "pid": 258,
+      "uidWireHex": "c437b891739322ad",
+      "matrix": {
+        "rows": 6,
+        "cols": 14
+      },
+      "requires": {
+        "exactFirmwareUid": true
+      },
+      "refs": [
+        "vial-layout-tests/ui/layouts/olsk60.js",
+        "vial-layout-tests/docs/research/2026-09-06_rmk-0.9-vial-integration-check.md"
+      ]
+    },
+    {
+      "keyboard": "OLSK60 v2 RMK",
+      "protocol": "Vial",
+      "vid": 29805,
+      "pid": 258,
+      "uidWireHex": "1eebcb509f6b94ee",
+      "matrix": {
+        "rows": 6,
+        "cols": 13
+      },
+      "requires": {
+        "exactFirmwareUid": true
+      },
+      "refs": [
+        "vial-layout-tests/ui/layouts/olsk60.js",
+        "vial-layout-tests/docs/research/2026-09-06_rmk-0.9-vial-integration-check.md"
+      ]
+    }
+  ]
+}
