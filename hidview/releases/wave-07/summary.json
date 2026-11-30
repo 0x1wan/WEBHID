@@ -1,0 +1,38 @@
+{
+  "kbVersion": "c3965991f108959784f52526d02a424ef77e12f9fbfeb411fb096f6fec4154fa",
+  "base": "cc1e10823d3534c165dd21142defc1af18ecbf35deb93671c6ca8b40fd5dbc68",
+  "sha256": "a33712dd96d1c1bb97af02a827e5b1f5b226d9cfa15734ff00cadd6036600543",
+  "countsBeforeAfter": {
+    "devices": [
+      14656,
+      14656
+    ],
+    "keyboardProfiles": [
+      424,
+      424
+    ],
+    "commands": [
+      152,
+      171
+    ],
+    "inputFormats": [
+      24,
+      51
+    ],
+    "matrixAgreements": [
+      0,
+      4403
+    ]
+  },
+  "matrixFiles": {
+    "no QMK USB match": 207,
+    "matched": 3192,
+    "geometry differs": 271,
+    "incomplete coordinate evidence": 56
+  },
+  "distinctMatchedUsbPairs": 1755,
+  "pendingCommandOccurrences": 722,
+  "publicBatteryPayloadsChecked": 2,
+  "localHardwareTests": 0,
+  "testsPassed": 32
+}

@@ -6,7 +6,7 @@ qmk|qmk/qmk_firmware|keyboards/*/keyboard.json keyboards/*/info.json quantum/via
 qmk-api|https://api.qmk.fm/v1/keyboards/all||qmkapi
 via|the-via/keyboards|src/*/*.json v3/*/*.json|via
 vial|vial-kb/vial-qmk|keyboards/*/keymaps/vial/vial.json quantum/vial.h quantum/vial.c builddefs/build_vial.mk|vial
-solaar|pwr-Solaar/Solaar|lib/logitech_receiver/descriptors.py lib/logitech_receiver/hidpp20.py tests/logitech_receiver/test_hidpp20_simple.py tests/logitech_receiver/test_hidpp20_complex.py tests/solaar/ui/test_perkey_layouts.py lib/logitech_receiver/hidpp20_constants.py|solaar
+solaar|pwr-Solaar/Solaar|lib/logitech_receiver/descriptors.py lib/logitech_receiver/hidpp20.py tests/logitech_receiver/test_hidpp20_simple.py tests/logitech_receiver/test_hidpp20_complex.py tests/solaar/ui/test_perkey_layouts.py lib/logitech_receiver/settings_templates.py tests/logitech_receiver/test_setting_templates.py tests/logitech_receiver/fake_hidpp.py lib/logitech_receiver/hidpp20_constants.py|solaar
 signalrgb|https://gitlab.com/signalrgb/signal-plugins.git|Plugins/*.js|signal
 sinowealth|carlossless/sinowealth-kb-tool|src/device_spec.rs README.md|sino
 openrazer|openrazer/openrazer|README.md driver/razerchromacommon.h driver/razerchromacommon.c driver/razerkbd_driver.c driver/razerkbd_driver.h driver/razercommon.h driver/razercommon.c|openrazer
@@ -42,3 +42,7 @@ keyboard-protocol-docs|OpenMouse-Project/keyboard-protocol|docs/razer-support.md
 perihub-notes|hex-dump/perihub|docs/protocols/qmk-via-vial.md docs/protocols/logitech-usb-hidpp.md|review
 solaar-g512-layout|pwr-Solaar/Solaar|lib/logitech_receiver/hidpp20_constants.py tests/solaar/ui/test_perkey_layouts.py|review
 solaar-g915-layout|pwr-Solaar/Solaar|lib/solaar/ui/perkey/layouts/__init__.py|review
+linux-hidpp-driver|torvalds/linux|drivers/hid/hid-logitech-hidpp.c|review
+ratbag-hidpp|libratbag/libratbag|src/hidpp20.c src/hidpp20.h|review
+openlogi-hosts|AprilNEA/OpenLogi|crates/openlogi-hidpp/src/feature/backlight.rs crates/openlogi-hidpp/src/feature/disable_keys.rs crates/openlogi-hidpp/src/feature/disable_keys_by_usage.rs crates/openlogi-hidpp/src/feature/battery_status.rs crates/openlogi-hidpp/src/feature/battery_voltage.rs crates/openlogi-hidpp/src/feature/change_host.rs crates/openlogi-hidpp/src/feature/device_friendly_name.rs crates/openlogi-hidpp/src/feature/device_information.rs crates/openlogi-hidpp/src/feature/device_information/tests.rs crates/openlogi-hidpp/src/feature/device_type_and_name.rs crates/openlogi-hidpp/src/feature/fn_inversion.rs crates/openlogi-hidpp/src/feature/unified_battery.rs crates/openlogi-hidpp/src/feature/hosts_info.rs crates/openlogi-core/src/hid/easy_switch.rs crates/openlogi-device/src/write/easy_switch/tests.rs|review
+exo-mx|hexawyz/Exo|Docs/Logitech*MX*Keys.md|review

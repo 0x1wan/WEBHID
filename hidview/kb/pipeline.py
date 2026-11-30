@@ -306,8 +306,10 @@ def build(names):
     from command_layer import records, role
     from crawl_wave import integrate
     from extract import extract
+    from hidpp_reads import apply_hidpp_reads
     from iterate import integrate_battery, integrate_rates
     from keyboard_coverage import apply_coverage
+    from matrix_agreements import collect_matrix_agreements
     from offline_analysis import (
         analyze,
         group_remaining,
@@ -453,6 +455,8 @@ def build(names):
     link_feature_notes(kb, command_candidates)
     rounds = review_candidates(kb, command_candidates, fingerprints, CACHE / "raw")
     apply_coverage(kb, command_candidates, fingerprints)
+    apply_hidpp_reads(kb, command_candidates, fingerprints)
+    matrix_audit = collect_matrix_agreements(kb, fingerprints, CACHE / "raw")
     remaining = group_remaining(command_candidates)
     locate_support(remaining, queue, CACHE / "raw")
     for source, counts in coverage.items():
@@ -478,6 +482,7 @@ def build(names):
     atomic(folder / "followups.json", dump(followups))
     atomic(folder / "pending-groups.json", dump(remaining))
     atomic(folder / "coverage.json", dump(coverage))
+    atomic(folder / "matrix-review.json", dump(matrix_audit))
     atomic(folder / "candidate-rounds.json", dump(rounds))
     atomic(BUILD / "current.json", dump({"version": kb["kbVersion"]}))
     print(
