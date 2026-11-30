@@ -1,9 +1,46 @@
 # HIDVIEW
 
-HIDVIEW는 웹사이트와 HID 장치 사이의 WebHID 통신을 사용자가 확인할 수 있게 하는 브라우저 확장 프로젝트입니다.
+공개 자료에서 장치와 프로토콜에 관한 근거를 수집해 브라우저 확장이 로컬에서 조회할 지식베이스를 만든다. 이 폴더를 독립 저장소의 루트로 사용할 수 있다.
 
-## 개발 구조
+## 실행
 
-이 디렉터리를 프로젝트 루트로 사용합니다. 프로토콜 지식베이스를 만드는 수집 스크립트와 브라우저 확장을 함께 관리하고, 빌드에 필요한 경로는 이 루트를 기준으로 둡니다.
+Python 3.10 이상과 최근 Git이 필요하다. 아래 명령은 이 폴더에서 실행한다.
 
-첫 구현 목표는 QMK 장치 정의에서 출처가 기록된 `kb.json`을 생성하고, 확장에서 장치 후보를 오프라인으로 조회하는 것입니다.
+~~~sh
+python -m pip install -r kb/requirements.txt
+python kb/pipeline.py list
+python kb/pipeline.py collect
+python kb/pipeline.py build
+~~~
+
+출처 이름을 지정하면 해당 출처만 처리한다. 예를 들어 'python kb/pipeline.py collect via --limit 10'은 파일명 순으로 VIA 정의 10개를 수집하고, 'python kb/pipeline.py build via'는 그 스냅샷만 빌드한다. 출처별 매니페스트에 전체 발견 수와 표본 여부가 기록된다. 표본 실행 후 전체 결과를 배포하려면 제한 없이 collect와 build를 실행한다.
+
+Git 출처는 기존 스냅샷 또는 kb/revisions.json의 커밋에 고정한다. collect --refresh는 새 버전을 조회한다. HTTP 출처의 버전은 내려받은 바이트의 SHA-256으로 식별하므로 같은 HTTP 스냅샷을 재현할 때는 .cache/sources와 .cache/raw를 함께 보존한다. build는 네트워크 없이 실행할 수 있다.
+
+## 산출물
+
+- .cache/sources/*.json은 출처 주소, 리비전, 발견 수, 파일별 경로와 해시를 기록한다.
+- `.cache/raw/<sha256>`는 원본 바이트다. PDF도 원형을 유지한다. Git 출처는 선택한 파일을 묶어서 받으며, 같은 내용은 한 번만 저장한다.
+- build/current.json이 가리키는 버전 폴더의 kb.json에 devices, vendors, identifiers, features, commands, inputFormats, sources가 들어간다. 모든 추출 레코드에 출처·경로·원본 해시가 붙는다.
+- 같은 VID/PID의 장치 행은 모두 보존한다. 행 수에는 출처 간 중복이 포함된다. 브라우저 컬렉션과 같은 규칙으로 계산한 해시가 확보될 때까지 collectionHash는 null이다. 원본 파일 해시는 컬렉션 해시로 사용할 수 없다.
+- 같은 폴더의 candidates.jsonl은 후속 LLM 작업의 입력이다. 각 행의 rawFile은 프로젝트 루트 기준 경로다. 이미 구조화된 장치 정의는 건너뛰고 코드·문서·미해석 파일을 포함한다. parseIssue로 파싱 실패를 구분하며 extractionConfidence는 후속 모델 추출에 부여할 초기 등급이다. PDF 텍스트화, 모델 호출, 입력 포맷 및 명령 후보의 검수·승격은 후속 단계다.
+
+버전 폴더의 `coverage.json`은 각 출처에서 발견한 파일 수, 수집한 파일 수, 추출한 레코드 수, LLM 후보 수, 파싱 오류 수를 집계한다.
+
+## 출처별 처리
+
+정확한 URL과 파일 선택 조건은 kb/sources.txt에 있다.
+
+| 출처 | 자동 추출 및 후보 처리 |
+| --- | --- |
+| QMK 원본·QMK API | 키보드 정의에 명시된 USB ID와 모델, 부트로더 계열. API는 상속이 반영된 장치별 레코드를 제공한다. QMK 키코드 상수와 VIA 버전 조회 명령도 수집한다. |
+| VIA·Vial | 정의에 명시된 USB ID와 이름. Vial 레이아웃에 ID가 없으면 같은 보드 디렉터리의 메타데이터도 수집한다. |
+| AnalogSense·Wooting Analog/RGB | 필터와 열거 호출에서 명시적 ID 쌍을 추출한다. 벤더 전체 필터, 계산식, 입력 포맷 해석은 후보로 남긴다. |
+| Solaar·SignalRGB·Sinowealth | Python 장치 선언, 플러그인의 리터럴 반환값, Rust 장치별 구조체를 읽는다. Solaar 무선 ID는 USB PID에 섞지 않는다. |
+| OpenRazer·ckb-next·OpenRGB | 지원 장치 표, Corsair 위키의 지원 표시 행, HID 등록 매크로와 같은 파일의 상수를 읽는다. 외부 헤더나 계산식에 의존하는 등록은 후보로 남긴다. |
+| fwupd·libratbag | USB 한정 quirk와 .device 항목에서 ID, 플래그, 드라이버를 읽는다. |
+| Linux hid-ids.h·usb.ids | 상수와 벤더명 표를 만든다. 상수 이름만으로 VID와 PID를 짝짓지 않는다. |
+| Logitech cpg-docs·Solaar features | HID++ 피처 ID와 이름을 수집한다. 피처 번호와 세션별 피처 인덱스는 별개의 값이다. |
+| Logitech 문서 아카이브·cvuchener/hidpp | 명세 PDF·TXT, 인터페이스 헤더와 문서를 원본 후보로 보존한다. |
+| input-db·hid-tools | 덤프 파일명에서 USB ID와 제품명을 추출한다. hid-tools는 디스크립터 처리용 도구 출처로 기록한다. |
+| VCV 커뮤니티 목록 | 구현서에 언급된 게시글을 후보로 보존한다. 비공개 HID Probe 검증 자료는 공개 수집 목록에서 제외한다. |

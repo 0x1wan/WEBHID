@@ -1,0 +1,23 @@
+{
+  "analogsense": "6cbcdd696d23c36cb63f5bb664a258e13b2ebfa7",
+  "ckb-next": "9f529188734b7301d0057c9f00482ca1c4201aed",
+  "fwupd": "7b0399fa23b445f19a05498862856d18be38c07b",
+  "hid-tools": "f4a32530ea548df2ae5efd2ebfd16d4c3e658875",
+  "hidpp": "474ac10db5673da8f2f1c8911414d394c0eb6d12",
+  "input-db": "4238a6eb37669f649cbe81c4d3b430c9e85818ce",
+  "libratbag": "1aec93b2f81036014063fb8a9ac194a1c71bdec8",
+  "linux-hid": "fe6ff8d5d675c01793b9f051d16055dd4aa75244",
+  "logitech-cpg": "f9107a4e3190d798f9be8c5d596f255f5e5741d2",
+  "openrazer": "dac0e0ed67b8d66cc0f9edd9e2e3dd37230b1f84",
+  "openrgb": "9c8911c6888a12213901983aace9c96fd0ffc2dc",
+  "qmk": "261e936c14c7b732a2fd6c9bd2a5ac4f405a987f",
+  "signalrgb": "95031635526054e267124fb32cf04509375f34ea",
+  "sinowealth": "242f7921357bad6df649efdd70c49dd059567ac7",
+  "solaar-features": "e7304c4c451cc9bb4f206a914844525e67856a28",
+  "solaar": "e7304c4c451cc9bb4f206a914844525e67856a28",
+  "usb-ids": "ccc5a57d84913b05486abf86696d36f7574ba483",
+  "via": "9f7d32a0b38325729fea4659f88d59e29a5b3861",
+  "vial": "dd43959ae5c08d8a28d38a1acf7b04e86b14a344",
+  "wooting-analog": "be35a629bd79967012da4dcb731fa9e5a6d3c132",
+  "wooting-rgb": "7e091a0dbdbc3fb01b5e7f7e77b18a7548c595aa"
+}

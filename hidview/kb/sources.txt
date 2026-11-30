@@ -1,0 +1,25 @@
+# id | repository or URL | selected upstream paths (shell globs) | adapter
+analogsense|AnalogSense/JavaScript-SDK|AnalogSense.js|analog
+wooting-analog|WootingKb/wooting-analog-sdk|wooting-analog-sdk/src/plugin/wooting.rs|wooting
+wooting-rgb|WootingKb/wooting-rgb-sdk|src/wooting-usb.c|constants
+qmk|qmk/qmk_firmware|keyboards/*/keyboard.json keyboards/*/info.json quantum/via.h data/constants/keycodes/*.hjson|qmk
+qmk-api|https://api.qmk.fm/v1/keyboards/all||qmkapi
+via|the-via/keyboards|src/*/*.json v3/*/*.json|via
+vial|vial-kb/vial-qmk|keyboards/*/keymaps/vial/vial.json|vial
+solaar|pwr-Solaar/Solaar|lib/logitech_receiver/descriptors.py|solaar
+signalrgb|https://gitlab.com/signalrgb/signal-plugins.git|Plugins/*.js|signal
+sinowealth|carlossless/sinowealth-kb-tool|src/device_spec.rs|sino
+openrazer|openrazer/openrazer|README.md|openrazer
+ckb-next|https://github.com/ckb-next/ckb-next.wiki.git|Supported-*.md|corsair
+openrgb|CalcProgrammer1/OpenRGB|Controllers/*Detect.cpp|openrgb
+fwupd|fwupd/fwupd|plugins/*/*.quirk|fwupd
+libratbag|libratbag/libratbag|data/devices/*.device|ratbag
+linux-hid|torvalds/linux|drivers/hid/hid-ids.h|constants
+usb-ids|usbids/usbids|usb.ids|vendors
+logitech-cpg|Logitech/cpg-docs|hidpp20/features/*.rst|featuredoc
+logitech-archive|https://lekensteyn.nl/files/logitech/||archive
+solaar-features|pwr-Solaar/Solaar|docs/features.md|features
+hidpp|cvuchener/hidpp|src/libhidpp/hidpp20/I*.h README.md|review
+input-db|ivyl/input-db|devices/USB-*.md|descriptor
+hid-tools|https://gitlab.freedesktop.org/libevdev/hid-tools.git|README.md hidtools/hid.py|tool
+community|https://community.vcvrack.com/t/ideas-about-advanced-computer-keyboard-interfaces/25928/18||review
