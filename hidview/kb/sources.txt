@@ -6,7 +6,7 @@ qmk|qmk/qmk_firmware|keyboards/*/keyboard.json keyboards/*/info.json quantum/via
 qmk-api|https://api.qmk.fm/v1/keyboards/all||qmkapi
 via|the-via/keyboards|src/*/*.json v3/*/*.json|via
 vial|vial-kb/vial-qmk|keyboards/*/keymaps/vial/vial.json quantum/vial.h|vial
-solaar|pwr-Solaar/Solaar|lib/logitech_receiver/descriptors.py lib/logitech_receiver/hidpp20.py|solaar
+solaar|pwr-Solaar/Solaar|lib/logitech_receiver/descriptors.py lib/logitech_receiver/hidpp20.py tests/logitech_receiver/test_hidpp20_simple.py lib/logitech_receiver/hidpp20_constants.py|solaar
 signalrgb|https://gitlab.com/signalrgb/signal-plugins.git|Plugins/*.js|signal
 sinowealth|carlossless/sinowealth-kb-tool|src/device_spec.rs README.md|sino
 openrazer|openrazer/openrazer|README.md driver/razerchromacommon.h|openrazer
@@ -24,3 +24,4 @@ input-db|ivyl/input-db|devices/USB-*.md|descriptor
 hid-tools|https://gitlab.freedesktop.org/libevdev/hid-tools.git|README.md hidtools/hid.py|tool
 community|https://community.vcvrack.com/t/ideas-about-advanced-computer-keyboard-interfaces/25928/18||review
 ckb-next-driver|ckb-next/ckb-next|src/daemon/led_keyboard*.c|review
+via-client|the-via/app|src/utils/keyboard-api.ts|review

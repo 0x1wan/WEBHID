@@ -288,6 +288,7 @@ def snapshot(name, source, limit, refresh):
 def build(names):
     from command_layer import records, role
     from extract import extract
+    from review import apply_reviews
 
     kb = {
         "schemaVersion": 2,
@@ -299,6 +300,7 @@ def build(names):
         "commands": [],
         "inputFormats": [],
     }
+    fingerprints = {}
     command_candidates = []
     queue = []
     coverage = {}
@@ -335,6 +337,7 @@ def build(names):
                 "path": record["path"],
                 "sha256": record["sha256"],
             }
+            fingerprints[name, record["path"]] = record["sha256"]
             data = (CACHE / "raw" / record["sha256"]).read_bytes()
             if hashlib.sha256(data).hexdigest() != record["sha256"]:
                 raise ValueError(f"corrupt snapshot: {record}")
@@ -388,14 +391,22 @@ def build(names):
                     adapter=manifest["parser"],
                 )
             )
+    followups = apply_reviews(kb, command_candidates, fingerprints)
+    for source, counts in coverage.items():
+        counts["commands"] = sum(
+            r["evidence"]["source"] == source for r in kb["commands"]
+        )
     candidates = b"".join(dump(row) + b"\n" for row in queue)
     command_bytes = b"".join(dump(row) + b"\n" for row in command_candidates)
-    kb["kbVersion"] = hashlib.sha256(dump(kb) + candidates + command_bytes).hexdigest()
+    kb["kbVersion"] = hashlib.sha256(
+        dump(kb) + candidates + command_bytes + dump(followups)
+    ).hexdigest()
     # Immutable paired outputs; current.json is published only after both succeed.
     folder = BUILD / kb["kbVersion"]
     atomic(folder / "kb.json", dump(kb))
     atomic(folder / "candidates.jsonl", candidates)
     atomic(folder / "command-candidates.jsonl", command_bytes)
+    atomic(folder / "followups.json", dump(followups))
     atomic(folder / "coverage.json", dump(coverage))
     atomic(BUILD / "current.json", dump({"version": kb["kbVersion"]}))
     print(
