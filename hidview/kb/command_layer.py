@@ -11,7 +11,7 @@ SYMBOLS = {
     "wooting-rgb": r"^\s*bool\s+(wooting_rgb_\w+)\s*\(",
     "openrazer": r"\b(razer_chroma_\w+)\s*\(",
     "libratbag": r"\b(ratbag_led_\w+)\s*\(",
-    "solaar": r"^\s*def\s+(get_(?:battery|voltage|firmware|name|kind|friendly_name)\w*)\s*\(",
+    "solaar": r"^\s*def\s+(get_\w+)\s*\(",
     "solaar-features": r"`(get_\w+)`",
     "ckb-next-driver": r"^\s*(?:static\s+)?(?:int|void)\s+(\w*(?:rgb|light)\w*)\s*\(",
     "vial": r"^\s*(vial_\w+)\s*=\s*0x",
@@ -43,6 +43,7 @@ def role(source, path):
         "src/wooting-rgb-sdk.h",
         "src/libratbag.h",
         "driver/razerchromacommon.h",
+        "driver/razerchromacommon.c",
     } or (source == "sinowealth" and path == "README.md")
 
 
@@ -92,6 +93,49 @@ def via(text, dispatch):
                     pattern={"offset": 0, "bytes": [opcode]},
                 ),
             )
+    query = commands.get("id_get_keyboard_value")
+    knowledge = {
+        "id_uptime": ("timer_read32()", "Query keyboard uptime", "diagnostics"),
+        "id_layout_options": (
+            "via_get_layout_options()",
+            "Query keyboard layout options",
+            "keyboard",
+        ),
+        "id_firmware_version": (
+            "VIA_FIRMWARE_VERSION",
+            "Query keyboard firmware version",
+            "identity",
+        ),
+    }
+    branch = re.search(
+        r"case id_get_keyboard_value:\s*\{(.*?)\n        \}", dispatch, re.DOTALL
+    )
+    if (
+        query
+        and branch
+        and "switch (command_data[0])" in branch[1]
+        and re.search(r"command_data\s*=\s*&\(data\[1\]\)", dispatch)
+    ):
+        for value_name, (field, line) in enum(text, "via_keyboard_value_id").items():
+            if value_name not in knowledge:
+                continue
+            expression, meaning, category = knowledge[value_name]
+            handler = re.search(r"case " + value_name + r":\s*\{([^}]*)}", branch[1])
+            if (
+                handler
+                and expression in handler[1]
+                and "command_data[1] =" in handler[1]
+            ):
+                yield (
+                    "commands",
+                    dict(
+                        base,
+                        meaning=meaning,
+                        category=category,
+                        line=line,
+                        pattern={"offset": 0, "bytes": [query[0], field]},
+                    ),
+                )
     for family in ["backlight", "rgblight", "rgb_matrix", "led_matrix"]:
         prefix = "id_qmk_" + family
         channels = enum(text, "via_channel_id")
@@ -122,6 +166,7 @@ def via(text, dispatch):
                             requires=dict(
                                 base["requires"], standardQmkLightingChannel=family
                             ),
+                            category="lighting",
                             meaning=op
                             + " "
                             + symbol.removeprefix("id_qmk_").replace("_", " "),
@@ -204,7 +249,9 @@ def records(source, path, data, dispatch=""):
     if pattern:
         for line, content in enumerate(t.splitlines(), 1):
             for m in re.finditer(
-                pattern, content, re.IGNORECASE if source in {"signalrgb", "sinowealth"} else 0
+                pattern,
+                content,
+                re.IGNORECASE if source in {"signalrgb", "sinowealth"} else 0,
             ):
                 yield (
                     "commandCandidates",

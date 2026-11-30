@@ -286,6 +286,7 @@ def snapshot(name, source, limit, refresh):
 
 
 def build(names):
+    from batch import compile_batch
     from command_layer import records, role
     from extract import extract
     from review import apply_reviews
@@ -392,6 +393,7 @@ def build(names):
                 )
             )
     followups = apply_reviews(kb, command_candidates, fingerprints)
+    compile_batch(kb, command_candidates, fingerprints, CACHE / "raw")
     for source, counts in coverage.items():
         counts["commands"] = sum(
             r["evidence"]["source"] == source for r in kb["commands"]
