@@ -1,7 +1,7 @@
 # id | repository or URL | selected upstream paths (shell globs) | adapter
 analogsense|AnalogSense/JavaScript-SDK|AnalogSense.js|analog
 wooting-analog|WootingKb/wooting-analog-sdk|wooting-analog-sdk/src/plugin/wooting.rs|wooting
-wooting-rgb|WootingKb/wooting-rgb-sdk|src/wooting-usb.c src/wooting-rgb-sdk.c src/wooting-rgb-sdk.h|constants
+wooting-rgb|WootingKb/wooting-rgb-sdk|src/wooting-usb.c src/wooting-rgb-sdk.c src/wooting-rgb-sdk.h src/wooting-usb.h|constants
 qmk|qmk/qmk_firmware|keyboards/*/keyboard.json keyboards/*/info.json quantum/via.h quantum/via.c data/constants/keycodes/*.hjson|qmk
 qmk-api|https://api.qmk.fm/v1/keyboards/all||qmkapi
 via|the-via/keyboards|src/*/*.json v3/*/*.json|via
@@ -9,7 +9,7 @@ vial|vial-kb/vial-qmk|keyboards/*/keymaps/vial/vial.json quantum/vial.h quantum/
 solaar|pwr-Solaar/Solaar|lib/logitech_receiver/descriptors.py lib/logitech_receiver/hidpp20.py tests/logitech_receiver/test_hidpp20_simple.py lib/logitech_receiver/hidpp20_constants.py|solaar
 signalrgb|https://gitlab.com/signalrgb/signal-plugins.git|Plugins/*.js|signal
 sinowealth|carlossless/sinowealth-kb-tool|src/device_spec.rs README.md|sino
-openrazer|openrazer/openrazer|README.md driver/razerchromacommon.h driver/razerchromacommon.c|openrazer
+openrazer|openrazer/openrazer|README.md driver/razerchromacommon.h driver/razerchromacommon.c driver/razerkbd_driver.c driver/razercommon.h driver/razercommon.c|openrazer
 ckb-next|https://github.com/ckb-next/ckb-next.wiki.git|Supported-*.md|corsair
 openrgb|CalcProgrammer1/OpenRGB|Controllers/*Detect.cpp Controllers/*Keyboard*/*Controller.cpp Controllers/*Keyboard*/*Controller.h|openrgb
 fwupd|fwupd/fwupd|plugins/*/*.quirk plugins/logitech-hidpp/README.md|fwupd

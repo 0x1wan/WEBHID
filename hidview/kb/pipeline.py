@@ -302,6 +302,7 @@ def snapshot(name, source, limit, refresh):
 
 def build(names):
     from batch import compile_batch
+    from candidate_cycle import review_candidates
     from command_layer import records, role
     from crawl_wave import integrate
     from extract import extract
@@ -451,6 +452,7 @@ def build(names):
         if not (item["source"] == "keychron-firmware" and item["sha256"] in resolved)
     ]
     link_feature_notes(kb, command_candidates)
+    rounds = review_candidates(kb, command_candidates, fingerprints, CACHE / "raw")
     remaining = group_remaining(command_candidates)
     locate_support(remaining, queue, CACHE / "raw")
     for source, counts in coverage.items():
@@ -473,6 +475,7 @@ def build(names):
     atomic(folder / "followups.json", dump(followups))
     atomic(folder / "pending-groups.json", dump(remaining))
     atomic(folder / "coverage.json", dump(coverage))
+    atomic(folder / "candidate-rounds.json", dump(rounds))
     atomic(BUILD / "current.json", dump({"version": kb["kbVersion"]}))
     print(
         f"{folder}: {len(kb['devices'])} device records, {len(queue)} candidate files"

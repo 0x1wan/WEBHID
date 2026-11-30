@@ -1,0 +1,1356 @@
+[
+  {
+    "candidateOccurrences": [
+      {
+        "line": 39,
+        "path": "quantum/vial.h",
+        "sha256": "db5ea5a835ba98883302930d1035a9496e6bcbd73373f60fa793cee104c97284",
+        "source": "vial"
+      }
+    ],
+    "newMeanings": 0,
+    "newRules": 1,
+    "note": "Read one page of the Vial keyboard definition",
+    "reviewId": "vial/vial_get_def",
+    "source": "vial",
+    "status": "rule-confirmed",
+    "symbol": "vial_get_def"
+  },
+  {
+    "candidateOccurrences": [
+      {
+        "line": 46,
+        "path": "quantum/vial.h",
+        "sha256": "db5ea5a835ba98883302930d1035a9496e6bcbd73373f60fa793cee104c97284",
+        "source": "vial"
+      }
+    ],
+    "newMeanings": 0,
+    "newRules": 1,
+    "note": "List supported keyboard setting IDs above a cursor",
+    "reviewId": "vial/vial_qmk_settings_query",
+    "source": "vial",
+    "status": "rule-confirmed",
+    "symbol": "vial_qmk_settings_query"
+  },
+  {
+    "candidateOccurrences": [
+      {
+        "line": 47,
+        "path": "quantum/vial.h",
+        "sha256": "db5ea5a835ba98883302930d1035a9496e6bcbd73373f60fa793cee104c97284",
+        "source": "vial"
+      }
+    ],
+    "newMeanings": 0,
+    "newRules": 1,
+    "note": "Read a keyboard setting by ID",
+    "reviewId": "vial/vial_qmk_settings_get",
+    "source": "vial",
+    "status": "rule-confirmed",
+    "symbol": "vial_qmk_settings_get"
+  },
+  {
+    "candidateOccurrences": [
+      {
+        "line": 25,
+        "path": "driver/razerchromacommon.c",
+        "sha256": "1a0c9be75e82f1bf09d19f10aa3df17387e56813a2dfc443314da241f7dbbe64",
+        "source": "openrazer"
+      },
+      {
+        "line": 14,
+        "path": "driver/razerchromacommon.h",
+        "sha256": "bb2b0417355b27ce3eb857e941c1a834366265f8ff38e0bd1b1d343fd803468c",
+        "source": "openrazer"
+      }
+    ],
+    "newMeanings": 0,
+    "newRules": 1,
+    "note": "Set device mode",
+    "reviewId": "openrazer/razer_chroma_standard_set_device_mode",
+    "source": "openrazer",
+    "status": "rule-confirmed",
+    "symbol": "razer_chroma_standard_set_device_mode"
+  },
+  {
+    "candidateOccurrences": [
+      {
+        "line": 51,
+        "path": "driver/razerchromacommon.c",
+        "sha256": "1a0c9be75e82f1bf09d19f10aa3df17387e56813a2dfc443314da241f7dbbe64",
+        "source": "openrazer"
+      },
+      {
+        "line": 15,
+        "path": "driver/razerchromacommon.h",
+        "sha256": "bb2b0417355b27ce3eb857e941c1a834366265f8ff38e0bd1b1d343fd803468c",
+        "source": "openrazer"
+      }
+    ],
+    "newMeanings": 0,
+    "newRules": 1,
+    "note": "Get device mode",
+    "reviewId": "openrazer/razer_chroma_standard_get_device_mode",
+    "source": "openrazer",
+    "status": "rule-confirmed",
+    "symbol": "razer_chroma_standard_get_device_mode"
+  },
+  {
+    "candidateOccurrences": [
+      {
+        "line": 59,
+        "path": "driver/razerchromacommon.c",
+        "sha256": "1a0c9be75e82f1bf09d19f10aa3df17387e56813a2dfc443314da241f7dbbe64",
+        "source": "openrazer"
+      },
+      {
+        "line": 17,
+        "path": "driver/razerchromacommon.h",
+        "sha256": "bb2b0417355b27ce3eb857e941c1a834366265f8ff38e0bd1b1d343fd803468c",
+        "source": "openrazer"
+      }
+    ],
+    "newMeanings": 0,
+    "newRules": 1,
+    "note": "Get serial",
+    "reviewId": "openrazer/razer_chroma_standard_get_serial",
+    "source": "openrazer",
+    "status": "rule-confirmed",
+    "symbol": "razer_chroma_standard_get_serial"
+  },
+  {
+    "candidateOccurrences": [
+      {
+        "line": 83,
+        "path": "driver/razerchromacommon.c",
+        "sha256": "1a0c9be75e82f1bf09d19f10aa3df17387e56813a2dfc443314da241f7dbbe64",
+        "source": "openrazer"
+      },
+      {
+        "line": 24,
+        "path": "driver/razerchromacommon.h",
+        "sha256": "bb2b0417355b27ce3eb857e941c1a834366265f8ff38e0bd1b1d343fd803468c",
+        "source": "openrazer"
+      }
+    ],
+    "newMeanings": 0,
+    "newRules": 1,
+    "note": "Set LED state",
+    "reviewId": "openrazer/razer_chroma_standard_set_led_state",
+    "source": "openrazer",
+    "status": "rule-confirmed",
+    "symbol": "razer_chroma_standard_set_led_state"
+  },
+  {
+    "candidateOccurrences": [
+      {
+        "line": 93,
+        "path": "driver/razerchromacommon.c",
+        "sha256": "1a0c9be75e82f1bf09d19f10aa3df17387e56813a2dfc443314da241f7dbbe64",
+        "source": "openrazer"
+      },
+      {
+        "line": 27,
+        "path": "driver/razerchromacommon.h",
+        "sha256": "bb2b0417355b27ce3eb857e941c1a834366265f8ff38e0bd1b1d343fd803468c",
+        "source": "openrazer"
+      }
+    ],
+    "newMeanings": 0,
+    "newRules": 1,
+    "note": "Set LED blinking",
+    "reviewId": "openrazer/razer_chroma_standard_set_led_blinking",
+    "source": "openrazer",
+    "status": "rule-confirmed",
+    "symbol": "razer_chroma_standard_set_led_blinking"
+  },
+  {
+    "candidateOccurrences": [
+      {
+        "line": 107,
+        "path": "driver/razerchromacommon.c",
+        "sha256": "1a0c9be75e82f1bf09d19f10aa3df17387e56813a2dfc443314da241f7dbbe64",
+        "source": "openrazer"
+      },
+      {
+        "line": 25,
+        "path": "driver/razerchromacommon.h",
+        "sha256": "bb2b0417355b27ce3eb857e941c1a834366265f8ff38e0bd1b1d343fd803468c",
+        "source": "openrazer"
+      }
+    ],
+    "newMeanings": 0,
+    "newRules": 1,
+    "note": "Get LED state",
+    "reviewId": "openrazer/razer_chroma_standard_get_led_state",
+    "source": "openrazer",
+    "status": "rule-confirmed",
+    "symbol": "razer_chroma_standard_get_led_state"
+  },
+  {
+    "candidateOccurrences": [
+      {
+        "line": 119,
+        "path": "driver/razerchromacommon.c",
+        "sha256": "1a0c9be75e82f1bf09d19f10aa3df17387e56813a2dfc443314da241f7dbbe64",
+        "source": "openrazer"
+      },
+      {
+        "line": 29,
+        "path": "driver/razerchromacommon.h",
+        "sha256": "bb2b0417355b27ce3eb857e941c1a834366265f8ff38e0bd1b1d343fd803468c",
+        "source": "openrazer"
+      }
+    ],
+    "newMeanings": 0,
+    "newRules": 1,
+    "note": "Set LED RGB",
+    "reviewId": "openrazer/razer_chroma_standard_set_led_rgb",
+    "source": "openrazer",
+    "status": "rule-confirmed",
+    "symbol": "razer_chroma_standard_set_led_rgb"
+  },
+  {
+    "candidateOccurrences": [
+      {
+        "line": 148,
+        "path": "driver/razerchromacommon.c",
+        "sha256": "1a0c9be75e82f1bf09d19f10aa3df17387e56813a2dfc443314da241f7dbbe64",
+        "source": "openrazer"
+      },
+      {
+        "line": 32,
+        "path": "driver/razerchromacommon.h",
+        "sha256": "bb2b0417355b27ce3eb857e941c1a834366265f8ff38e0bd1b1d343fd803468c",
+        "source": "openrazer"
+      }
+    ],
+    "newMeanings": 0,
+    "newRules": 1,
+    "note": "Set LED effect",
+    "reviewId": "openrazer/razer_chroma_standard_set_led_effect",
+    "source": "openrazer",
+    "status": "rule-confirmed",
+    "symbol": "razer_chroma_standard_set_led_effect"
+  },
+  {
+    "candidateOccurrences": [
+      {
+        "line": 164,
+        "path": "driver/razerchromacommon.c",
+        "sha256": "1a0c9be75e82f1bf09d19f10aa3df17387e56813a2dfc443314da241f7dbbe64",
+        "source": "openrazer"
+      },
+      {
+        "line": 33,
+        "path": "driver/razerchromacommon.h",
+        "sha256": "bb2b0417355b27ce3eb857e941c1a834366265f8ff38e0bd1b1d343fd803468c",
+        "source": "openrazer"
+      }
+    ],
+    "newMeanings": 0,
+    "newRules": 1,
+    "note": "Get LED effect",
+    "reviewId": "openrazer/razer_chroma_standard_get_led_effect",
+    "source": "openrazer",
+    "status": "rule-confirmed",
+    "symbol": "razer_chroma_standard_get_led_effect"
+  },
+  {
+    "candidateOccurrences": [
+      {
+        "line": 179,
+        "path": "driver/razerchromacommon.c",
+        "sha256": "1a0c9be75e82f1bf09d19f10aa3df17387e56813a2dfc443314da241f7dbbe64",
+        "source": "openrazer"
+      },
+      {
+        "line": 35,
+        "path": "driver/razerchromacommon.h",
+        "sha256": "bb2b0417355b27ce3eb857e941c1a834366265f8ff38e0bd1b1d343fd803468c",
+        "source": "openrazer"
+      }
+    ],
+    "newMeanings": 0,
+    "newRules": 1,
+    "note": "Set LED brightness",
+    "reviewId": "openrazer/razer_chroma_standard_set_led_brightness",
+    "source": "openrazer",
+    "status": "rule-confirmed",
+    "symbol": "razer_chroma_standard_set_led_brightness"
+  },
+  {
+    "candidateOccurrences": [
+      {
+        "line": 195,
+        "path": "driver/razerchromacommon.c",
+        "sha256": "1a0c9be75e82f1bf09d19f10aa3df17387e56813a2dfc443314da241f7dbbe64",
+        "source": "openrazer"
+      },
+      {
+        "line": 36,
+        "path": "driver/razerchromacommon.h",
+        "sha256": "bb2b0417355b27ce3eb857e941c1a834366265f8ff38e0bd1b1d343fd803468c",
+        "source": "openrazer"
+      }
+    ],
+    "newMeanings": 0,
+    "newRules": 1,
+    "note": "Get LED brightness",
+    "reviewId": "openrazer/razer_chroma_standard_get_led_brightness",
+    "source": "openrazer",
+    "status": "rule-confirmed",
+    "symbol": "razer_chroma_standard_get_led_brightness"
+  },
+  {
+    "candidateOccurrences": [
+      {
+        "line": 221,
+        "path": "driver/razerchromacommon.c",
+        "sha256": "1a0c9be75e82f1bf09d19f10aa3df17387e56813a2dfc443314da241f7dbbe64",
+        "source": "openrazer"
+      },
+      {
+        "line": 41,
+        "path": "driver/razerchromacommon.h",
+        "sha256": "bb2b0417355b27ce3eb857e941c1a834366265f8ff38e0bd1b1d343fd803468c",
+        "source": "openrazer"
+      }
+    ],
+    "newMeanings": 1,
+    "newRules": 0,
+    "note": "Matrix effect none",
+    "reviewId": "openrazer/razer_chroma_standard_matrix_effect_none",
+    "source": "openrazer",
+    "status": "meaning-confirmed",
+    "symbol": "razer_chroma_standard_matrix_effect_none"
+  },
+  {
+    "candidateOccurrences": [
+      {
+        "line": 232,
+        "path": "driver/razerchromacommon.c",
+        "sha256": "1a0c9be75e82f1bf09d19f10aa3df17387e56813a2dfc443314da241f7dbbe64",
+        "source": "openrazer"
+      },
+      {
+        "line": 42,
+        "path": "driver/razerchromacommon.h",
+        "sha256": "bb2b0417355b27ce3eb857e941c1a834366265f8ff38e0bd1b1d343fd803468c",
+        "source": "openrazer"
+      }
+    ],
+    "newMeanings": 1,
+    "newRules": 0,
+    "note": "Matrix effect wave",
+    "reviewId": "openrazer/razer_chroma_standard_matrix_effect_wave",
+    "source": "openrazer",
+    "status": "meaning-confirmed",
+    "symbol": "razer_chroma_standard_matrix_effect_wave"
+  },
+  {
+    "candidateOccurrences": [
+      {
+        "line": 246,
+        "path": "driver/razerchromacommon.c",
+        "sha256": "1a0c9be75e82f1bf09d19f10aa3df17387e56813a2dfc443314da241f7dbbe64",
+        "source": "openrazer"
+      },
+      {
+        "line": 43,
+        "path": "driver/razerchromacommon.h",
+        "sha256": "bb2b0417355b27ce3eb857e941c1a834366265f8ff38e0bd1b1d343fd803468c",
+        "source": "openrazer"
+      }
+    ],
+    "newMeanings": 1,
+    "newRules": 0,
+    "note": "Matrix effect spectrum",
+    "reviewId": "openrazer/razer_chroma_standard_matrix_effect_spectrum",
+    "source": "openrazer",
+    "status": "meaning-confirmed",
+    "symbol": "razer_chroma_standard_matrix_effect_spectrum"
+  },
+  {
+    "candidateOccurrences": [
+      {
+        "line": 257,
+        "path": "driver/razerchromacommon.c",
+        "sha256": "1a0c9be75e82f1bf09d19f10aa3df17387e56813a2dfc443314da241f7dbbe64",
+        "source": "openrazer"
+      },
+      {
+        "line": 44,
+        "path": "driver/razerchromacommon.h",
+        "sha256": "bb2b0417355b27ce3eb857e941c1a834366265f8ff38e0bd1b1d343fd803468c",
+        "source": "openrazer"
+      }
+    ],
+    "newMeanings": 1,
+    "newRules": 0,
+    "note": "Matrix effect reactive",
+    "reviewId": "openrazer/razer_chroma_standard_matrix_effect_reactive",
+    "source": "openrazer",
+    "status": "meaning-confirmed",
+    "symbol": "razer_chroma_standard_matrix_effect_reactive"
+  },
+  {
+    "candidateOccurrences": [
+      {
+        "line": 274,
+        "path": "driver/razerchromacommon.c",
+        "sha256": "1a0c9be75e82f1bf09d19f10aa3df17387e56813a2dfc443314da241f7dbbe64",
+        "source": "openrazer"
+      },
+      {
+        "line": 45,
+        "path": "driver/razerchromacommon.h",
+        "sha256": "bb2b0417355b27ce3eb857e941c1a834366265f8ff38e0bd1b1d343fd803468c",
+        "source": "openrazer"
+      }
+    ],
+    "newMeanings": 1,
+    "newRules": 0,
+    "note": "Matrix effect static",
+    "reviewId": "openrazer/razer_chroma_standard_matrix_effect_static",
+    "source": "openrazer",
+    "status": "meaning-confirmed",
+    "symbol": "razer_chroma_standard_matrix_effect_static"
+  },
+  {
+    "candidateOccurrences": [
+      {
+        "line": 290,
+        "path": "driver/razerchromacommon.c",
+        "sha256": "1a0c9be75e82f1bf09d19f10aa3df17387e56813a2dfc443314da241f7dbbe64",
+        "source": "openrazer"
+      },
+      {
+        "line": 46,
+        "path": "driver/razerchromacommon.h",
+        "sha256": "bb2b0417355b27ce3eb857e941c1a834366265f8ff38e0bd1b1d343fd803468c",
+        "source": "openrazer"
+      }
+    ],
+    "newMeanings": 1,
+    "newRules": 0,
+    "note": "Matrix effect starlight single",
+    "reviewId": "openrazer/razer_chroma_standard_matrix_effect_starlight_single",
+    "source": "openrazer",
+    "status": "meaning-confirmed",
+    "symbol": "razer_chroma_standard_matrix_effect_starlight_single"
+  },
+  {
+    "candidateOccurrences": [
+      {
+        "line": 315,
+        "path": "driver/razerchromacommon.c",
+        "sha256": "1a0c9be75e82f1bf09d19f10aa3df17387e56813a2dfc443314da241f7dbbe64",
+        "source": "openrazer"
+      },
+      {
+        "line": 47,
+        "path": "driver/razerchromacommon.h",
+        "sha256": "bb2b0417355b27ce3eb857e941c1a834366265f8ff38e0bd1b1d343fd803468c",
+        "source": "openrazer"
+      }
+    ],
+    "newMeanings": 1,
+    "newRules": 0,
+    "note": "Matrix effect starlight dual",
+    "reviewId": "openrazer/razer_chroma_standard_matrix_effect_starlight_dual",
+    "source": "openrazer",
+    "status": "meaning-confirmed",
+    "symbol": "razer_chroma_standard_matrix_effect_starlight_dual"
+  },
+  {
+    "candidateOccurrences": [
+      {
+        "line": 333,
+        "path": "driver/razerchromacommon.c",
+        "sha256": "1a0c9be75e82f1bf09d19f10aa3df17387e56813a2dfc443314da241f7dbbe64",
+        "source": "openrazer"
+      },
+      {
+        "line": 48,
+        "path": "driver/razerchromacommon.h",
+        "sha256": "bb2b0417355b27ce3eb857e941c1a834366265f8ff38e0bd1b1d343fd803468c",
+        "source": "openrazer"
+      }
+    ],
+    "newMeanings": 1,
+    "newRules": 0,
+    "note": "Matrix effect starlight random",
+    "reviewId": "openrazer/razer_chroma_standard_matrix_effect_starlight_random",
+    "source": "openrazer",
+    "status": "meaning-confirmed",
+    "symbol": "razer_chroma_standard_matrix_effect_starlight_random"
+  },
+  {
+    "candidateOccurrences": [
+      {
+        "line": 351,
+        "path": "driver/razerchromacommon.c",
+        "sha256": "1a0c9be75e82f1bf09d19f10aa3df17387e56813a2dfc443314da241f7dbbe64",
+        "source": "openrazer"
+      },
+      {
+        "line": 50,
+        "path": "driver/razerchromacommon.h",
+        "sha256": "bb2b0417355b27ce3eb857e941c1a834366265f8ff38e0bd1b1d343fd803468c",
+        "source": "openrazer"
+      }
+    ],
+    "newMeanings": 1,
+    "newRules": 0,
+    "note": "Matrix effect breathing random",
+    "reviewId": "openrazer/razer_chroma_standard_matrix_effect_breathing_random",
+    "source": "openrazer",
+    "status": "meaning-confirmed",
+    "symbol": "razer_chroma_standard_matrix_effect_breathing_random"
+  },
+  {
+    "candidateOccurrences": [
+      {
+        "line": 358,
+        "path": "driver/razerchromacommon.c",
+        "sha256": "1a0c9be75e82f1bf09d19f10aa3df17387e56813a2dfc443314da241f7dbbe64",
+        "source": "openrazer"
+      },
+      {
+        "line": 51,
+        "path": "driver/razerchromacommon.h",
+        "sha256": "bb2b0417355b27ce3eb857e941c1a834366265f8ff38e0bd1b1d343fd803468c",
+        "source": "openrazer"
+      }
+    ],
+    "newMeanings": 1,
+    "newRules": 0,
+    "note": "Matrix effect breathing single",
+    "reviewId": "openrazer/razer_chroma_standard_matrix_effect_breathing_single",
+    "source": "openrazer",
+    "status": "meaning-confirmed",
+    "symbol": "razer_chroma_standard_matrix_effect_breathing_single"
+  },
+  {
+    "candidateOccurrences": [
+      {
+        "line": 368,
+        "path": "driver/razerchromacommon.c",
+        "sha256": "1a0c9be75e82f1bf09d19f10aa3df17387e56813a2dfc443314da241f7dbbe64",
+        "source": "openrazer"
+      },
+      {
+        "line": 52,
+        "path": "driver/razerchromacommon.h",
+        "sha256": "bb2b0417355b27ce3eb857e941c1a834366265f8ff38e0bd1b1d343fd803468c",
+        "source": "openrazer"
+      }
+    ],
+    "newMeanings": 1,
+    "newRules": 0,
+    "note": "Matrix effect breathing dual",
+    "reviewId": "openrazer/razer_chroma_standard_matrix_effect_breathing_dual",
+    "source": "openrazer",
+    "status": "meaning-confirmed",
+    "symbol": "razer_chroma_standard_matrix_effect_breathing_dual"
+  },
+  {
+    "candidateOccurrences": [
+      {
+        "line": 390,
+        "path": "driver/razerchromacommon.c",
+        "sha256": "1a0c9be75e82f1bf09d19f10aa3df17387e56813a2dfc443314da241f7dbbe64",
+        "source": "openrazer"
+      },
+      {
+        "line": 53,
+        "path": "driver/razerchromacommon.h",
+        "sha256": "bb2b0417355b27ce3eb857e941c1a834366265f8ff38e0bd1b1d343fd803468c",
+        "source": "openrazer"
+      }
+    ],
+    "newMeanings": 1,
+    "newRules": 0,
+    "note": "Matrix effect custom frame",
+    "reviewId": "openrazer/razer_chroma_standard_matrix_effect_custom_frame",
+    "source": "openrazer",
+    "status": "meaning-confirmed",
+    "symbol": "razer_chroma_standard_matrix_effect_custom_frame"
+  },
+  {
+    "candidateOccurrences": [
+      {
+        "line": 450,
+        "path": "driver/razerchromacommon.c",
+        "sha256": "1a0c9be75e82f1bf09d19f10aa3df17387e56813a2dfc443314da241f7dbbe64",
+        "source": "openrazer"
+      },
+      {
+        "line": 54,
+        "path": "driver/razerchromacommon.h",
+        "sha256": "bb2b0417355b27ce3eb857e941c1a834366265f8ff38e0bd1b1d343fd803468c",
+        "source": "openrazer"
+      }
+    ],
+    "newMeanings": 0,
+    "newRules": 1,
+    "note": "Matrix set custom frame",
+    "reviewId": "openrazer/razer_chroma_standard_matrix_set_custom_frame",
+    "source": "openrazer",
+    "status": "rule-confirmed",
+    "symbol": "razer_chroma_standard_matrix_set_custom_frame"
+  },
+  {
+    "candidateOccurrences": [
+      {
+        "line": 498,
+        "path": "driver/razerchromacommon.c",
+        "sha256": "1a0c9be75e82f1bf09d19f10aa3df17387e56813a2dfc443314da241f7dbbe64",
+        "source": "openrazer"
+      },
+      {
+        "line": 62,
+        "path": "driver/razerchromacommon.h",
+        "sha256": "bb2b0417355b27ce3eb857e941c1a834366265f8ff38e0bd1b1d343fd803468c",
+        "source": "openrazer"
+      }
+    ],
+    "newMeanings": 1,
+    "newRules": 0,
+    "note": "Matrix effect none",
+    "reviewId": "openrazer/razer_chroma_extended_matrix_effect_none",
+    "source": "openrazer",
+    "status": "meaning-confirmed",
+    "symbol": "razer_chroma_extended_matrix_effect_none"
+  },
+  {
+    "candidateOccurrences": [
+      {
+        "line": 511,
+        "path": "driver/razerchromacommon.c",
+        "sha256": "1a0c9be75e82f1bf09d19f10aa3df17387e56813a2dfc443314da241f7dbbe64",
+        "source": "openrazer"
+      },
+      {
+        "line": 63,
+        "path": "driver/razerchromacommon.h",
+        "sha256": "bb2b0417355b27ce3eb857e941c1a834366265f8ff38e0bd1b1d343fd803468c",
+        "source": "openrazer"
+      }
+    ],
+    "newMeanings": 1,
+    "newRules": 0,
+    "note": "Matrix effect static",
+    "reviewId": "openrazer/razer_chroma_extended_matrix_effect_static",
+    "source": "openrazer",
+    "status": "meaning-confirmed",
+    "symbol": "razer_chroma_extended_matrix_effect_static"
+  },
+  {
+    "candidateOccurrences": [
+      {
+        "line": 531,
+        "path": "driver/razerchromacommon.c",
+        "sha256": "1a0c9be75e82f1bf09d19f10aa3df17387e56813a2dfc443314da241f7dbbe64",
+        "source": "openrazer"
+      },
+      {
+        "line": 64,
+        "path": "driver/razerchromacommon.h",
+        "sha256": "bb2b0417355b27ce3eb857e941c1a834366265f8ff38e0bd1b1d343fd803468c",
+        "source": "openrazer"
+      }
+    ],
+    "newMeanings": 1,
+    "newRules": 0,
+    "note": "Matrix effect wave",
+    "reviewId": "openrazer/razer_chroma_extended_matrix_effect_wave",
+    "source": "openrazer",
+    "status": "meaning-confirmed",
+    "symbol": "razer_chroma_extended_matrix_effect_wave"
+  },
+  {
+    "candidateOccurrences": [
+      {
+        "line": 558,
+        "path": "driver/razerchromacommon.c",
+        "sha256": "1a0c9be75e82f1bf09d19f10aa3df17387e56813a2dfc443314da241f7dbbe64",
+        "source": "openrazer"
+      },
+      {
+        "line": 65,
+        "path": "driver/razerchromacommon.h",
+        "sha256": "bb2b0417355b27ce3eb857e941c1a834366265f8ff38e0bd1b1d343fd803468c",
+        "source": "openrazer"
+      }
+    ],
+    "newMeanings": 1,
+    "newRules": 0,
+    "note": "Matrix effect starlight random",
+    "reviewId": "openrazer/razer_chroma_extended_matrix_effect_starlight_random",
+    "source": "openrazer",
+    "status": "meaning-confirmed",
+    "symbol": "razer_chroma_extended_matrix_effect_starlight_random"
+  },
+  {
+    "candidateOccurrences": [
+      {
+        "line": 567,
+        "path": "driver/razerchromacommon.c",
+        "sha256": "1a0c9be75e82f1bf09d19f10aa3df17387e56813a2dfc443314da241f7dbbe64",
+        "source": "openrazer"
+      },
+      {
+        "line": 66,
+        "path": "driver/razerchromacommon.h",
+        "sha256": "bb2b0417355b27ce3eb857e941c1a834366265f8ff38e0bd1b1d343fd803468c",
+        "source": "openrazer"
+      }
+    ],
+    "newMeanings": 1,
+    "newRules": 0,
+    "note": "Matrix effect starlight single",
+    "reviewId": "openrazer/razer_chroma_extended_matrix_effect_starlight_single",
+    "source": "openrazer",
+    "status": "meaning-confirmed",
+    "symbol": "razer_chroma_extended_matrix_effect_starlight_single"
+  },
+  {
+    "candidateOccurrences": [
+      {
+        "line": 581,
+        "path": "driver/razerchromacommon.c",
+        "sha256": "1a0c9be75e82f1bf09d19f10aa3df17387e56813a2dfc443314da241f7dbbe64",
+        "source": "openrazer"
+      },
+      {
+        "line": 67,
+        "path": "driver/razerchromacommon.h",
+        "sha256": "bb2b0417355b27ce3eb857e941c1a834366265f8ff38e0bd1b1d343fd803468c",
+        "source": "openrazer"
+      }
+    ],
+    "newMeanings": 1,
+    "newRules": 0,
+    "note": "Matrix effect starlight dual",
+    "reviewId": "openrazer/razer_chroma_extended_matrix_effect_starlight_dual",
+    "source": "openrazer",
+    "status": "meaning-confirmed",
+    "symbol": "razer_chroma_extended_matrix_effect_starlight_dual"
+  },
+  {
+    "candidateOccurrences": [
+      {
+        "line": 605,
+        "path": "driver/razerchromacommon.c",
+        "sha256": "1a0c9be75e82f1bf09d19f10aa3df17387e56813a2dfc443314da241f7dbbe64",
+        "source": "openrazer"
+      },
+      {
+        "line": 68,
+        "path": "driver/razerchromacommon.h",
+        "sha256": "bb2b0417355b27ce3eb857e941c1a834366265f8ff38e0bd1b1d343fd803468c",
+        "source": "openrazer"
+      }
+    ],
+    "newMeanings": 1,
+    "newRules": 0,
+    "note": "Matrix effect spectrum",
+    "reviewId": "openrazer/razer_chroma_extended_matrix_effect_spectrum",
+    "source": "openrazer",
+    "status": "meaning-confirmed",
+    "symbol": "razer_chroma_extended_matrix_effect_spectrum"
+  },
+  {
+    "candidateOccurrences": [
+      {
+        "line": 616,
+        "path": "driver/razerchromacommon.c",
+        "sha256": "1a0c9be75e82f1bf09d19f10aa3df17387e56813a2dfc443314da241f7dbbe64",
+        "source": "openrazer"
+      },
+      {
+        "line": 69,
+        "path": "driver/razerchromacommon.h",
+        "sha256": "bb2b0417355b27ce3eb857e941c1a834366265f8ff38e0bd1b1d343fd803468c",
+        "source": "openrazer"
+      }
+    ],
+    "newMeanings": 1,
+    "newRules": 0,
+    "note": "Matrix effect wheel",
+    "reviewId": "openrazer/razer_chroma_extended_matrix_effect_wheel",
+    "source": "openrazer",
+    "status": "meaning-confirmed",
+    "symbol": "razer_chroma_extended_matrix_effect_wheel"
+  },
+  {
+    "candidateOccurrences": [
+      {
+        "line": 639,
+        "path": "driver/razerchromacommon.c",
+        "sha256": "1a0c9be75e82f1bf09d19f10aa3df17387e56813a2dfc443314da241f7dbbe64",
+        "source": "openrazer"
+      },
+      {
+        "line": 70,
+        "path": "driver/razerchromacommon.h",
+        "sha256": "bb2b0417355b27ce3eb857e941c1a834366265f8ff38e0bd1b1d343fd803468c",
+        "source": "openrazer"
+      }
+    ],
+    "newMeanings": 1,
+    "newRules": 0,
+    "note": "Matrix effect reactive",
+    "reviewId": "openrazer/razer_chroma_extended_matrix_effect_reactive",
+    "source": "openrazer",
+    "status": "meaning-confirmed",
+    "symbol": "razer_chroma_extended_matrix_effect_reactive"
+  },
+  {
+    "candidateOccurrences": [
+      {
+        "line": 662,
+        "path": "driver/razerchromacommon.c",
+        "sha256": "1a0c9be75e82f1bf09d19f10aa3df17387e56813a2dfc443314da241f7dbbe64",
+        "source": "openrazer"
+      },
+      {
+        "line": 71,
+        "path": "driver/razerchromacommon.h",
+        "sha256": "bb2b0417355b27ce3eb857e941c1a834366265f8ff38e0bd1b1d343fd803468c",
+        "source": "openrazer"
+      }
+    ],
+    "newMeanings": 1,
+    "newRules": 0,
+    "note": "Matrix effect breathing random",
+    "reviewId": "openrazer/razer_chroma_extended_matrix_effect_breathing_random",
+    "source": "openrazer",
+    "status": "meaning-confirmed",
+    "symbol": "razer_chroma_extended_matrix_effect_breathing_random"
+  },
+  {
+    "candidateOccurrences": [
+      {
+        "line": 667,
+        "path": "driver/razerchromacommon.c",
+        "sha256": "1a0c9be75e82f1bf09d19f10aa3df17387e56813a2dfc443314da241f7dbbe64",
+        "source": "openrazer"
+      },
+      {
+        "line": 72,
+        "path": "driver/razerchromacommon.h",
+        "sha256": "bb2b0417355b27ce3eb857e941c1a834366265f8ff38e0bd1b1d343fd803468c",
+        "source": "openrazer"
+      }
+    ],
+    "newMeanings": 1,
+    "newRules": 0,
+    "note": "Matrix effect breathing single",
+    "reviewId": "openrazer/razer_chroma_extended_matrix_effect_breathing_single",
+    "source": "openrazer",
+    "status": "meaning-confirmed",
+    "symbol": "razer_chroma_extended_matrix_effect_breathing_single"
+  },
+  {
+    "candidateOccurrences": [
+      {
+        "line": 680,
+        "path": "driver/razerchromacommon.c",
+        "sha256": "1a0c9be75e82f1bf09d19f10aa3df17387e56813a2dfc443314da241f7dbbe64",
+        "source": "openrazer"
+      },
+      {
+        "line": 73,
+        "path": "driver/razerchromacommon.h",
+        "sha256": "bb2b0417355b27ce3eb857e941c1a834366265f8ff38e0bd1b1d343fd803468c",
+        "source": "openrazer"
+      }
+    ],
+    "newMeanings": 1,
+    "newRules": 0,
+    "note": "Matrix effect breathing dual",
+    "reviewId": "openrazer/razer_chroma_extended_matrix_effect_breathing_dual",
+    "source": "openrazer",
+    "status": "meaning-confirmed",
+    "symbol": "razer_chroma_extended_matrix_effect_breathing_dual"
+  },
+  {
+    "candidateOccurrences": [
+      {
+        "line": 703,
+        "path": "driver/razerchromacommon.c",
+        "sha256": "1a0c9be75e82f1bf09d19f10aa3df17387e56813a2dfc443314da241f7dbbe64",
+        "source": "openrazer"
+      },
+      {
+        "line": 74,
+        "path": "driver/razerchromacommon.h",
+        "sha256": "bb2b0417355b27ce3eb857e941c1a834366265f8ff38e0bd1b1d343fd803468c",
+        "source": "openrazer"
+      }
+    ],
+    "newMeanings": 1,
+    "newRules": 0,
+    "note": "Matrix effect custom frame",
+    "reviewId": "openrazer/razer_chroma_extended_matrix_effect_custom_frame",
+    "source": "openrazer",
+    "status": "meaning-confirmed",
+    "symbol": "razer_chroma_extended_matrix_effect_custom_frame"
+  },
+  {
+    "candidateOccurrences": [
+      {
+        "line": 714,
+        "path": "driver/razerchromacommon.c",
+        "sha256": "1a0c9be75e82f1bf09d19f10aa3df17387e56813a2dfc443314da241f7dbbe64",
+        "source": "openrazer"
+      },
+      {
+        "line": 75,
+        "path": "driver/razerchromacommon.h",
+        "sha256": "bb2b0417355b27ce3eb857e941c1a834366265f8ff38e0bd1b1d343fd803468c",
+        "source": "openrazer"
+      }
+    ],
+    "newMeanings": 0,
+    "newRules": 1,
+    "note": "Matrix brightness",
+    "reviewId": "openrazer/razer_chroma_extended_matrix_brightness",
+    "source": "openrazer",
+    "status": "rule-confirmed",
+    "symbol": "razer_chroma_extended_matrix_brightness"
+  },
+  {
+    "candidateOccurrences": [
+      {
+        "line": 731,
+        "path": "driver/razerchromacommon.c",
+        "sha256": "1a0c9be75e82f1bf09d19f10aa3df17387e56813a2dfc443314da241f7dbbe64",
+        "source": "openrazer"
+      },
+      {
+        "line": 76,
+        "path": "driver/razerchromacommon.h",
+        "sha256": "bb2b0417355b27ce3eb857e941c1a834366265f8ff38e0bd1b1d343fd803468c",
+        "source": "openrazer"
+      }
+    ],
+    "newMeanings": 0,
+    "newRules": 1,
+    "note": "Matrix get brightness",
+    "reviewId": "openrazer/razer_chroma_extended_matrix_get_brightness",
+    "source": "openrazer",
+    "status": "rule-confirmed",
+    "symbol": "razer_chroma_extended_matrix_get_brightness"
+  },
+  {
+    "candidateOccurrences": [
+      {
+        "line": 746,
+        "path": "driver/razerchromacommon.c",
+        "sha256": "1a0c9be75e82f1bf09d19f10aa3df17387e56813a2dfc443314da241f7dbbe64",
+        "source": "openrazer"
+      },
+      {
+        "line": 77,
+        "path": "driver/razerchromacommon.h",
+        "sha256": "bb2b0417355b27ce3eb857e941c1a834366265f8ff38e0bd1b1d343fd803468c",
+        "source": "openrazer"
+      }
+    ],
+    "newMeanings": 1,
+    "newRules": 0,
+    "note": "Matrix set custom frame",
+    "reviewId": "openrazer/razer_chroma_extended_matrix_set_custom_frame",
+    "source": "openrazer",
+    "status": "meaning-confirmed",
+    "symbol": "razer_chroma_extended_matrix_set_custom_frame"
+  },
+  {
+    "candidateOccurrences": [
+      {
+        "line": 909,
+        "path": "driver/razerchromacommon.c",
+        "sha256": "1a0c9be75e82f1bf09d19f10aa3df17387e56813a2dfc443314da241f7dbbe64",
+        "source": "openrazer"
+      },
+      {
+        "line": 97,
+        "path": "driver/razerchromacommon.h",
+        "sha256": "bb2b0417355b27ce3eb857e941c1a834366265f8ff38e0bd1b1d343fd803468c",
+        "source": "openrazer"
+      }
+    ],
+    "newMeanings": 0,
+    "newRules": 1,
+    "note": "Fn key toggle",
+    "reviewId": "openrazer/razer_chroma_misc_fn_key_toggle",
+    "source": "openrazer",
+    "status": "rule-confirmed",
+    "symbol": "razer_chroma_misc_fn_key_toggle"
+  },
+  {
+    "candidateOccurrences": [
+      {
+        "line": 925,
+        "path": "driver/razerchromacommon.c",
+        "sha256": "1a0c9be75e82f1bf09d19f10aa3df17387e56813a2dfc443314da241f7dbbe64",
+        "source": "openrazer"
+      },
+      {
+        "line": 99,
+        "path": "driver/razerchromacommon.h",
+        "sha256": "bb2b0417355b27ce3eb857e941c1a834366265f8ff38e0bd1b1d343fd803468c",
+        "source": "openrazer"
+      }
+    ],
+    "newMeanings": 0,
+    "newRules": 1,
+    "note": "Set keyswitch optimization command1",
+    "reviewId": "openrazer/razer_chroma_misc_set_keyswitch_optimization_command1",
+    "source": "openrazer",
+    "status": "rule-confirmed",
+    "symbol": "razer_chroma_misc_set_keyswitch_optimization_command1"
+  },
+  {
+    "candidateOccurrences": [
+      {
+        "line": 949,
+        "path": "driver/razerchromacommon.c",
+        "sha256": "1a0c9be75e82f1bf09d19f10aa3df17387e56813a2dfc443314da241f7dbbe64",
+        "source": "openrazer"
+      },
+      {
+        "line": 100,
+        "path": "driver/razerchromacommon.h",
+        "sha256": "bb2b0417355b27ce3eb857e941c1a834366265f8ff38e0bd1b1d343fd803468c",
+        "source": "openrazer"
+      }
+    ],
+    "newMeanings": 0,
+    "newRules": 1,
+    "note": "Set keyswitch optimization command2",
+    "reviewId": "openrazer/razer_chroma_misc_set_keyswitch_optimization_command2",
+    "source": "openrazer",
+    "status": "rule-confirmed",
+    "symbol": "razer_chroma_misc_set_keyswitch_optimization_command2"
+  },
+  {
+    "candidateOccurrences": [
+      {
+        "line": 980,
+        "path": "driver/razerchromacommon.c",
+        "sha256": "1a0c9be75e82f1bf09d19f10aa3df17387e56813a2dfc443314da241f7dbbe64",
+        "source": "openrazer"
+      },
+      {
+        "line": 101,
+        "path": "driver/razerchromacommon.h",
+        "sha256": "bb2b0417355b27ce3eb857e941c1a834366265f8ff38e0bd1b1d343fd803468c",
+        "source": "openrazer"
+      }
+    ],
+    "newMeanings": 0,
+    "newRules": 1,
+    "note": "Get keyswitch optimization",
+    "reviewId": "openrazer/razer_chroma_misc_get_keyswitch_optimization",
+    "source": "openrazer",
+    "status": "rule-confirmed",
+    "symbol": "razer_chroma_misc_get_keyswitch_optimization"
+  },
+  {
+    "candidateOccurrences": [
+      {
+        "line": 993,
+        "path": "driver/razerchromacommon.c",
+        "sha256": "1a0c9be75e82f1bf09d19f10aa3df17387e56813a2dfc443314da241f7dbbe64",
+        "source": "openrazer"
+      },
+      {
+        "line": 103,
+        "path": "driver/razerchromacommon.h",
+        "sha256": "bb2b0417355b27ce3eb857e941c1a834366265f8ff38e0bd1b1d343fd803468c",
+        "source": "openrazer"
+      }
+    ],
+    "newMeanings": 0,
+    "newRules": 1,
+    "note": "Set blade brightness",
+    "reviewId": "openrazer/razer_chroma_misc_set_blade_brightness",
+    "source": "openrazer",
+    "status": "rule-confirmed",
+    "symbol": "razer_chroma_misc_set_blade_brightness"
+  },
+  {
+    "candidateOccurrences": [
+      {
+        "line": 1008,
+        "path": "driver/razerchromacommon.c",
+        "sha256": "1a0c9be75e82f1bf09d19f10aa3df17387e56813a2dfc443314da241f7dbbe64",
+        "source": "openrazer"
+      },
+      {
+        "line": 104,
+        "path": "driver/razerchromacommon.h",
+        "sha256": "bb2b0417355b27ce3eb857e941c1a834366265f8ff38e0bd1b1d343fd803468c",
+        "source": "openrazer"
+      }
+    ],
+    "newMeanings": 0,
+    "newRules": 1,
+    "note": "Get blade brightness",
+    "reviewId": "openrazer/razer_chroma_misc_get_blade_brightness",
+    "source": "openrazer",
+    "status": "rule-confirmed",
+    "symbol": "razer_chroma_misc_get_blade_brightness"
+  },
+  {
+    "candidateOccurrences": [
+      {
+        "line": 1153,
+        "path": "driver/razerchromacommon.c",
+        "sha256": "1a0c9be75e82f1bf09d19f10aa3df17387e56813a2dfc443314da241f7dbbe64",
+        "source": "openrazer"
+      },
+      {
+        "line": 118,
+        "path": "driver/razerchromacommon.h",
+        "sha256": "bb2b0417355b27ce3eb857e941c1a834366265f8ff38e0bd1b1d343fd803468c",
+        "source": "openrazer"
+      }
+    ],
+    "newMeanings": 0,
+    "newRules": 1,
+    "note": "Set polling rate2",
+    "reviewId": "openrazer/razer_chroma_misc_set_polling_rate2",
+    "source": "openrazer",
+    "status": "rule-confirmed",
+    "symbol": "razer_chroma_misc_set_polling_rate2"
+  },
+  {
+    "candidateOccurrences": [
+      {
+        "line": 1369,
+        "path": "driver/razerchromacommon.c",
+        "sha256": "1a0c9be75e82f1bf09d19f10aa3df17387e56813a2dfc443314da241f7dbbe64",
+        "source": "openrazer"
+      },
+      {
+        "line": 136,
+        "path": "driver/razerchromacommon.h",
+        "sha256": "bb2b0417355b27ce3eb857e941c1a834366265f8ff38e0bd1b1d343fd803468c",
+        "source": "openrazer"
+      }
+    ],
+    "newMeanings": 0,
+    "newRules": 1,
+    "note": "Set low battery threshold",
+    "reviewId": "openrazer/razer_chroma_misc_set_low_battery_threshold",
+    "source": "openrazer",
+    "status": "rule-confirmed",
+    "symbol": "razer_chroma_misc_set_low_battery_threshold"
+  },
+  {
+    "candidateOccurrences": [
+      {
+        "line": 18,
+        "path": "src/wooting-rgb-sdk.c",
+        "sha256": "2bca56f8838c526d984a50354ccf95b3c6a6047f5e09f7ed38431b6e46562281",
+        "source": "wooting-rgb"
+      },
+      {
+        "line": 308,
+        "path": "src/wooting-rgb-sdk.c",
+        "sha256": "2bca56f8838c526d984a50354ccf95b3c6a6047f5e09f7ed38431b6e46562281",
+        "source": "wooting-rgb"
+      }
+    ],
+    "newMeanings": 0,
+    "newRules": 0,
+    "note": "Builds legacy RGB buffers in host memory.",
+    "reviewId": "wooting-rgb/wooting_rgb_build_v1_buffers",
+    "source": "wooting-rgb",
+    "status": "not-a-command",
+    "symbol": "wooting_rgb_build_v1_buffers"
+  },
+  {
+    "candidateOccurrences": [
+      {
+        "line": 100,
+        "path": "src/wooting-rgb-sdk.c",
+        "sha256": "2bca56f8838c526d984a50354ccf95b3c6a6047f5e09f7ed38431b6e46562281",
+        "source": "wooting-rgb"
+      }
+    ],
+    "newMeanings": 0,
+    "newRules": 0,
+    "note": "Checks device availability through the host discovery routine.",
+    "reviewId": "wooting-rgb/wooting_rgb_kbd_connected",
+    "source": "wooting-rgb",
+    "status": "not-a-command",
+    "symbol": "wooting_rgb_kbd_connected"
+  },
+  {
+    "candidateOccurrences": [
+      {
+        "line": 106,
+        "path": "src/wooting-rgb-sdk.c",
+        "sha256": "2bca56f8838c526d984a50354ccf95b3c6a6047f5e09f7ed38431b6e46562281",
+        "source": "wooting-rgb"
+      }
+    ],
+    "newMeanings": 0,
+    "newRules": 2,
+    "note": "Reset all keyboard lighting",
+    "reviewId": "wooting-rgb/wooting_rgb_reset_rgb",
+    "source": "wooting-rgb",
+    "status": "rule-confirmed",
+    "symbol": "wooting_rgb_reset_rgb"
+  },
+  {
+    "candidateOccurrences": [
+      {
+        "line": 110,
+        "path": "src/wooting-rgb-sdk.c",
+        "sha256": "2bca56f8838c526d984a50354ccf95b3c6a6047f5e09f7ed38431b6e46562281",
+        "source": "wooting-rgb"
+      }
+    ],
+    "newMeanings": 0,
+    "newRules": 0,
+    "note": "Resets RGB on selected devices and closes host handles.",
+    "reviewId": "wooting-rgb/wooting_rgb_close",
+    "source": "wooting-rgb",
+    "status": "implementation-only",
+    "symbol": "wooting_rgb_close"
+  },
+  {
+    "candidateOccurrences": [
+      {
+        "line": 126,
+        "path": "src/wooting-rgb-sdk.c",
+        "sha256": "2bca56f8838c526d984a50354ccf95b3c6a6047f5e09f7ed38431b6e46562281",
+        "source": "wooting-rgb"
+      }
+    ],
+    "newMeanings": 0,
+    "newRules": 0,
+    "note": "Alias for the SDK close routine.",
+    "reviewId": "wooting-rgb/wooting_rgb_reset",
+    "source": "wooting-rgb",
+    "status": "implementation-only",
+    "symbol": "wooting_rgb_reset"
+  },
+  {
+    "candidateOccurrences": [
+      {
+        "line": 128,
+        "path": "src/wooting-rgb-sdk.c",
+        "sha256": "2bca56f8838c526d984a50354ccf95b3c6a6047f5e09f7ed38431b6e46562281",
+        "source": "wooting-rgb"
+      }
+    ],
+    "newMeanings": 0,
+    "newRules": 2,
+    "note": "Set one key color",
+    "reviewId": "wooting-rgb/wooting_rgb_direct_set_key",
+    "source": "wooting-rgb",
+    "status": "rule-confirmed",
+    "symbol": "wooting_rgb_direct_set_key"
+  },
+  {
+    "candidateOccurrences": [
+      {
+        "line": 165,
+        "path": "src/wooting-rgb-sdk.c",
+        "sha256": "2bca56f8838c526d984a50354ccf95b3c6a6047f5e09f7ed38431b6e46562281",
+        "source": "wooting-rgb"
+      }
+    ],
+    "newMeanings": 0,
+    "newRules": 2,
+    "note": "Reset one key color",
+    "reviewId": "wooting-rgb/wooting_rgb_direct_reset_key",
+    "source": "wooting-rgb",
+    "status": "rule-confirmed",
+    "symbol": "wooting_rgb_direct_reset_key"
+  },
+  {
+    "candidateOccurrences": [
+      {
+        "line": 204,
+        "path": "src/wooting-rgb-sdk.c",
+        "sha256": "2bca56f8838c526d984a50354ccf95b3c6a6047f5e09f7ed38431b6e46562281",
+        "source": "wooting-rgb"
+      }
+    ],
+    "newMeanings": 1,
+    "newRules": 0,
+    "note": "Transfer the cached key color matrix using the selected keyboard interface",
+    "reviewId": "wooting-rgb/wooting_rgb_array_update_keyboard",
+    "source": "wooting-rgb",
+    "status": "meaning-confirmed",
+    "symbol": "wooting_rgb_array_update_keyboard"
+  },
+  {
+    "candidateOccurrences": [
+      {
+        "line": 258,
+        "path": "src/wooting-rgb-sdk.c",
+        "sha256": "2bca56f8838c526d984a50354ccf95b3c6a6047f5e09f7ed38431b6e46562281",
+        "source": "wooting-rgb"
+      }
+    ],
+    "newMeanings": 0,
+    "newRules": 0,
+    "note": "Changes a cached key color; optional transmission delegates to the existing array update operation.",
+    "reviewId": "wooting-rgb/wooting_rgb_array_set_single",
+    "source": "wooting-rgb",
+    "status": "implementation-only",
+    "symbol": "wooting_rgb_array_set_single"
+  },
+  {
+    "candidateOccurrences": [
+      {
+        "line": 279,
+        "path": "src/wooting-rgb-sdk.c",
+        "sha256": "2bca56f8838c526d984a50354ccf95b3c6a6047f5e09f7ed38431b6e46562281",
+        "source": "wooting-rgb"
+      }
+    ],
+    "newMeanings": 0,
+    "newRules": 0,
+    "note": "Changes a cached matrix; optional transmission delegates to the existing array update operation.",
+    "reviewId": "wooting-rgb/wooting_rgb_array_set_full",
+    "source": "wooting-rgb",
+    "status": "implementation-only",
+    "symbol": "wooting_rgb_array_set_full"
+  },
+  {
+    "candidateOccurrences": [
+      {
+        "line": 364,
+        "path": "src/wooting-rgb-sdk.c",
+        "sha256": "2bca56f8838c526d984a50354ccf95b3c6a6047f5e09f7ed38431b6e46562281",
+        "source": "wooting-rgb"
+      },
+      {
+        "line": 42,
+        "path": "src/wooting-rgb-sdk.h",
+        "sha256": "e2300ea9323722da13b10c1bda963f9a69b05efd8ecdd949215a0c724af0deb4",
+        "source": "wooting-rgb"
+      }
+    ],
+    "newMeanings": 0,
+    "newRules": 0,
+    "note": "Changes the active host-side buffer pointer.",
+    "reviewId": "wooting-rgb/wooting_rgb_select_buffer",
+    "source": "wooting-rgb",
+    "status": "not-a-command",
+    "symbol": "wooting_rgb_select_buffer"
+  }
+]
