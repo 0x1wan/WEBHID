@@ -230,6 +230,21 @@ def snapshot(name, source, limit, refresh):
                 if any(fnmatchcase(path, p) for p in patterns):
                     paths.append(path)
                     blob_ids[path] = upstream[path]
+            if name == "vial":
+                from vial_profiles import target_paths
+
+                selected = set(
+                    json.loads((ROOT / "kb/vial-profile-targets.json").read_bytes())
+                )
+                boards = [
+                    p.split("/keymaps/vial/")[0]
+                    for p in paths
+                    if p.endswith("/keymaps/vial/vial.json")
+                    and p.split("/keymaps/vial/")[0] in selected
+                ]
+                for p in target_paths(boards, upstream):
+                    paths.append(p)
+                    blob_ids[p] = upstream[p]
             if parser == "vial":
                 for definition in paths.copy():
                     if "/keymaps/" not in definition:
@@ -299,6 +314,7 @@ def build(names):
     )
     from review import apply_reviews
     from vial_keyboard import integrate_vial
+    from vial_profiles import integrate_profiles
 
     kb = {
         "schemaVersion": 2,
@@ -408,6 +424,17 @@ def build(names):
     integrate_rates(kb, fingerprints, CACHE / "raw")
     integrate_battery(kb, fingerprints)
     integrate_vial(kb, fingerprints)
+    integrate_profiles(kb, fingerprints, CACHE / "raw")
+    promoted = {
+        row[key]["path"]: row["keyboard"]
+        for row in kb["keyboardProfiles"]
+        for key in ("evidence", "uidEvidence")
+    }
+    for item in queue:
+        if item["source"] == "vial" and item["path"] in promoted:
+            item["registeredKeyboardProfile"] = promoted[item["path"]]
+    if "vial" in coverage:
+        coverage["vial"]["keyboardProfiles"] = len(kb["keyboardProfiles"])
     # Parent definitions and USB IDs can be joined only after all files are available.
     resolved = {
         e["sha256"]

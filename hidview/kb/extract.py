@@ -72,7 +72,9 @@ def extract(parser, path, data):
 
         yield from import_file(parser, path, data)
         return
-    if path == "quantum/vial.h" or (parser == "fwupd" and not path.endswith(".quirk")):
+    if (parser == "vial" and not path.endswith(".json")) or (
+        parser == "fwupd" and not path.endswith(".quirk")
+    ):
         return
     if parser in {"archive", "review", "tool"}:
         return
