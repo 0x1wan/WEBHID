@@ -171,32 +171,46 @@ def compile_batch(kb, candidates, fingerprints, raw_dir):
             {"featureId": int(value[1], 16), "functionId": code >> 4},
         )
 
-    header, h = document("hidpp", "src/libhidpp/hidpp20/IAdjustableDPI.h")
-    body, cpp = document("hidpp", "src/libhidpp/hidpp20/IAdjustableDPI.cpp")
-    feature = re.search(r"constexpr uint16_t ID\s*=\s*(0x\w+);", header)
-    meanings = {
-        "GetSensorCount": "Query sensor count",
-        "GetSensorDPIList": "Query supported sensor DPI values",
-        "GetSensorDPI": "Query sensor DPI",
-        "SetSensorDPI": "Change sensor DPI",
-    }
-    for symbol, (function, line) in enum(header, "Function").items():
-        invoked = re.search(
-            r"(?m)^\s*(?:results\s*=\s*)?call\s*\(\s*" + symbol + r"\s*[,)]", body
-        )
-        if feature and invoked and symbol in meanings:
-            add(
-                symbol,
-                "pointer",
-                meanings[symbol],
-                [
-                    dict(h, line=line),
-                    dict(cpp, line=body.count("\n", 0, invoked.start()) + 1),
-                ],
-                "HID++ 2.0",
-                {"featureId": int(feature[1], 16), "functionId": function},
-                "medium" if symbol == "SetSensorDPI" else "low",
+    for interface, category, meanings in [
+        (
+            "IAdjustableDPI",
+            "pointer",
+            {
+                "GetSensorCount": "Query sensor count",
+                "GetSensorDPIList": "Query supported sensor DPI values",
+                "GetSensorDPI": "Query sensor DPI",
+                "SetSensorDPI": "Change sensor DPI",
+            },
+        ),
+        (
+            "IFeatureSet",
+            "capabilities",
+            {
+                "GetCount": "Query number of supported features",
+                "GetFeatureID": "Look up supported feature by index",
+            },
+        ),
+    ]:
+        header, h = document("hidpp", f"src/libhidpp/hidpp20/{interface}.h")
+        body, cpp = document("hidpp", f"src/libhidpp/hidpp20/{interface}.cpp")
+        feature = re.search(r"constexpr uint16_t ID\s*=\s*(0x\w+);", header)
+        for symbol, (function, line) in enum(header, "Function").items():
+            invoked = re.search(
+                r"(?m)^\s*(?:results\s*=\s*)?call\s*\(\s*" + symbol + r"\s*[,)]", body
             )
+            if feature and invoked and symbol in meanings:
+                add(
+                    symbol,
+                    category,
+                    meanings[symbol],
+                    [
+                        dict(h, line=line),
+                        dict(cpp, line=body.count("\n", 0, invoked.start()) + 1),
+                    ],
+                    "HID++ 2.0",
+                    {"featureId": int(feature[1], 16), "functionId": function},
+                    "medium" if symbol == "SetSensorDPI" else "low",
+                )
 
     implementation, impl_ref = document("openrazer", "driver/razerchromacommon.c")
     header, h = document("openrazer", "driver/razerchromacommon.h")

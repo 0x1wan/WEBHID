@@ -289,6 +289,12 @@ def build(names):
     from batch import compile_batch
     from command_layer import records, role
     from extract import extract
+    from offline_analysis import (
+        analyze,
+        group_remaining,
+        link_feature_notes,
+        locate_support,
+    )
     from review import apply_reviews
 
     kb = {
@@ -394,6 +400,10 @@ def build(names):
             )
     followups = apply_reviews(kb, command_candidates, fingerprints)
     compile_batch(kb, command_candidates, fingerprints, CACHE / "raw")
+    analyze(kb, command_candidates, fingerprints, CACHE / "raw")
+    link_feature_notes(kb, command_candidates)
+    remaining = group_remaining(command_candidates)
+    locate_support(remaining, queue, CACHE / "raw")
     for source, counts in coverage.items():
         counts["commands"] = sum(
             r["evidence"]["source"] == source for r in kb["commands"]
@@ -401,7 +411,7 @@ def build(names):
     candidates = b"".join(dump(row) + b"\n" for row in queue)
     command_bytes = b"".join(dump(row) + b"\n" for row in command_candidates)
     kb["kbVersion"] = hashlib.sha256(
-        dump(kb) + candidates + command_bytes + dump(followups)
+        dump(kb) + candidates + command_bytes + dump(followups) + dump(remaining)
     ).hexdigest()
     # Immutable paired outputs; current.json is published only after both succeed.
     folder = BUILD / kb["kbVersion"]
@@ -409,6 +419,7 @@ def build(names):
     atomic(folder / "candidates.jsonl", candidates)
     atomic(folder / "command-candidates.jsonl", command_bytes)
     atomic(folder / "followups.json", dump(followups))
+    atomic(folder / "pending-groups.json", dump(remaining))
     atomic(folder / "coverage.json", dump(coverage))
     atomic(BUILD / "current.json", dump({"version": kb["kbVersion"]}))
     print(

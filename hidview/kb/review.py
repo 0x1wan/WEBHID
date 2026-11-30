@@ -32,6 +32,16 @@ def apply_reviews(kb, candidates, fingerprints, cases=None):
             for c in candidates
             if (c["evidence"]["source"], c["evidence"]["path"], c["symbol"]) in subjects
         ]
+        linked = [
+            c
+            for c in linked
+            if any(
+                ref["source"] == c["evidence"]["source"]
+                and ref["path"] == c["evidence"]["path"]
+                and ("page" not in ref or ref["page"] == c.get("page"))
+                for ref in refs
+            )
+        ]
         if not linked:
             if any(source == refs[0]["source"] for source, _ in fingerprints):
                 tasks.append(
@@ -76,12 +86,15 @@ def apply_reviews(kb, candidates, fingerprints, cases=None):
                 "reportId": None,
                 "usagePage": None,
                 "meaning": case["meaning"],
-                "risk": "low",
+                "risk": case.get("risk", "low"),
                 "confidence": "medium",
                 "requires": {"decodedHidpp20Request": True},
                 "decodedMatch": case["decodedMatch"],
                 "evidence": linked[0]["evidence"],
             }
+            if "category" in case:
+                rule["category"] = case["category"]
+                meaning["category"] = case["category"]
             rules.append(rule)
         if rule is not None:
             rule["reviewId"] = case["id"]

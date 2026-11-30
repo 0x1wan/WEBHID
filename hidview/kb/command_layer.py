@@ -243,6 +243,15 @@ def records(source, path, data, dispatch=""):
                 {"symbol": name, "line": line, "kind": "function declaration"},
             )
         return
+    if source == "solaar-features":
+        for line, content in enumerate(t.splitlines(), 1):
+            feature = re.match(r"^\s*`[A-Z0-9_]+`\s*\|\s*`(0x[\da-fA-F]+)`", content)
+            for m in re.finditer(SYMBOLS[source], content):
+                candidate = {"symbol": m[1], "line": line, "kind": "source symbol"}
+                if feature:
+                    candidate["featureId"] = int(feature[1], 16)
+                yield "commandCandidates", candidate
+        return
     pattern = SYMBOLS.get(source)
     if source == "logitech-archive":
         pattern = r"^\.(\w+)\(\) request packet format"
