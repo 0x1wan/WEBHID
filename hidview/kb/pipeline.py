@@ -288,6 +288,7 @@ def snapshot(name, source, limit, refresh):
 def build(names):
     from batch import compile_batch
     from command_layer import records, role
+    from crawl_wave import integrate
     from extract import extract
     from offline_analysis import (
         analyze,
@@ -401,10 +402,29 @@ def build(names):
     followups = apply_reviews(kb, command_candidates, fingerprints)
     compile_batch(kb, command_candidates, fingerprints, CACHE / "raw")
     analyze(kb, command_candidates, fingerprints, CACHE / "raw")
+    integrate(kb, fingerprints, CACHE / "raw")
+    # Parent definitions and USB IDs can be joined only after all files are available.
+    resolved = {
+        e["sha256"]
+        for d in kb["devices"]
+        for e in [d["evidence"], *d.get("fieldEvidence", {}).values()]
+        if e["source"] == "keychron-firmware"
+    }
+    for item in queue:
+        if item["source"] == "keychron-firmware" and item["sha256"] in resolved:
+            coverage[item["source"]]["candidates"] -= 1
+    queue = [
+        item
+        for item in queue
+        if not (item["source"] == "keychron-firmware" and item["sha256"] in resolved)
+    ]
     link_feature_notes(kb, command_candidates)
     remaining = group_remaining(command_candidates)
     locate_support(remaining, queue, CACHE / "raw")
     for source, counts in coverage.items():
+        counts["devices"] = sum(
+            d["evidence"]["source"] == source for d in kb["devices"]
+        )
         counts["commands"] = sum(
             r["evidence"]["source"] == source for r in kb["commands"]
         )

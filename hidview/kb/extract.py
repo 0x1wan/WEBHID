@@ -67,6 +67,11 @@ def parse_json(text):
 
 
 def extract(parser, path, data):
+    if parser in {"rival", "mousehwdb", "battery"}:
+        from crawl_wave import import_file
+
+        yield from import_file(parser, path, data)
+        return
     if path == "quantum/vial.h" or (parser == "fwupd" and not path.endswith(".quirk")):
         return
     if parser in {"archive", "review", "tool"}:
@@ -80,7 +85,12 @@ def extract(parser, path, data):
     if parser == "qmkapi":
         for folder, obj in json.loads(t)["keyboards"].items():
             yield from qmk_device(obj, folder)
-    elif parser == "qmk" and path.endswith((".h", ".c")) or parser == "ratbag" and not path.endswith(".device"):
+    elif (
+        parser == "qmk"
+        and path.endswith((".h", ".c"))
+        or parser == "ratbag"
+        and not path.endswith(".device")
+    ):
         return
     elif parser == "qmk" and path.endswith(".hjson"):
         if "/extras/" not in path:

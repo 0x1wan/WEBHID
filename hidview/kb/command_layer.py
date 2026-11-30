@@ -21,6 +21,18 @@ SYMBOLS = {
 
 
 def role(source, path):
+    if source == "rivalcfg":
+        return path == "rivalcfg/mouse.py" or path.startswith("rivalcfg/devices/")
+    if source == "battery-hub":
+        return path.startswith("src/main/hid/drivers/") or (
+            path.startswith("test/")
+            and any(
+                term in path
+                for term in ("protocols", "keyboards", "mice", "drivers", "tabled")
+            )
+        )
+    if source == "g-helper-keyboards":
+        return True
     if source == "ckb-next-driver":
         return True
     if source in {
@@ -199,6 +211,20 @@ def records(source, path, data, dispatch=""):
                     seen.add((page, name))
         return
     t = data.decode("utf-8-sig")
+    if source in {"battery-hub", "g-helper-keyboards"}:
+        pattern = (
+            r"^\s*(?:async\s+)?function\s+(readBattery|parseReply|parseBattery|asusKeyboard)\s*\("
+            if source == "battery-hub"
+            else r"^\s*(?:public|protected)\s+(?:(?:virtual|override)\s+)?(?:void|int)\s+(ReadBattery|ParseBattery)\s*\("
+        )
+        for line, content in enumerate(t.splitlines(), 1):
+            m = re.match(pattern, content)
+            if m:
+                yield (
+                    "commandCandidates",
+                    {"symbol": m[1], "line": line, "kind": "battery reader or decoder"},
+                )
+        return
     if source == "qmk":
         if path.endswith("via.h"):
             yield from via(t, dispatch)

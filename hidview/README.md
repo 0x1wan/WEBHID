@@ -66,3 +66,9 @@ Git 출처는 기존 스냅샷 또는 kb/revisions.json의 커밋에 고정한�
 로컬 색 변환 함수는 not-a-command, 색상 조회와 장치 전송을 함께 호출하는 구현은 implementation-only로 기록한다. pluginBehaviors로 분리된 구현 관측은 명령 식별 규칙 수에서 제외된다. pending-groups.json은 미검토 항목을 출처와 기호별로 묶고 각 원본 위치를 보존한다. 같은 기호가 여러 제품에서 같은 명령을 뜻한다고 가정하지 않는다.
 
 pending-groups.json의 otherCachedFiles는 다른 로컬 원본에서 같은 기호를 발견한 위치다. 코드 줄과 PDF 페이지를 포함한다. 이름 일치는 검토 단서이며 자동 승격 조건에 포함하지 않는다.
+
+## 외부 수집 1차 배포
+
+`releases/wave-01/kb.json.gz`는 확장에 동봉할 수 있는 전체 KB 스냅샷이다. 압축을 풀면 UTF-8 JSON이 나온다. 같은 폴더의 `summary.json`은 비교 기준, Git 리비전, 출처별 파일 수, 압축 해제 후 SHA-256을 기록한다.
+
+Keychron 키보드 정의는 제조사 저장소에 있는 QMK·VIA 계열 자료로 관리한다. 상속된 USB 식별 정보에는 필드별 출처가 붙는다. systemd의 마우스 DPI 설정은 USB 매칭 조건을 보존한다. rivalcfg 규칙은 해당 모델·드라이버 프로필이 확인될 때 적용한다. Battery Hub는 G-Helper를 참조하므로 두 프로젝트의 일치를 독립된 실험으로 집계하지 않는다. ASUS 배터리 포맷은 응답을 해당 드라이버와 같은 프레임 형태로 정규화한 뒤에 적용한다.
