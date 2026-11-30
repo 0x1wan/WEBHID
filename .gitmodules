@@ -1,0 +1,27 @@
+[submodule "keychron-qmk/lib/chibios"]
+	path = experiment-tools/keychron-qmk/lib/chibios
+	url = https://github.com/Keychron/ChibiOS
+	branch = 25q3
+[submodule "keychron-qmk/lib/chibios-contrib"]
+	path = experiment-tools/keychron-qmk/lib/chibios-contrib
+	url = https://github.com/Keychron/ChibiOS-Contrib
+	branch = chibios-21.11.x
+[submodule "keychron-qmk/lib/googletest"]
+	path = experiment-tools/keychron-qmk/lib/googletest
+	url = https://github.com/qmk/googletest
+[submodule "keychron-qmk/lib/lufa"]
+	path = experiment-tools/keychron-qmk/lib/lufa
+	url = https://github.com/qmk/lufa
+[submodule "keychron-qmk/lib/vusb"]
+	path = experiment-tools/keychron-qmk/lib/vusb
+	url = https://github.com/qmk/v-usb
+[submodule "keychron-qmk/lib/printf"]
+	path = experiment-tools/keychron-qmk/lib/printf
+	url = https://github.com/qmk/printf
+[submodule "keychron-qmk/lib/pico-sdk"]
+	path = experiment-tools/keychron-qmk/lib/pico-sdk
+	url = https://github.com/qmk/pico-sdk.git
+[submodule "keychron-qmk/lib/lvgl"]
+	path = experiment-tools/keychron-qmk/lib/lvgl
+	url = https://github.com/qmk/lvgl.git
+	branch = release/v8.2
