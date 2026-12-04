@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ko"><meta charset="utf-8"><title>HIDVIEW 로컬 기록</title>
+<style>
+body { min-width: 390px; max-width: 740px; margin: 20px; color: #172333; font: 14px/1.5 system-ui; }
+h1 { font-size: 20px; margin-bottom: 8px; } article { padding: 12px 0; border-bottom: 1px solid #c7d2db; }
+pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+select { max-width: 250px; } select, button { padding: 4px; }
+summary { cursor: pointer; } #volume { color: #344d5b; }
+#assessment section { border: 1px solid #abbac6; padding: 10px; margin: 8px 0; overflow-wrap: anywhere; }
+#assessment h3 { margin: 0 0 6px; } #assessment p { margin: 4px 0; }
+.grade { font-weight: 650; } .g2 { color: #805200; } .g3 { color: #a31827; }
+#current { padding: 16px 18px; color: white; border-radius: 6px; margin-bottom: 16px; }
+#current strong { font-size: 25px; } #current p { margin: 4px 0 0; overflow-wrap: anywhere; }
+#history p { border-left: 5px solid #cb152b; padding: 6px 10px; }
+figure {margin:14px 0; padding:8px 0; border-block:1px solid #ccd6dd}
+figcaption {font-weight:650}
+figure svg {display:block; width:100%; margin:6px 0}
+.flow-node {box-sizing:border-box; height:100%; border:1px solid #a7bac5; background:#f4f8fa; border-radius:5px; padding:4px 7px; overflow:auto; overflow-wrap:anywhere; font:14px/1.2 system-ui}
+.flow-node small {display:block; color:#536579}
+.flow-evidence {margin:8px 0}
+.flow-evidence:focus {outline:2px solid #2477a5}
+</style>
+<h1>WebHID 상태</h1>
+<section id="current" aria-live="polite"></section>
+<label>사이트 <select id="site"><option value="">전체</option></select></label>
+<button id="refresh">새로고침</button>
+<button id="policy" hidden></button>
+<button id="restrict-write" hidden>이 사이트에선 기기 변경 제한</button>
+<p id="write-status" aria-live="polite"></p>
+<p id="policy-status" aria-live="polite"></p>
+
+<div id="history"></div>
+<h2>최근 2분 판정</h2><div id="assessment"></div>
+<h2>보관 기록</h2>
+<p id="status" role="status"></p><p id="volume"></p><main></main>
+<script type="module" src="log.js"></script></html>

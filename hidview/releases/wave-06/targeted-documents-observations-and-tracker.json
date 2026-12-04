@@ -1,0 +1,189 @@
+{
+  "VIA keymap": [
+    {
+      "source": "vial-layout-tests",
+      "path": "docs/research/2026-09-06_rmk-0.9-vial-integration-check.md",
+      "revision": "be57175062726883386f89216fa6d0269f03c868",
+      "sha256": "88f34c23a4af40ebe19052a9b37d741bd370bcf455fd5e3f6614f9de8e6b5d92",
+      "term": "get_buffer|0x12",
+      "matchedLines": [
+        73
+      ]
+    },
+    {
+      "source": "via-client",
+      "path": "src/utils/keyboard-api.ts",
+      "revision": "75a7275fd4e13b20f6d646583c5b6cbac8a9e92d",
+      "sha256": "67070f92ee8ef0591d56667f50a4148b33cb2c976c97e96d2f064b0f97ba2b6a",
+      "term": "getKeymapBuffer",
+      "matchedLines": [
+        271,
+        299,
+        309
+      ]
+    }
+  ],
+  "VIA layers": [
+    {
+      "source": "vial-layout-tests",
+      "path": "docs/research/2026-09-06_rmk-0.9-vial-integration-check.md",
+      "revision": "be57175062726883386f89216fa6d0269f03c868",
+      "sha256": "88f34c23a4af40ebe19052a9b37d741bd370bcf455fd5e3f6614f9de8e6b5d92",
+      "term": "layer count",
+      "matchedLines": [
+        73
+      ]
+    },
+    {
+      "source": "via-client",
+      "path": "src/utils/keyboard-api.ts",
+      "revision": "75a7275fd4e13b20f6d646583c5b6cbac8a9e92d",
+      "sha256": "67070f92ee8ef0591d56667f50a4148b33cb2c976c97e96d2f064b0f97ba2b6a",
+      "term": "async getLayerCount",
+      "matchedLines": [
+        248
+      ]
+    }
+  ],
+  "VIA encoder": [
+    {
+      "source": "qmk",
+      "path": "quantum/via.c",
+      "revision": "261e936c14c7b732a2fd6c9bd2a5ac4f405a987f",
+      "sha256": "002f68bbe024ca3b5bdfbbcc0b677b6fdbb4c8bf632540e3733d61a61cabcd7a",
+      "term": "id_dynamic_keymap_get_encoder",
+      "matchedLines": [
+        468
+      ]
+    },
+    {
+      "source": "via-client",
+      "path": "src/utils/keyboard-api.ts",
+      "revision": "75a7275fd4e13b20f6d646583c5b6cbac8a9e92d",
+      "sha256": "67070f92ee8ef0591d56667f50a4148b33cb2c976c97e96d2f064b0f97ba2b6a",
+      "term": "async getEncoderValue",
+      "matchedLines": [
+        386
+      ]
+    },
+    {
+      "url": "https://github.com/the-via/app/issues/91",
+      "term": "DYNAMIC_KEYMAP_GET_ENCODER|ENCODER_MAP_ENABLE",
+      "matchedPosts": [
+        "https://github.com/the-via/app/issues/91#issuecomment-1505657089"
+      ]
+    },
+    {
+      "url": "https://github.com/the-via/app/issues/176",
+      "term": "DYNAMIC_KEYMAP_GET_ENCODER|ENCODER_MAP_ENABLE",
+      "matchedPosts": [
+        "https://github.com/the-via/app/issues/176"
+      ]
+    },
+    {
+      "url": "https://github.com/the-via/app/issues/315",
+      "term": "DYNAMIC_KEYMAP_GET_ENCODER|ENCODER_MAP_ENABLE",
+      "matchedPosts": [
+        "https://github.com/the-via/app/issues/315",
+        "https://github.com/the-via/app/issues/315#issuecomment-2841813724",
+        "https://github.com/the-via/app/issues/315#issuecomment-2844436721",
+        "https://github.com/the-via/app/issues/315#issuecomment-2844540891"
+      ]
+    }
+  ],
+  "Vial identity": [
+    {
+      "source": "vial-layout-tests",
+      "path": "ui/layouts/olsk60.js",
+      "revision": "be57175062726883386f89216fa6d0269f03c868",
+      "sha256": "cfa4c97e6e287174d63dc5ca924673abeab2efa4c0fab138f132fdca2c221255",
+      "term": "uid:",
+      "matchedLines": [
+        152,
+        170
+      ]
+    },
+    {
+      "source": "vial-layout-tests",
+      "path": "docs/research/2026-09-06_rmk-0.9-vial-integration-check.md",
+      "revision": "be57175062726883386f89216fa6d0269f03c868",
+      "sha256": "88f34c23a4af40ebe19052a9b37d741bd370bcf455fd5e3f6614f9de8e6b5d92",
+      "term": "0xFE 0x00",
+      "matchedLines": [
+        71
+      ]
+    }
+  ],
+  "HID++ layout": [
+    {
+      "source": "logirgb-observations",
+      "path": "research/hardware-log.md",
+      "revision": "210216ec4097dd56aa88ed3858d6c562789af846",
+      "sha256": "6cbeb0bd33b18d15fb370d8ea34c850ccc7549662e21858b2e7fa6f2e7796e04",
+      "term": "4540",
+      "matchedLines": [
+        49
+      ]
+    },
+    {
+      "source": "solaar",
+      "path": "tests/logitech_receiver/test_hidpp20_simple.py",
+      "revision": "e7304c4c451cc9bb4f206a914844525e67856a28",
+      "sha256": "d894b6bbe2b324b06ab1ea9317e646a88e9f4108cbd4d158eda3085b1de8371d",
+      "term": "4540|get_keyboard_layout",
+      "matchedLines": []
+    },
+    {
+      "url": "https://github.com/pwr-Solaar/Solaar/issues/3328",
+      "term": "4540|country code",
+      "matchedPosts": [
+        "https://github.com/pwr-Solaar/Solaar/issues/3328"
+      ]
+    },
+    {
+      "url": "https://github.com/pwr-Solaar/Solaar/pull/3270",
+      "term": "4540|country code",
+      "matchedPosts": [
+        "https://github.com/pwr-Solaar/Solaar/pull/3270#issuecomment-4874461753"
+      ]
+    }
+  ],
+  "Razer switch": [
+    {
+      "source": "openrazer",
+      "path": "driver/razerchromacommon.c",
+      "revision": "dac0e0ed67b8d66cc0f9edd9e2e3dd37230b1f84",
+      "sha256": "1a0c9be75e82f1bf09d19f10aa3df17387e56813a2dfc443314da241f7dbbe64",
+      "term": "Identifiers in arg",
+      "matchedLines": [
+        975
+      ]
+    },
+    {
+      "source": "keyboard-protocol-docs",
+      "path": "docs/razer-support.md",
+      "revision": "abe8bde01c2b59f237d14061724ad0e39c61fd0d",
+      "sha256": "77af85f307f78da1a7a59a7e81b4385ea026ff16c6692c181e8780270960ce91",
+      "term": "Huntsman V2",
+      "matchedLines": [
+        37,
+        89
+      ]
+    },
+    {
+      "url": "https://github.com/openrazer/openrazer/pull/1759",
+      "term": "keyswitch optimization|02 82|pcapng",
+      "matchedPosts": [
+        "https://github.com/openrazer/openrazer/pull/1759"
+      ]
+    },
+    {
+      "url": "https://github.com/openrazer/openrazer/pull/1674",
+      "term": "keyswitch optimization|02 82|pcapng",
+      "matchedPosts": [
+        "https://github.com/openrazer/openrazer/pull/1674",
+        "https://github.com/openrazer/openrazer/pull/1674#issuecomment-1046093706"
+      ]
+    }
+  ]
+}

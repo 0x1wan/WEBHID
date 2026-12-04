@@ -1,0 +1,71 @@
+{
+  "baseVersion": "914f05bcc3dbba14a8e89ab6e7806a0d826a1c21228c56c9bb5492a2dd386850",
+  "kbVersion": "2ae7319f9678e23fa2da5cabff89a78e7a683e3cb0cfc4564f76944c62dfd076",
+  "before": {
+    "devices": 13898,
+    "commands": 63,
+    "inputFormats": 5,
+    "commandMeanings": 55,
+    "distinctVidPid": 5146
+  },
+  "after": {
+    "devices": 14653,
+    "commands": 81,
+    "inputFormats": 7,
+    "commandMeanings": 61,
+    "distinctVidPid": 5482
+  },
+  "newVidPid": 336,
+  "kbJsonSha256": "efc71d4855bb0d9063ccca5b46269304562ef8957c9450b56dbb107f12d9e9a7",
+  "sources": [
+    {
+      "source": "keychron-via",
+      "url": "https://github.com/Keychron/keyboards.git",
+      "revision": "4882953aac768c91cf6c9563cbbb14741f22aa63",
+      "files": 210,
+      "devices": 210,
+      "commands": 0
+    },
+    {
+      "source": "keychron-firmware",
+      "url": "https://github.com/Keychron/qmk_firmware.git",
+      "revision": "57e682caa0a821e6de1b589e6f983f266151ab02",
+      "files": 424,
+      "devices": 320,
+      "commands": 0
+    },
+    {
+      "source": "rivalcfg",
+      "url": "https://github.com/flozz/rivalcfg.git",
+      "revision": "189ff05f4022d58b9bac5cf388ad4a4b4892fc7f",
+      "files": 72,
+      "devices": 76,
+      "commands": 16
+    },
+    {
+      "source": "battery-hub",
+      "url": "https://github.com/battery-hub/battery-hub.git",
+      "revision": "c55757608611c0204d0034e120604a77858e2074",
+      "files": 66,
+      "devices": 13,
+      "commands": 2
+    },
+    {
+      "source": "mouse-hwdb",
+      "url": "https://github.com/systemd/systemd.git",
+      "revision": "a28ccc33c51c9e2bc1d76eb4cf3053aeb0864252",
+      "files": 1,
+      "devices": 136,
+      "commands": 0
+    },
+    {
+      "source": "g-helper-keyboards",
+      "url": "https://github.com/seerge/g-helper.git",
+      "revision": "f4b1435fecdee4b6bf4e9c0efa1d25944a8237b6",
+      "files": 8,
+      "devices": 0,
+      "commands": 0
+    }
+  ],
+  "files": 781
+}

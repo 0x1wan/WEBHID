@@ -1,0 +1,45 @@
+{
+  "VIA keymap": {
+    "query": "repo:the-via/app \"DYNAMIC_KEYMAP_GET_BUFFER\" \"Response:\"",
+    "total": 1,
+    "hits": [
+      "https://github.com/the-via/app/issues/228"
+    ]
+  },
+  "VIA layers": {
+    "query": "repo:the-via/app \"DYNAMIC_KEYMAP_GET_LAYER_COUNT\" \"Response:\"",
+    "total": 0,
+    "hits": []
+  },
+  "VIA encoder": {
+    "query": "repo:the-via/app \"DYNAMIC_KEYMAP_GET_ENCODER\"",
+    "total": 3,
+    "hits": [
+      "https://github.com/the-via/app/issues/176",
+      "https://github.com/the-via/app/issues/91",
+      "https://github.com/the-via/app/issues/315"
+    ]
+  },
+  "Vial identity": {
+    "query": "repo:vial-kb/vial-gui \"get_keyboard_id\" \"reply\"",
+    "total": 0,
+    "hits": []
+  },
+  "HID++ layout": {
+    "query": "repo:pwr-Solaar/Solaar \"KEYBOARD LAYOUT 2\" \"country code\"",
+    "total": 3,
+    "hits": [
+      "https://github.com/pwr-Solaar/Solaar/issues/2",
+      "https://github.com/pwr-Solaar/Solaar/pull/3307",
+      "https://github.com/pwr-Solaar/Solaar/pull/3258"
+    ]
+  },
+  "Razer switch": {
+    "query": "repo:openrazer/openrazer \"keyswitch optimization\"",
+    "total": 2,
+    "hits": [
+      "https://github.com/openrazer/openrazer/pull/1759",
+      "https://github.com/openrazer/openrazer/pull/1674"
+    ]
+  }
+}

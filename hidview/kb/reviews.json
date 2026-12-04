@@ -1,0 +1,349 @@
+[
+  {
+    "id": "via-layer-count",
+    "subjects": [
+      "id_dynamic_keymap_get_layer_count"
+    ],
+    "meaning": "Queries the number of dynamic keymap layers.",
+    "evidence": [
+      {
+        "source": "qmk",
+        "path": "quantum/via.h",
+        "sha256": "fdf2231eb0ba8699019b973ba68b685a9782b2fff87be6827bd899e299b76b1a",
+        "lines": [
+          71,
+          71
+        ]
+      },
+      {
+        "source": "qmk",
+        "path": "quantum/via.c",
+        "sha256": "002f68bbe024ca3b5bdfbbcc0b677b6fdbb4c8bf632540e3733d61a61cabcd7a",
+        "lines": [
+          451,
+          453
+        ]
+      },
+      {
+        "source": "via-client",
+        "path": "src/utils/keyboard-api.ts",
+        "sha256": "67070f92ee8ef0591d56667f50a4148b33cb2c976c97e96d2f064b0f97ba2b6a",
+        "lines": [
+          248,
+          256
+        ]
+      }
+    ],
+    "existingRule": "dynamic keymap get layer count"
+  },
+  {
+    "id": "hidpp-battery-status",
+    "subjects": [
+      "GetBatteryLevelStatus"
+    ],
+    "meaning": "Queries battery charge level and charging status.",
+    "evidence": [
+      {
+        "source": "hidpp",
+        "path": "src/libhidpp/hidpp20/IBatteryLevelStatus.h",
+        "sha256": "f1acae72370a1789ea0f2b945247dc247bcf3ac0ca363fd49b286d564328ea5a",
+        "lines": [
+          39,
+          43
+        ]
+      },
+      {
+        "source": "hidpp",
+        "path": "src/libhidpp/hidpp20/IBatteryLevelStatus.cpp",
+        "sha256": "b20d63529bd6ab08b4c4dca9383c48a92b00e502dce8cd60d46671dd0111f04c",
+        "lines": [
+          31,
+          35
+        ]
+      },
+      {
+        "source": "solaar",
+        "path": "tests/logitech_receiver/test_hidpp20_simple.py",
+        "sha256": "d894b6bbe2b324b06ab1ea9317e646a88e9f4108cbd4d158eda3085b1de8371d",
+        "lines": [
+          91,
+          100
+        ]
+      },
+      {
+        "source": "solaar",
+        "path": "lib/logitech_receiver/hidpp20_constants.py",
+        "sha256": "a6010b0053d992ef9f6d4604dca5ecfda961367d71422c05b6c50606c7a17e5d",
+        "lines": [
+          53,
+          53
+        ]
+      }
+    ],
+    "decodedMatch": {
+      "featureId": 4096,
+      "functionId": 0
+    }
+  },
+  {
+    "id": "hidpp-battery-capability",
+    "subjects": [
+      "GetBatteryCapability"
+    ],
+    "meaning": "Queries the battery capabilities reported by the device.",
+    "evidence": [
+      {
+        "source": "hidpp",
+        "path": "src/libhidpp/hidpp20/IBatteryLevelStatus.h",
+        "sha256": "f1acae72370a1789ea0f2b945247dc247bcf3ac0ca363fd49b286d564328ea5a",
+        "lines": [
+          39,
+          44
+        ]
+      },
+      {
+        "source": "hidpp",
+        "path": "src/libhidpp/hidpp20/IBatteryLevelStatus.cpp",
+        "sha256": "b20d63529bd6ab08b4c4dca9383c48a92b00e502dce8cd60d46671dd0111f04c",
+        "lines": [
+          37,
+          46
+        ]
+      },
+      {
+        "source": "logitech-archive",
+        "path": "logitech_hidpp_2.0_specification_draft_2012-06-04.pdf",
+        "sha256": "c3d642248df91ee2d00420c359e4693ea36384b63d308abbc45bb4838919e58b",
+        "page": 9
+      }
+    ],
+    "decodedMatch": {
+      "featureId": 4096,
+      "functionId": 1
+    }
+  },
+  {
+    "id": "wraith-prism-zone-color",
+    "subjects": [
+      "sendColors",
+      "sendColorPacket"
+    ],
+    "meaning": "The AMD Wraith Prism plugin sends RGB color values for a selected lighting zone.",
+    "evidence": [
+      {
+        "source": "signalrgb",
+        "path": "Plugins/AMD/AMD_Wraith_Prism.js",
+        "sha256": "d46d1feae4a7f6ca48563706e06e897c99f4177d70c4a081f99f7d4a0b043b59",
+        "lines": [
+          56,
+          72
+        ]
+      },
+      {
+        "source": "signalrgb",
+        "path": "Plugins/AMD/AMD_Wraith_Prism.js",
+        "sha256": "d46d1feae4a7f6ca48563706e06e897c99f4177d70c4a081f99f7d4a0b043b59",
+        "lines": [
+          82,
+          89
+        ]
+      }
+    ],
+    "missing": "Find a labeled lighting report with interface and report ID, plus a contrasting setup report for this device."
+  },
+  {
+    "id": "hidpp-wheel-getWheelCapability",
+    "subjects": [
+      "getWheelCapability"
+    ],
+    "meaning": "Query high-resolution wheel capabilities",
+    "evidence": [
+      {
+        "source": "logitech-archive",
+        "path": "x2121_hires_wheel.pdf",
+        "sha256": "83150f653a2605a517b1547a46ac568c0681c51c53963b8509863492a4fee7c2",
+        "page": 2
+      },
+      {
+        "source": "solaar",
+        "path": "lib/logitech_receiver/hidpp20.py",
+        "sha256": "b6dfbd88bba8dcbf6b3eb2de5ea1345c2b02f56a67e23799a1b2a5c7f635aaa7",
+        "lines": [
+          2030,
+          2033
+        ]
+      }
+    ],
+    "category": "scrolling",
+    "risk": "low",
+    "decodedMatch": {
+      "featureId": 8481,
+      "functionId": 0
+    }
+  },
+  {
+    "id": "hidpp-wheel-getWheelMode",
+    "subjects": [
+      "getWheelMode"
+    ],
+    "meaning": "Query high-resolution wheel mode",
+    "evidence": [
+      {
+        "source": "logitech-archive",
+        "path": "x2121_hires_wheel.pdf",
+        "sha256": "83150f653a2605a517b1547a46ac568c0681c51c53963b8509863492a4fee7c2",
+        "page": 2
+      },
+      {
+        "source": "solaar",
+        "path": "lib/logitech_receiver/hidpp20.py",
+        "sha256": "b6dfbd88bba8dcbf6b3eb2de5ea1345c2b02f56a67e23799a1b2a5c7f635aaa7",
+        "lines": [
+          2030,
+          2033
+        ]
+      }
+    ],
+    "category": "scrolling",
+    "risk": "low",
+    "decodedMatch": {
+      "featureId": 8481,
+      "functionId": 1
+    }
+  },
+  {
+    "id": "hidpp-wheel-setWheelMode",
+    "subjects": [
+      "setWheelMode"
+    ],
+    "meaning": "Change high-resolution wheel mode",
+    "evidence": [
+      {
+        "source": "logitech-archive",
+        "path": "x2121_hires_wheel.pdf",
+        "sha256": "83150f653a2605a517b1547a46ac568c0681c51c53963b8509863492a4fee7c2",
+        "page": 3
+      }
+    ],
+    "category": "scrolling",
+    "risk": "medium",
+    "decodedMatch": {
+      "featureId": 8481,
+      "functionId": 2
+    }
+  },
+  {
+    "id": "hidpp-wheel-getRatchetSwitchState",
+    "subjects": [
+      "getRatchetSwitchState"
+    ],
+    "meaning": "Query high-resolution wheel ratchet switch state",
+    "evidence": [
+      {
+        "source": "logitech-archive",
+        "path": "x2121_hires_wheel.pdf",
+        "sha256": "83150f653a2605a517b1547a46ac568c0681c51c53963b8509863492a4fee7c2",
+        "page": 4
+      },
+      {
+        "source": "solaar",
+        "path": "lib/logitech_receiver/hidpp20.py",
+        "sha256": "b6dfbd88bba8dcbf6b3eb2de5ea1345c2b02f56a67e23799a1b2a5c7f635aaa7",
+        "lines": [
+          2030,
+          2033
+        ]
+      }
+    ],
+    "category": "scrolling",
+    "risk": "low",
+    "decodedMatch": {
+      "featureId": 8481,
+      "functionId": 3
+    }
+  },
+  {
+    "id": "doc-3-1",
+    "subjects": [
+      "GetFwInfo"
+    ],
+    "meaning": "Query firmware entity version information",
+    "evidence": [
+      {
+        "source": "logitech-archive",
+        "path": "logitech_hidpp_2.0_specification_draft_2012-06-04.pdf",
+        "sha256": "c3d642248df91ee2d00420c359e4693ea36384b63d308abbc45bb4838919e58b",
+        "page": 7
+      }
+    ],
+    "category": "identity",
+    "risk": "low",
+    "decodedMatch": {
+      "featureId": 3,
+      "functionId": 1
+    }
+  },
+  {
+    "id": "doc-5-0",
+    "subjects": [
+      "GetCount"
+    ],
+    "meaning": "Query device name length",
+    "evidence": [
+      {
+        "source": "logitech-archive",
+        "path": "logitech_hidpp_2.0_specification_draft_2012-06-04.pdf",
+        "sha256": "c3d642248df91ee2d00420c359e4693ea36384b63d308abbc45bb4838919e58b",
+        "page": 8
+      }
+    ],
+    "category": "identity",
+    "risk": "low",
+    "decodedMatch": {
+      "featureId": 5,
+      "functionId": 0
+    }
+  },
+  {
+    "id": "doc-5-1",
+    "subjects": [
+      "GetDeviceName"
+    ],
+    "meaning": "Query a segment of the device name",
+    "evidence": [
+      {
+        "source": "logitech-archive",
+        "path": "logitech_hidpp_2.0_specification_draft_2012-06-04.pdf",
+        "sha256": "c3d642248df91ee2d00420c359e4693ea36384b63d308abbc45bb4838919e58b",
+        "page": 8
+      }
+    ],
+    "category": "identity",
+    "risk": "low",
+    "decodedMatch": {
+      "featureId": 5,
+      "functionId": 1
+    }
+  },
+  {
+    "id": "doc-4301-0",
+    "subjects": [
+      "SetLightMeasure"
+    ],
+    "meaning": "Configure ambient-light measurement reporting",
+    "evidence": [
+      {
+        "source": "logitech-archive",
+        "path": "4301_k750_solarkeyboard_lightandbattery.pdf",
+        "sha256": "b98ea5a60cdb0faeaeb93c04a2e313ce9c320b38436f924676571436bb7af093",
+        "page": 1
+      }
+    ],
+    "category": "telemetry",
+    "risk": "low",
+    "decodedMatch": {
+      "featureId": 17153,
+      "functionId": 0
+    }
+  }
+]

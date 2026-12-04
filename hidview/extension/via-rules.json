@@ -1,0 +1,908 @@
+[
+  {
+    "protocol": "VIA",
+    "meaning": "get protocol version",
+    "pattern": {
+      "bytes": [
+        1
+      ],
+      "offset": 0
+    },
+    "requires": {
+      "confirmedProtocolVersion": 13,
+      "confirmedViaChannel": true,
+      "deviceKind": "keyboard",
+      "standardViaHandler": true,
+      "usage": 97
+    },
+    "direction": "output",
+    "reportId": null,
+    "usagePage": null,
+    "vid": null,
+    "risk": "low",
+    "confidence": "medium",
+    "evidence": {
+      "path": "quantum/via.h",
+      "sha256": "fdf2231eb0ba8699019b973ba68b685a9782b2fff87be6827bd899e299b76b1a",
+      "source": "qmk"
+    },
+    "line": 54
+  },
+  {
+    "protocol": "VIA",
+    "meaning": "dynamic keymap get layer count",
+    "pattern": {
+      "bytes": [
+        17
+      ],
+      "exactPayloadLength": 32,
+      "fields": [],
+      "offset": 0
+    },
+    "requires": {
+      "confirmedProtocolVersion": 13,
+      "confirmedViaChannel": true,
+      "deviceKind": "keyboard",
+      "standardViaHandler": true,
+      "usage": 97
+    },
+    "direction": "output",
+    "reportId": 0,
+    "usagePage": 65376,
+    "vid": null,
+    "risk": "low",
+    "confidence": "medium",
+    "evidence": {
+      "path": "quantum/via.h",
+      "sha256": "fdf2231eb0ba8699019b973ba68b685a9782b2fff87be6827bd899e299b76b1a",
+      "source": "qmk"
+    },
+    "line": 71
+  },
+  {
+    "protocol": "VIA",
+    "meaning": "Query keyboard uptime",
+    "pattern": {
+      "bytes": [
+        2,
+        1
+      ],
+      "offset": 0
+    },
+    "requires": {
+      "confirmedProtocolVersion": 13,
+      "confirmedViaChannel": true,
+      "deviceKind": "keyboard",
+      "standardViaHandler": true,
+      "usage": 97
+    },
+    "direction": "output",
+    "reportId": null,
+    "usagePage": null,
+    "vid": null,
+    "risk": "low",
+    "confidence": "medium",
+    "evidence": {
+      "path": "quantum/via.h",
+      "sha256": "fdf2231eb0ba8699019b973ba68b685a9782b2fff87be6827bd899e299b76b1a",
+      "source": "qmk"
+    },
+    "line": 79
+  },
+  {
+    "protocol": "VIA",
+    "meaning": "Query keyboard layout options",
+    "pattern": {
+      "bytes": [
+        2,
+        2
+      ],
+      "exactPayloadLength": 32,
+      "fields": [],
+      "offset": 0
+    },
+    "requires": {
+      "confirmedProtocolVersion": 13,
+      "confirmedViaChannel": true,
+      "deviceKind": "keyboard",
+      "standardViaHandler": true,
+      "usage": 97
+    },
+    "direction": "output",
+    "reportId": 0,
+    "usagePage": 65376,
+    "vid": null,
+    "risk": "low",
+    "confidence": "medium",
+    "evidence": {
+      "path": "quantum/via.h",
+      "sha256": "fdf2231eb0ba8699019b973ba68b685a9782b2fff87be6827bd899e299b76b1a",
+      "source": "qmk"
+    },
+    "line": 81
+  },
+  {
+    "protocol": "VIA",
+    "meaning": "Query keyboard firmware version",
+    "pattern": {
+      "bytes": [
+        2,
+        4
+      ],
+      "offset": 0
+    },
+    "requires": {
+      "confirmedProtocolVersion": 13,
+      "confirmedViaChannel": true,
+      "deviceKind": "keyboard",
+      "standardViaHandler": true,
+      "usage": 97
+    },
+    "direction": "output",
+    "reportId": null,
+    "usagePage": null,
+    "vid": null,
+    "risk": "low",
+    "confidence": "medium",
+    "evidence": {
+      "path": "quantum/via.h",
+      "sha256": "fdf2231eb0ba8699019b973ba68b685a9782b2fff87be6827bd899e299b76b1a",
+      "source": "qmk"
+    },
+    "line": 83
+  },
+  {
+    "protocol": "VIA",
+    "meaning": "get backlight brightness",
+    "pattern": {
+      "bytes": [
+        8,
+        1,
+        1
+      ],
+      "offset": 0
+    },
+    "requires": {
+      "confirmedProtocolVersion": 13,
+      "confirmedViaChannel": true,
+      "standardQmkLightingChannel": "backlight"
+    },
+    "direction": "output",
+    "reportId": null,
+    "usagePage": null,
+    "vid": null,
+    "risk": "low",
+    "confidence": "medium",
+    "evidence": {
+      "path": "quantum/via.h",
+      "sha256": "fdf2231eb0ba8699019b973ba68b685a9782b2fff87be6827bd899e299b76b1a",
+      "source": "qmk"
+    },
+    "line": 97
+  },
+  {
+    "protocol": "VIA",
+    "meaning": "get backlight effect",
+    "pattern": {
+      "bytes": [
+        8,
+        1,
+        2
+      ],
+      "offset": 0
+    },
+    "requires": {
+      "confirmedProtocolVersion": 13,
+      "confirmedViaChannel": true,
+      "standardQmkLightingChannel": "backlight"
+    },
+    "direction": "output",
+    "reportId": null,
+    "usagePage": null,
+    "vid": null,
+    "risk": "low",
+    "confidence": "medium",
+    "evidence": {
+      "path": "quantum/via.h",
+      "sha256": "fdf2231eb0ba8699019b973ba68b685a9782b2fff87be6827bd899e299b76b1a",
+      "source": "qmk"
+    },
+    "line": 99
+  },
+  {
+    "protocol": "VIA",
+    "meaning": "set backlight brightness",
+    "pattern": {
+      "bytes": [
+        7,
+        1,
+        1
+      ],
+      "offset": 0
+    },
+    "requires": {
+      "confirmedProtocolVersion": 13,
+      "confirmedViaChannel": true,
+      "standardQmkLightingChannel": "backlight"
+    },
+    "direction": "output",
+    "reportId": null,
+    "usagePage": null,
+    "vid": null,
+    "risk": "low",
+    "confidence": "medium",
+    "evidence": {
+      "path": "quantum/via.h",
+      "sha256": "fdf2231eb0ba8699019b973ba68b685a9782b2fff87be6827bd899e299b76b1a",
+      "source": "qmk"
+    },
+    "line": 97
+  },
+  {
+    "protocol": "VIA",
+    "meaning": "set backlight effect",
+    "pattern": {
+      "bytes": [
+        7,
+        1,
+        2
+      ],
+      "offset": 0
+    },
+    "requires": {
+      "confirmedProtocolVersion": 13,
+      "confirmedViaChannel": true,
+      "standardQmkLightingChannel": "backlight"
+    },
+    "direction": "output",
+    "reportId": null,
+    "usagePage": null,
+    "vid": null,
+    "risk": "low",
+    "confidence": "medium",
+    "evidence": {
+      "path": "quantum/via.h",
+      "sha256": "fdf2231eb0ba8699019b973ba68b685a9782b2fff87be6827bd899e299b76b1a",
+      "source": "qmk"
+    },
+    "line": 99
+  },
+  {
+    "protocol": "VIA",
+    "meaning": "get rgblight brightness",
+    "pattern": {
+      "bytes": [
+        8,
+        2,
+        1
+      ],
+      "offset": 0
+    },
+    "requires": {
+      "confirmedProtocolVersion": 13,
+      "confirmedViaChannel": true,
+      "standardQmkLightingChannel": "rgblight"
+    },
+    "direction": "output",
+    "reportId": null,
+    "usagePage": null,
+    "vid": null,
+    "risk": "low",
+    "confidence": "medium",
+    "evidence": {
+      "path": "quantum/via.h",
+      "sha256": "fdf2231eb0ba8699019b973ba68b685a9782b2fff87be6827bd899e299b76b1a",
+      "source": "qmk"
+    },
+    "line": 102
+  },
+  {
+    "protocol": "VIA",
+    "meaning": "get rgblight effect",
+    "pattern": {
+      "bytes": [
+        8,
+        2,
+        2
+      ],
+      "offset": 0
+    },
+    "requires": {
+      "confirmedProtocolVersion": 13,
+      "confirmedViaChannel": true,
+      "standardQmkLightingChannel": "rgblight"
+    },
+    "direction": "output",
+    "reportId": null,
+    "usagePage": null,
+    "vid": null,
+    "risk": "low",
+    "confidence": "medium",
+    "evidence": {
+      "path": "quantum/via.h",
+      "sha256": "fdf2231eb0ba8699019b973ba68b685a9782b2fff87be6827bd899e299b76b1a",
+      "source": "qmk"
+    },
+    "line": 104
+  },
+  {
+    "protocol": "VIA",
+    "meaning": "get rgblight effect speed",
+    "pattern": {
+      "bytes": [
+        8,
+        2,
+        3
+      ],
+      "offset": 0
+    },
+    "requires": {
+      "confirmedProtocolVersion": 13,
+      "confirmedViaChannel": true,
+      "standardQmkLightingChannel": "rgblight"
+    },
+    "direction": "output",
+    "reportId": null,
+    "usagePage": null,
+    "vid": null,
+    "risk": "low",
+    "confidence": "medium",
+    "evidence": {
+      "path": "quantum/via.h",
+      "sha256": "fdf2231eb0ba8699019b973ba68b685a9782b2fff87be6827bd899e299b76b1a",
+      "source": "qmk"
+    },
+    "line": 105
+  },
+  {
+    "protocol": "VIA",
+    "meaning": "get rgblight color",
+    "pattern": {
+      "bytes": [
+        8,
+        2,
+        4
+      ],
+      "offset": 0
+    },
+    "requires": {
+      "confirmedProtocolVersion": 13,
+      "confirmedViaChannel": true,
+      "standardQmkLightingChannel": "rgblight"
+    },
+    "direction": "output",
+    "reportId": null,
+    "usagePage": null,
+    "vid": null,
+    "risk": "low",
+    "confidence": "medium",
+    "evidence": {
+      "path": "quantum/via.h",
+      "sha256": "fdf2231eb0ba8699019b973ba68b685a9782b2fff87be6827bd899e299b76b1a",
+      "source": "qmk"
+    },
+    "line": 106
+  },
+  {
+    "protocol": "VIA",
+    "meaning": "set rgblight brightness",
+    "pattern": {
+      "bytes": [
+        7,
+        2,
+        1
+      ],
+      "offset": 0
+    },
+    "requires": {
+      "confirmedProtocolVersion": 13,
+      "confirmedViaChannel": true,
+      "standardQmkLightingChannel": "rgblight"
+    },
+    "direction": "output",
+    "reportId": null,
+    "usagePage": null,
+    "vid": null,
+    "risk": "low",
+    "confidence": "medium",
+    "evidence": {
+      "path": "quantum/via.h",
+      "sha256": "fdf2231eb0ba8699019b973ba68b685a9782b2fff87be6827bd899e299b76b1a",
+      "source": "qmk"
+    },
+    "line": 102
+  },
+  {
+    "protocol": "VIA",
+    "meaning": "set rgblight effect",
+    "pattern": {
+      "bytes": [
+        7,
+        2,
+        2
+      ],
+      "offset": 0
+    },
+    "requires": {
+      "confirmedProtocolVersion": 13,
+      "confirmedViaChannel": true,
+      "standardQmkLightingChannel": "rgblight"
+    },
+    "direction": "output",
+    "reportId": null,
+    "usagePage": null,
+    "vid": null,
+    "risk": "low",
+    "confidence": "medium",
+    "evidence": {
+      "path": "quantum/via.h",
+      "sha256": "fdf2231eb0ba8699019b973ba68b685a9782b2fff87be6827bd899e299b76b1a",
+      "source": "qmk"
+    },
+    "line": 104
+  },
+  {
+    "protocol": "VIA",
+    "meaning": "set rgblight effect speed",
+    "pattern": {
+      "bytes": [
+        7,
+        2,
+        3
+      ],
+      "offset": 0
+    },
+    "requires": {
+      "confirmedProtocolVersion": 13,
+      "confirmedViaChannel": true,
+      "standardQmkLightingChannel": "rgblight"
+    },
+    "direction": "output",
+    "reportId": null,
+    "usagePage": null,
+    "vid": null,
+    "risk": "low",
+    "confidence": "medium",
+    "evidence": {
+      "path": "quantum/via.h",
+      "sha256": "fdf2231eb0ba8699019b973ba68b685a9782b2fff87be6827bd899e299b76b1a",
+      "source": "qmk"
+    },
+    "line": 105
+  },
+  {
+    "protocol": "VIA",
+    "meaning": "set rgblight color",
+    "pattern": {
+      "bytes": [
+        7,
+        2,
+        4
+      ],
+      "offset": 0
+    },
+    "requires": {
+      "confirmedProtocolVersion": 13,
+      "confirmedViaChannel": true,
+      "standardQmkLightingChannel": "rgblight"
+    },
+    "direction": "output",
+    "reportId": null,
+    "usagePage": null,
+    "vid": null,
+    "risk": "low",
+    "confidence": "medium",
+    "evidence": {
+      "path": "quantum/via.h",
+      "sha256": "fdf2231eb0ba8699019b973ba68b685a9782b2fff87be6827bd899e299b76b1a",
+      "source": "qmk"
+    },
+    "line": 106
+  },
+  {
+    "protocol": "VIA",
+    "meaning": "get rgb matrix brightness",
+    "pattern": {
+      "bytes": [
+        8,
+        3,
+        1
+      ],
+      "offset": 0
+    },
+    "requires": {
+      "confirmedProtocolVersion": 13,
+      "confirmedViaChannel": true,
+      "standardQmkLightingChannel": "rgb_matrix"
+    },
+    "direction": "output",
+    "reportId": null,
+    "usagePage": null,
+    "vid": null,
+    "risk": "low",
+    "confidence": "medium",
+    "evidence": {
+      "path": "quantum/via.h",
+      "sha256": "fdf2231eb0ba8699019b973ba68b685a9782b2fff87be6827bd899e299b76b1a",
+      "source": "qmk"
+    },
+    "line": 109
+  },
+  {
+    "protocol": "VIA",
+    "meaning": "get rgb matrix effect",
+    "pattern": {
+      "bytes": [
+        8,
+        3,
+        2
+      ],
+      "offset": 0
+    },
+    "requires": {
+      "confirmedProtocolVersion": 13,
+      "confirmedViaChannel": true,
+      "standardQmkLightingChannel": "rgb_matrix"
+    },
+    "direction": "output",
+    "reportId": null,
+    "usagePage": null,
+    "vid": null,
+    "risk": "low",
+    "confidence": "medium",
+    "evidence": {
+      "path": "quantum/via.h",
+      "sha256": "fdf2231eb0ba8699019b973ba68b685a9782b2fff87be6827bd899e299b76b1a",
+      "source": "qmk"
+    },
+    "line": 111
+  },
+  {
+    "protocol": "VIA",
+    "meaning": "get rgb matrix effect speed",
+    "pattern": {
+      "bytes": [
+        8,
+        3,
+        3
+      ],
+      "offset": 0
+    },
+    "requires": {
+      "confirmedProtocolVersion": 13,
+      "confirmedViaChannel": true,
+      "standardQmkLightingChannel": "rgb_matrix"
+    },
+    "direction": "output",
+    "reportId": null,
+    "usagePage": null,
+    "vid": null,
+    "risk": "low",
+    "confidence": "medium",
+    "evidence": {
+      "path": "quantum/via.h",
+      "sha256": "fdf2231eb0ba8699019b973ba68b685a9782b2fff87be6827bd899e299b76b1a",
+      "source": "qmk"
+    },
+    "line": 112
+  },
+  {
+    "protocol": "VIA",
+    "meaning": "get rgb matrix color",
+    "pattern": {
+      "bytes": [
+        8,
+        3,
+        4
+      ],
+      "offset": 0
+    },
+    "requires": {
+      "confirmedProtocolVersion": 13,
+      "confirmedViaChannel": true,
+      "standardQmkLightingChannel": "rgb_matrix"
+    },
+    "direction": "output",
+    "reportId": null,
+    "usagePage": null,
+    "vid": null,
+    "risk": "low",
+    "confidence": "medium",
+    "evidence": {
+      "path": "quantum/via.h",
+      "sha256": "fdf2231eb0ba8699019b973ba68b685a9782b2fff87be6827bd899e299b76b1a",
+      "source": "qmk"
+    },
+    "line": 113
+  },
+  {
+    "protocol": "VIA",
+    "meaning": "set rgb matrix brightness",
+    "pattern": {
+      "bytes": [
+        7,
+        3,
+        1
+      ],
+      "offset": 0
+    },
+    "requires": {
+      "confirmedProtocolVersion": 13,
+      "confirmedViaChannel": true,
+      "standardQmkLightingChannel": "rgb_matrix"
+    },
+    "direction": "output",
+    "reportId": null,
+    "usagePage": null,
+    "vid": null,
+    "risk": "low",
+    "confidence": "medium",
+    "evidence": {
+      "path": "quantum/via.h",
+      "sha256": "fdf2231eb0ba8699019b973ba68b685a9782b2fff87be6827bd899e299b76b1a",
+      "source": "qmk"
+    },
+    "line": 109
+  },
+  {
+    "protocol": "VIA",
+    "meaning": "set rgb matrix effect",
+    "pattern": {
+      "bytes": [
+        7,
+        3,
+        2
+      ],
+      "offset": 0
+    },
+    "requires": {
+      "confirmedProtocolVersion": 13,
+      "confirmedViaChannel": true,
+      "standardQmkLightingChannel": "rgb_matrix"
+    },
+    "direction": "output",
+    "reportId": null,
+    "usagePage": null,
+    "vid": null,
+    "risk": "low",
+    "confidence": "medium",
+    "evidence": {
+      "path": "quantum/via.h",
+      "sha256": "fdf2231eb0ba8699019b973ba68b685a9782b2fff87be6827bd899e299b76b1a",
+      "source": "qmk"
+    },
+    "line": 111
+  },
+  {
+    "protocol": "VIA",
+    "meaning": "set rgb matrix effect speed",
+    "pattern": {
+      "bytes": [
+        7,
+        3,
+        3
+      ],
+      "offset": 0
+    },
+    "requires": {
+      "confirmedProtocolVersion": 13,
+      "confirmedViaChannel": true,
+      "standardQmkLightingChannel": "rgb_matrix"
+    },
+    "direction": "output",
+    "reportId": null,
+    "usagePage": null,
+    "vid": null,
+    "risk": "low",
+    "confidence": "medium",
+    "evidence": {
+      "path": "quantum/via.h",
+      "sha256": "fdf2231eb0ba8699019b973ba68b685a9782b2fff87be6827bd899e299b76b1a",
+      "source": "qmk"
+    },
+    "line": 112
+  },
+  {
+    "protocol": "VIA",
+    "meaning": "set rgb matrix color",
+    "pattern": {
+      "bytes": [
+        7,
+        3,
+        4
+      ],
+      "offset": 0
+    },
+    "requires": {
+      "confirmedProtocolVersion": 13,
+      "confirmedViaChannel": true,
+      "standardQmkLightingChannel": "rgb_matrix"
+    },
+    "direction": "output",
+    "reportId": null,
+    "usagePage": null,
+    "vid": null,
+    "risk": "low",
+    "confidence": "medium",
+    "evidence": {
+      "path": "quantum/via.h",
+      "sha256": "fdf2231eb0ba8699019b973ba68b685a9782b2fff87be6827bd899e299b76b1a",
+      "source": "qmk"
+    },
+    "line": 113
+  },
+  {
+    "protocol": "VIA",
+    "meaning": "get led matrix brightness",
+    "pattern": {
+      "bytes": [
+        8,
+        5,
+        1
+      ],
+      "offset": 0
+    },
+    "requires": {
+      "confirmedProtocolVersion": 13,
+      "confirmedViaChannel": true,
+      "standardQmkLightingChannel": "led_matrix"
+    },
+    "direction": "output",
+    "reportId": null,
+    "usagePage": null,
+    "vid": null,
+    "risk": "low",
+    "confidence": "medium",
+    "evidence": {
+      "path": "quantum/via.h",
+      "sha256": "fdf2231eb0ba8699019b973ba68b685a9782b2fff87be6827bd899e299b76b1a",
+      "source": "qmk"
+    },
+    "line": 116
+  },
+  {
+    "protocol": "VIA",
+    "meaning": "get led matrix effect",
+    "pattern": {
+      "bytes": [
+        8,
+        5,
+        2
+      ],
+      "offset": 0
+    },
+    "requires": {
+      "confirmedProtocolVersion": 13,
+      "confirmedViaChannel": true,
+      "standardQmkLightingChannel": "led_matrix"
+    },
+    "direction": "output",
+    "reportId": null,
+    "usagePage": null,
+    "vid": null,
+    "risk": "low",
+    "confidence": "medium",
+    "evidence": {
+      "path": "quantum/via.h",
+      "sha256": "fdf2231eb0ba8699019b973ba68b685a9782b2fff87be6827bd899e299b76b1a",
+      "source": "qmk"
+    },
+    "line": 118
+  },
+  {
+    "protocol": "VIA",
+    "meaning": "get led matrix effect speed",
+    "pattern": {
+      "bytes": [
+        8,
+        5,
+        3
+      ],
+      "offset": 0
+    },
+    "requires": {
+      "confirmedProtocolVersion": 13,
+      "confirmedViaChannel": true,
+      "standardQmkLightingChannel": "led_matrix"
+    },
+    "direction": "output",
+    "reportId": null,
+    "usagePage": null,
+    "vid": null,
+    "risk": "low",
+    "confidence": "medium",
+    "evidence": {
+      "path": "quantum/via.h",
+      "sha256": "fdf2231eb0ba8699019b973ba68b685a9782b2fff87be6827bd899e299b76b1a",
+      "source": "qmk"
+    },
+    "line": 119
+  },
+  {
+    "protocol": "VIA",
+    "meaning": "set led matrix brightness",
+    "pattern": {
+      "bytes": [
+        7,
+        5,
+        1
+      ],
+      "offset": 0
+    },
+    "requires": {
+      "confirmedProtocolVersion": 13,
+      "confirmedViaChannel": true,
+      "standardQmkLightingChannel": "led_matrix"
+    },
+    "direction": "output",
+    "reportId": null,
+    "usagePage": null,
+    "vid": null,
+    "risk": "low",
+    "confidence": "medium",
+    "evidence": {
+      "path": "quantum/via.h",
+      "sha256": "fdf2231eb0ba8699019b973ba68b685a9782b2fff87be6827bd899e299b76b1a",
+      "source": "qmk"
+    },
+    "line": 116
+  },
+  {
+    "protocol": "VIA",
+    "meaning": "set led matrix effect",
+    "pattern": {
+      "bytes": [
+        7,
+        5,
+        2
+      ],
+      "offset": 0
+    },
+    "requires": {
+      "confirmedProtocolVersion": 13,
+      "confirmedViaChannel": true,
+      "standardQmkLightingChannel": "led_matrix"
+    },
+    "direction": "output",
+    "reportId": null,
+    "usagePage": null,
+    "vid": null,
+    "risk": "low",
+    "confidence": "medium",
+    "evidence": {
+      "path": "quantum/via.h",
+      "sha256": "fdf2231eb0ba8699019b973ba68b685a9782b2fff87be6827bd899e299b76b1a",
+      "source": "qmk"
+    },
+    "line": 118
+  },
+  {
+    "protocol": "VIA",
+    "meaning": "set led matrix effect speed",
+    "pattern": {
+      "bytes": [
+        7,
+        5,
+        3
+      ],
+      "offset": 0
+    },
+    "requires": {
+      "confirmedProtocolVersion": 13,
+      "confirmedViaChannel": true,
+      "standardQmkLightingChannel": "led_matrix"
+    },
+    "direction": "output",
+    "reportId": null,
+    "usagePage": null,
+    "vid": null,
+    "risk": "low",
+    "confidence": "medium",
+    "evidence": {
+      "path": "quantum/via.h",
+      "sha256": "fdf2231eb0ba8699019b973ba68b685a9782b2fff87be6827bd899e299b76b1a",
+      "source": "qmk"
+    },
+    "line": 119
+  }
+]

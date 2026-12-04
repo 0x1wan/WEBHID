@@ -1,0 +1,1020 @@
+{
+  "files": {
+    "solaar/lib/logitech_receiver/hidpp20.py": {
+      "source": "solaar",
+      "path": "lib/logitech_receiver/hidpp20.py",
+      "sha256": "b6dfbd88bba8dcbf6b3eb2de5ea1345c2b02f56a67e23799a1b2a5c7f635aaa7"
+    },
+    "solaar/tests/logitech_receiver/test_hidpp20_simple.py": {
+      "source": "solaar",
+      "path": "tests/logitech_receiver/test_hidpp20_simple.py",
+      "sha256": "d894b6bbe2b324b06ab1ea9317e646a88e9f4108cbd4d158eda3085b1de8371d"
+    },
+    "linux-hidpp-driver/drivers/hid/hid-logitech-hidpp.c": {
+      "source": "linux-hidpp-driver",
+      "path": "drivers/hid/hid-logitech-hidpp.c",
+      "sha256": "ad4e832f01b1ea47e954b94cf5c4887413c9fc7169115793ebe61a903f9bcd09"
+    },
+    "solaar/lib/logitech_receiver/settings_templates.py": {
+      "source": "solaar",
+      "path": "lib/logitech_receiver/settings_templates.py",
+      "sha256": "f1e362d5e5a704b5a7edfa5b0ece0b6a07322db5da9b468d0d86a751a1cdf46a"
+    },
+    "solaar/tests/logitech_receiver/test_setting_templates.py": {
+      "source": "solaar",
+      "path": "tests/logitech_receiver/test_setting_templates.py",
+      "sha256": "a8c31ebc5c01be4271dcfe295811bc2798242fe87fec7f47aabef5574543ff6e"
+    },
+    "openlogi-hosts/crates/openlogi-hidpp/src/feature/device_type_and_name.rs": {
+      "source": "openlogi-hosts",
+      "path": "crates/openlogi-hidpp/src/feature/device_type_and_name.rs",
+      "sha256": "20bd1570f0f3d52132d29182272988da1d2b1ebc65d1d93201cb753939b95271"
+    },
+    "openlogi-hosts/crates/openlogi-hidpp/src/feature/device_friendly_name.rs": {
+      "source": "openlogi-hosts",
+      "path": "crates/openlogi-hidpp/src/feature/device_friendly_name.rs",
+      "sha256": "0320754625c6f817d2bbf42020a0fde4561a3a4b58a1d3ac503226bee4863698"
+    },
+    "openlogi-hosts/crates/openlogi-hidpp/src/feature/device_information.rs": {
+      "source": "openlogi-hosts",
+      "path": "crates/openlogi-hidpp/src/feature/device_information.rs",
+      "sha256": "9569fa91aa51164f9d82d181be6bd373c26f89e60dbf3f05ae5944ca65faa53e"
+    },
+    "openlogi-hosts/crates/openlogi-hidpp/src/feature/battery_status.rs": {
+      "source": "openlogi-hosts",
+      "path": "crates/openlogi-hidpp/src/feature/battery_status.rs",
+      "sha256": "76df6918ae3b1f5d3b6d365bd829a198f4160c0a35d10e4a34bc4f49e0a83da1"
+    },
+    "openlogi-hosts/crates/openlogi-hidpp/src/feature/battery_voltage.rs": {
+      "source": "openlogi-hosts",
+      "path": "crates/openlogi-hidpp/src/feature/battery_voltage.rs",
+      "sha256": "331219b89af71370db6dffcdc5a2e28d3f4b16f19a831354c7fd2bfe3d5d4360"
+    },
+    "openlogi-hosts/crates/openlogi-hidpp/src/feature/unified_battery.rs": {
+      "source": "openlogi-hosts",
+      "path": "crates/openlogi-hidpp/src/feature/unified_battery.rs",
+      "sha256": "e0d9e7897c8bc7ce0ac674660d4d19421ad5e25504b045318d1e0e555289a250"
+    },
+    "openlogi-hosts/crates/openlogi-hidpp/src/feature/change_host.rs": {
+      "source": "openlogi-hosts",
+      "path": "crates/openlogi-hidpp/src/feature/change_host.rs",
+      "sha256": "e8c862506a42ea4caca7dd2ff017527fc1e735756cc3f562e7fc2be6e072e58c"
+    },
+    "openlogi-hosts/crates/openlogi-hidpp/src/feature/hosts_info.rs": {
+      "source": "openlogi-hosts",
+      "path": "crates/openlogi-hidpp/src/feature/hosts_info.rs",
+      "sha256": "4467216b1703d181f3e7701da34a793892c2e0816459b90ec163842647b1fa31"
+    },
+    "openlogi-hosts/crates/openlogi-hidpp/src/feature/fn_inversion.rs": {
+      "source": "openlogi-hosts",
+      "path": "crates/openlogi-hidpp/src/feature/fn_inversion.rs",
+      "sha256": "67c211c507e3e4ab13756211998a1aad26507fbd861b018ac316ec74eda2b7cb"
+    },
+    "solaar/tests/logitech_receiver/test_hidpp20_complex.py": {
+      "source": "solaar",
+      "path": "tests/logitech_receiver/test_hidpp20_complex.py",
+      "sha256": "32e3dc224fd08ba8a816aafc1883d5fd8fe74eb97534f825e9067f48e60a5d04"
+    },
+    "openlogi-hosts/crates/openlogi-hidpp/src/feature/backlight.rs": {
+      "source": "openlogi-hosts",
+      "path": "crates/openlogi-hidpp/src/feature/backlight.rs",
+      "sha256": "0194ca74f712df86d7d1b0b1edcd04cdec0d3e5e04211afae5ef7bb054f41030"
+    },
+    "hidpp/src/libhidpp/hidpp20/IBatteryLevelStatus.cpp": {
+      "source": "hidpp",
+      "path": "src/libhidpp/hidpp20/IBatteryLevelStatus.cpp",
+      "sha256": "b20d63529bd6ab08b4c4dca9383c48a92b00e502dce8cd60d46671dd0111f04c"
+    },
+    "exo-mx/Docs/Logitech MX Keys.md": {
+      "source": "exo-mx",
+      "path": "Docs/Logitech MX Keys.md",
+      "sha256": "918434f7824759e19905bb2e76ca138c053b716d1bf65fdd643c5ad39f79408e"
+    },
+    "openlogi-hosts/crates/openlogi-hidpp/src/feature/disable_keys.rs": {
+      "source": "openlogi-hosts",
+      "path": "crates/openlogi-hidpp/src/feature/disable_keys.rs",
+      "sha256": "b99f0ed0535f9d1d0af142fc8ee6e6dd8be342f03c3746ed54f3bd935aac3fa7"
+    }
+  },
+  "features": [
+    {
+      "featureId": 5,
+      "category": "identity",
+      "sources": [
+        "openlogi-hosts/crates/openlogi-hidpp/src/feature/device_type_and_name.rs",
+        "solaar/lib/logitech_receiver/hidpp20.py",
+        "solaar/tests/logitech_receiver/test_hidpp20_simple.py",
+        "linux-hidpp-driver/drivers/hid/hid-logitech-hidpp.c"
+      ],
+      "operations": [
+        {
+          "function": 0,
+          "meaning": "Query device name length",
+          "minimumBytes": 1,
+          "fields": [
+            {
+              "name": "nameLengthBytes",
+              "byteOffset": 0,
+              "type": "uint8"
+            }
+          ],
+          "candidates": [
+            "get_name"
+          ]
+        },
+        {
+          "function": 1,
+          "meaning": "Read device name fragment",
+          "minimumBytes": 1,
+          "fields": [
+            {
+              "name": "fragment",
+              "byteOffset": 0,
+              "type": "bytes",
+              "limit": "remaining declared name bytes"
+            }
+          ],
+          "candidates": [
+            "get_name"
+          ],
+          "requestFields": [
+            {
+              "name": "offset",
+              "byteOffset": 0,
+              "type": "uint8"
+            }
+          ]
+        },
+        {
+          "function": 2,
+          "meaning": "Read device type",
+          "minimumBytes": 1,
+          "fields": [
+            {
+              "name": "deviceTypeCode",
+              "byteOffset": 0,
+              "type": "uint8"
+            }
+          ],
+          "candidates": [
+            "get_kind"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": 7,
+      "category": "identity",
+      "sources": [
+        "openlogi-hosts/crates/openlogi-hidpp/src/feature/device_friendly_name.rs",
+        "solaar/lib/logitech_receiver/hidpp20.py",
+        "solaar/tests/logitech_receiver/test_hidpp20_simple.py"
+      ],
+      "operations": [
+        {
+          "function": 0,
+          "meaning": "Query friendly name lengths",
+          "minimumBytes": 1,
+          "fields": [
+            {
+              "name": "nameLengthBytes",
+              "byteOffset": 0,
+              "type": "uint8"
+            },
+            {
+              "name": "maximumNameLength",
+              "byteOffset": 1,
+              "type": "uint8",
+              "optional": true
+            },
+            {
+              "name": "defaultNameLength",
+              "byteOffset": 2,
+              "type": "uint8",
+              "optional": true
+            }
+          ],
+          "candidates": [
+            "get_friendly_name"
+          ]
+        },
+        {
+          "function": 1,
+          "meaning": "Read current friendly name fragment",
+          "minimumBytes": 2,
+          "fields": [
+            {
+              "name": "echoedOffset",
+              "byteOffset": 0,
+              "type": "uint8"
+            },
+            {
+              "name": "fragment",
+              "byteOffset": 1,
+              "type": "bytes",
+              "limit": "remaining declared name bytes",
+              "maxBytes": 15
+            }
+          ],
+          "candidates": [
+            "get_friendly_name"
+          ],
+          "constraints": {
+            "echoRequest": [
+              {
+                "replyOffset": 0,
+                "requestOffset": 0
+              }
+            ]
+          },
+          "requestFields": [
+            {
+              "name": "offset",
+              "byteOffset": 0,
+              "type": "uint8"
+            }
+          ]
+        },
+        {
+          "function": 2,
+          "meaning": "Read default friendly name fragment",
+          "minimumBytes": 2,
+          "fields": [
+            {
+              "name": "echoedOffset",
+              "byteOffset": 0,
+              "type": "uint8"
+            },
+            {
+              "name": "fragment",
+              "byteOffset": 1,
+              "type": "bytes",
+              "limit": "remaining declared name bytes",
+              "maxBytes": 15
+            }
+          ],
+          "candidates": [],
+          "constraints": {
+            "echoRequest": [
+              {
+                "replyOffset": 0,
+                "requestOffset": 0
+              }
+            ]
+          },
+          "requestFields": [
+            {
+              "name": "offset",
+              "byteOffset": 0,
+              "type": "uint8"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": 3,
+      "category": "identity",
+      "sources": [
+        "openlogi-hosts/crates/openlogi-hidpp/src/feature/device_information.rs",
+        "solaar/lib/logitech_receiver/hidpp20.py",
+        "solaar/tests/logitech_receiver/test_hidpp20_simple.py",
+        "linux-hidpp-driver/drivers/hid/hid-logitech-hidpp.c"
+      ],
+      "operations": [
+        {
+          "function": 0,
+          "meaning": "Read device identity record",
+          "minimumBytes": 13,
+          "fields": [
+            {
+              "name": "firmwareEntityCount",
+              "byteOffset": 0,
+              "type": "uint8"
+            },
+            {
+              "name": "unitId",
+              "byteOffset": 1,
+              "type": "bytes",
+              "length": 4
+            },
+            {
+              "name": "transportMask",
+              "byteOffset": 6,
+              "type": "uint8"
+            },
+            {
+              "name": "modelId",
+              "byteOffset": 7,
+              "type": "bytes",
+              "length": 6
+            }
+          ],
+          "candidates": [
+            "get_ids"
+          ]
+        },
+        {
+          "function": 2,
+          "meaning": "Read device serial number",
+          "minimumBytes": 12,
+          "fields": [
+            {
+              "name": "serialBytes",
+              "byteOffset": 0,
+              "type": "bytes",
+              "length": 12
+            }
+          ],
+          "candidates": [],
+          "scope": {
+            "serialNumberCapability": true
+          }
+        }
+      ]
+    },
+    {
+      "featureId": 4096,
+      "category": "power",
+      "sources": [
+        "openlogi-hosts/crates/openlogi-hidpp/src/feature/battery_status.rs",
+        "solaar/lib/logitech_receiver/hidpp20.py",
+        "solaar/tests/logitech_receiver/test_hidpp20_simple.py",
+        "linux-hidpp-driver/drivers/hid/hid-logitech-hidpp.c",
+        "hidpp/src/libhidpp/hidpp20/IBatteryLevelStatus.cpp"
+      ],
+      "operations": [
+        {
+          "function": 0,
+          "meaning": "Read legacy battery level and status",
+          "minimumBytes": 3,
+          "fields": [
+            {
+              "name": "reportedPercent",
+              "byteOffset": 0,
+              "type": "uint8",
+              "zeroMeans": "not reported by Solaar"
+            },
+            {
+              "name": "nextReportedLevel",
+              "byteOffset": 1,
+              "type": "uint8"
+            },
+            {
+              "name": "statusCode",
+              "byteOffset": 2,
+              "type": "uint8"
+            }
+          ],
+          "candidates": [
+            "get_battery_status"
+          ]
+        },
+        {
+          "function": 1,
+          "meaning": "Query legacy battery capabilities",
+          "minimumBytes": 2,
+          "fields": [
+            {
+              "name": "reportedLevelCount",
+              "type": "uint8",
+              "byteOffset": 0
+            },
+            {
+              "name": "capabilityFlags",
+              "type": "uint8",
+              "byteOffset": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": 4097,
+      "category": "power",
+      "sources": [
+        "openlogi-hosts/crates/openlogi-hidpp/src/feature/battery_voltage.rs",
+        "solaar/lib/logitech_receiver/hidpp20.py",
+        "solaar/tests/logitech_receiver/test_hidpp20_simple.py",
+        "linux-hidpp-driver/drivers/hid/hid-logitech-hidpp.c"
+      ],
+      "operations": [
+        {
+          "function": 0,
+          "meaning": "Read battery voltage",
+          "minimumBytes": 3,
+          "fields": [
+            {
+              "name": "millivolts",
+              "byteOffset": 0,
+              "type": "uint16be"
+            },
+            {
+              "name": "chargeFlags",
+              "byteOffset": 2,
+              "type": "uint8"
+            }
+          ],
+          "candidates": [
+            "get_battery_voltage"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": 4100,
+      "category": "power",
+      "sources": [
+        "openlogi-hosts/crates/openlogi-hidpp/src/feature/unified_battery.rs",
+        "solaar/lib/logitech_receiver/hidpp20.py",
+        "solaar/tests/logitech_receiver/test_hidpp20_simple.py",
+        "linux-hidpp-driver/drivers/hid/hid-logitech-hidpp.c",
+        "exo-mx/Docs/Logitech MX Keys.md"
+      ],
+      "operations": [
+        {
+          "function": 0,
+          "meaning": "Query unified battery capabilities",
+          "minimumBytes": 2,
+          "fields": [
+            {
+              "name": "supportedLevelsMask",
+              "byteOffset": 0,
+              "type": "uint8"
+            },
+            {
+              "name": "rechargeable",
+              "byteOffset": 1,
+              "type": "uint8",
+              "mask": 1
+            },
+            {
+              "name": "reportsPercentage",
+              "byteOffset": 1,
+              "type": "uint8",
+              "mask": 2
+            }
+          ],
+          "candidates": []
+        },
+        {
+          "function": 1,
+          "meaning": "Read unified battery status",
+          "minimumBytes": 3,
+          "fields": [
+            {
+              "name": "stateOfCharge",
+              "byteOffset": 0,
+              "type": "uint8",
+              "semanticRequires": "percentage capability confirmed"
+            },
+            {
+              "name": "levelFlags",
+              "byteOffset": 1,
+              "type": "uint8",
+              "semanticRequires": "mask with supported level bits"
+            },
+            {
+              "name": "chargingStatusCode",
+              "byteOffset": 2,
+              "type": "uint8"
+            }
+          ],
+          "candidates": [
+            "get_battery_unified"
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": 6164,
+      "category": "host selection",
+      "sources": [
+        "openlogi-hosts/crates/openlogi-hidpp/src/feature/change_host.rs",
+        "solaar/lib/logitech_receiver/settings_templates.py",
+        "solaar/tests/logitech_receiver/test_setting_templates.py"
+      ],
+      "operations": [
+        {
+          "function": 0,
+          "meaning": "Query host slot count and current slot",
+          "minimumBytes": 2,
+          "fields": [
+            {
+              "name": "hostCount",
+              "byteOffset": 0,
+              "type": "uint8"
+            },
+            {
+              "name": "currentSlot",
+              "byteOffset": 1,
+              "type": "uint8"
+            },
+            {
+              "name": "switchCapabilities",
+              "byteOffset": 2,
+              "type": "uint8",
+              "optional": true
+            }
+          ],
+          "candidates": []
+        },
+        {
+          "function": 2,
+          "meaning": "Read host slot cookies",
+          "minimumBytes": 1,
+          "fields": [
+            {
+              "name": "cookies",
+              "byteOffset": 0,
+              "type": "bytes",
+              "limit": "confirmed host count"
+            }
+          ],
+          "candidates": [],
+          "scope": {
+            "knownHostCount": true
+          }
+        }
+      ]
+    },
+    {
+      "featureId": 6165,
+      "category": "host information",
+      "sources": [
+        "openlogi-hosts/crates/openlogi-hidpp/src/feature/hosts_info.rs",
+        "solaar/lib/logitech_receiver/hidpp20.py",
+        "solaar/tests/logitech_receiver/test_hidpp20_simple.py"
+      ],
+      "operations": [
+        {
+          "function": 0,
+          "meaning": "Query host information capabilities",
+          "minimumBytes": 4,
+          "fields": [
+            {
+              "name": "hostCapabilities",
+              "byteOffset": 0,
+              "type": "uint8"
+            },
+            {
+              "name": "descriptorCapabilities",
+              "byteOffset": 1,
+              "type": "uint8"
+            },
+            {
+              "name": "hostCount",
+              "byteOffset": 2,
+              "type": "uint8"
+            },
+            {
+              "name": "currentSlot",
+              "byteOffset": 3,
+              "type": "uint8"
+            }
+          ],
+          "candidates": [
+            "get_host_names"
+          ]
+        },
+        {
+          "function": 1,
+          "meaning": "Query host slot metadata",
+          "minimumBytes": 6,
+          "fields": [
+            {
+              "name": "returnedSlot",
+              "byteOffset": 0,
+              "type": "uint8"
+            },
+            {
+              "name": "pairingStatus",
+              "byteOffset": 1,
+              "type": "uint8"
+            },
+            {
+              "name": "busType",
+              "byteOffset": 2,
+              "type": "uint8"
+            },
+            {
+              "name": "descriptorPageCount",
+              "byteOffset": 3,
+              "type": "uint8"
+            },
+            {
+              "name": "nameLengthBytes",
+              "byteOffset": 4,
+              "type": "uint8"
+            },
+            {
+              "name": "maximumNameLength",
+              "byteOffset": 5,
+              "type": "uint8"
+            }
+          ],
+          "candidates": [
+            "get_host_names"
+          ],
+          "requestFields": [
+            {
+              "name": "slot",
+              "byteOffset": 0,
+              "type": "uint8"
+            }
+          ]
+        },
+        {
+          "function": 2,
+          "meaning": "Read one host descriptor page",
+          "minimumBytes": 16,
+          "fields": [
+            {
+              "name": "returnedSlot",
+              "byteOffset": 0,
+              "type": "uint8"
+            },
+            {
+              "name": "descriptorHeader",
+              "byteOffset": 1,
+              "type": "uint8"
+            },
+            {
+              "name": "descriptorBody",
+              "byteOffset": 2,
+              "type": "bytes",
+              "length": 14
+            }
+          ],
+          "candidates": [],
+          "requestFields": [
+            {
+              "name": "slot",
+              "byteOffset": 0,
+              "type": "uint8"
+            },
+            {
+              "name": "page",
+              "byteOffset": 1,
+              "type": "uint8"
+            }
+          ],
+          "scope": {
+            "featureVersion": 2
+          }
+        },
+        {
+          "function": 3,
+          "meaning": "Read a fragment of a host name",
+          "minimumBytes": 3,
+          "fields": [
+            {
+              "name": "returnedSlot",
+              "byteOffset": 0,
+              "type": "uint8"
+            },
+            {
+              "name": "returnedOffset",
+              "byteOffset": 1,
+              "type": "uint8"
+            },
+            {
+              "name": "fragment",
+              "byteOffset": 2,
+              "type": "bytes",
+              "maxBytes": 14,
+              "limit": "remaining declared host name bytes"
+            }
+          ],
+          "candidates": [
+            "get_host_names"
+          ],
+          "constraints": {
+            "requireReturnedSlotAndOffsetMatchExplicitRequest": true
+          },
+          "requestFields": [
+            {
+              "name": "slot",
+              "byteOffset": 0,
+              "type": "uint8"
+            },
+            {
+              "name": "offset",
+              "byteOffset": 1,
+              "type": "uint8"
+            }
+          ]
+        },
+        {
+          "function": 7,
+          "meaning": "Read host operating system version",
+          "minimumBytes": 7,
+          "fields": [
+            {
+              "name": "returnedSlot",
+              "byteOffset": 0,
+              "type": "uint8"
+            },
+            {
+              "name": "osType",
+              "byteOffset": 1,
+              "type": "uint8"
+            },
+            {
+              "name": "major",
+              "byteOffset": 2,
+              "type": "uint8"
+            },
+            {
+              "name": "minor",
+              "byteOffset": 3,
+              "type": "uint16be"
+            },
+            {
+              "name": "patch",
+              "byteOffset": 5,
+              "type": "uint16be"
+            }
+          ],
+          "candidates": [],
+          "requestFields": [
+            {
+              "name": "slot",
+              "byteOffset": 0,
+              "type": "uint8"
+            }
+          ],
+          "scope": {
+            "featureVersion": 2
+          }
+        }
+      ]
+    },
+    {
+      "featureId": 16544,
+      "category": "keyboard",
+      "sources": [
+        "openlogi-hosts/crates/openlogi-hidpp/src/feature/fn_inversion.rs"
+      ],
+      "operations": [
+        {
+          "function": 0,
+          "meaning": "Query Fn inversion for feature 0x40a0",
+          "minimumBytes": 1,
+          "fields": [
+            {
+              "name": "stateCode",
+              "byteOffset": 0,
+              "type": "uint8",
+              "mask": 15
+            }
+          ],
+          "candidates": []
+        }
+      ]
+    },
+    {
+      "featureId": 16546,
+      "category": "keyboard",
+      "sources": [
+        "openlogi-hosts/crates/openlogi-hidpp/src/feature/fn_inversion.rs",
+        "solaar/lib/logitech_receiver/hidpp20.py",
+        "solaar/tests/logitech_receiver/test_hidpp20_simple.py"
+      ],
+      "operations": [
+        {
+          "function": 0,
+          "meaning": "Query Fn inversion for feature 0x40a2",
+          "minimumBytes": 2,
+          "fields": [
+            {
+              "name": "currentFnInversion",
+              "byteOffset": 0,
+              "type": "uint8",
+              "mask": 1
+            },
+            {
+              "name": "defaultFnInversion",
+              "byteOffset": 1,
+              "type": "uint8",
+              "mask": 1
+            }
+          ],
+          "candidates": []
+        }
+      ]
+    },
+    {
+      "featureId": 16547,
+      "category": "keyboard",
+      "sources": [
+        "openlogi-hosts/crates/openlogi-hidpp/src/feature/fn_inversion.rs"
+      ],
+      "operations": [
+        {
+          "function": 0,
+          "meaning": "Query Fn inversion for a host slot",
+          "minimumBytes": 4,
+          "fields": [
+            {
+              "name": "returnedHost",
+              "byteOffset": 0,
+              "type": "uint8"
+            },
+            {
+              "name": "currentState",
+              "byteOffset": 1,
+              "type": "uint8"
+            },
+            {
+              "name": "defaultState",
+              "byteOffset": 2,
+              "type": "uint8"
+            },
+            {
+              "name": "capabilities",
+              "byteOffset": 3,
+              "type": "uint8"
+            }
+          ],
+          "candidates": [],
+          "requestFields": [
+            {
+              "name": "slot",
+              "byteOffset": 0,
+              "type": "uint8"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "featureId": 6530,
+      "category": "lighting",
+      "sources": [
+        "openlogi-hosts/crates/openlogi-hidpp/src/feature/backlight.rs",
+        "solaar/lib/logitech_receiver/hidpp20.py",
+        "solaar/tests/logitech_receiver/test_hidpp20_complex.py"
+      ],
+      "operations": [
+        {
+          "function": 0,
+          "meaning": "Read keyboard backlight configuration",
+          "minimumBytes": 14,
+          "fields": [
+            {
+              "name": "enabled",
+              "byteOffset": 0,
+              "type": "uint8",
+              "mask": 1
+            },
+            {
+              "name": "rawOptions",
+              "byteOffset": 1,
+              "type": "uint16le"
+            },
+            {
+              "name": "effectMask",
+              "byteOffset": 3,
+              "type": "uint16le"
+            },
+            {
+              "name": "level",
+              "byteOffset": 5,
+              "type": "uint8"
+            },
+            {
+              "name": "handsOutDuration",
+              "byteOffset": 6,
+              "type": "uint16le"
+            },
+            {
+              "name": "handsInDuration",
+              "byteOffset": 8,
+              "type": "uint16le"
+            },
+            {
+              "name": "poweredDuration",
+              "byteOffset": 10,
+              "type": "uint16le"
+            },
+            {
+              "name": "unpoweredDuration",
+              "byteOffset": 12,
+              "type": "uint16le"
+            }
+          ],
+          "scope": {
+            "featureVersion": 3
+          }
+        },
+        {
+          "function": 2,
+          "meaning": "Read keyboard backlight status",
+          "minimumBytes": 12,
+          "fields": [
+            {
+              "name": "levelCount",
+              "byteOffset": 0,
+              "type": "uint8"
+            },
+            {
+              "name": "currentLevel",
+              "byteOffset": 1,
+              "type": "uint8"
+            },
+            {
+              "name": "status",
+              "byteOffset": 2,
+              "type": "uint8"
+            },
+            {
+              "name": "effect",
+              "byteOffset": 3,
+              "type": "uint8"
+            },
+            {
+              "name": "handsOutDuration",
+              "byteOffset": 4,
+              "type": "uint16le"
+            },
+            {
+              "name": "handsInDuration",
+              "byteOffset": 6,
+              "type": "uint16le"
+            },
+            {
+              "name": "poweredDuration",
+              "byteOffset": 8,
+              "type": "uint16le"
+            },
+            {
+              "name": "unpoweredDuration",
+              "byteOffset": 10,
+              "type": "uint16le"
+            }
+          ],
+          "scope": {
+            "featureVersion": 3
+          }
+        }
+      ]
+    },
+    {
+      "featureId": 17697,
+      "category": "keyboard settings",
+      "sources": [
+        "openlogi-hosts/crates/openlogi-hidpp/src/feature/disable_keys.rs",
+        "solaar/lib/logitech_receiver/settings_templates.py",
+        "solaar/tests/logitech_receiver/test_setting_templates.py"
+      ],
+      "operations": [
+        {
+          "function": 0,
+          "meaning": "Read which keyboard keys can be disabled",
+          "minimumBytes": 1,
+          "fields": [
+            {
+              "name": "supportedKeysMask",
+              "type": "uint8",
+              "byteOffset": 0
+            }
+          ]
+        },
+        {
+          "function": 1,
+          "meaning": "Read currently disabled keyboard keys",
+          "minimumBytes": 1,
+          "fields": [
+            {
+              "name": "disabledKeysMask",
+              "type": "uint8",
+              "byteOffset": 0
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "requestOnly": [
+    {
+      "featureId": 6164,
+      "functionId": 1,
+      "meaning": "Request a change of active host slot",
+      "category": "host selection",
+      "risk": "medium",
+      "sources": [
+        "openlogi-hosts/crates/openlogi-hidpp/src/feature/change_host.rs",
+        "solaar/lib/logitech_receiver/settings_templates.py"
+      ],
+      "fields": [
+        {
+          "name": "requestedHostSlot",
+          "type": "uint8",
+          "byteOffset": 0
+        }
+      ],
+      "replyPolicy": "No reply expected. Observing the request does not establish that the host changed."
+    }
+  ]
+}

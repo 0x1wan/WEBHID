@@ -1,0 +1,97 @@
+[
+  {
+    "lane": "VIA keymap",
+    "query": "\"DYNAMIC_KEYMAP_GET_BUFFER\" \"Receiving incorrect response\" VIA keyboard USB log",
+    "sources": [
+      {
+        "title": "Error log flodded with - 'Receiving incorrect response for command' Errors · Issue #228 · the-via/app · GitHub",
+        "url": "https://github.com/the-via/app/issues/228"
+      }
+    ]
+  },
+  {
+    "lane": "VIA layers",
+    "query": "\"DYNAMIC_KEYMAP_GET_LAYER_COUNT\" \"Command Name:\" keyboard VIA error log layer count",
+    "sources": []
+  },
+  {
+    "lane": "VIA encoder",
+    "query": "\"Command Name: DYNAMIC_KEYMAP_GET_ENCODER\" \"Response:\" keyboard VIA encoder log",
+    "sources": [
+      {
+        "title": "Cannot save · Issue #176 · the-via/app · GitHub",
+        "url": "https://github.com/the-via/app/issues/176"
+      }
+    ]
+  },
+  {
+    "lane": "Vial identity",
+    "query": "\"OLSK60\" \"UID\" Vial QMK RMK keyboard Vial keyboard ID",
+    "sources": [
+      {
+        "title": "keyboard_and_pointer_tester/docs/research/2026-09-06_rmk-0.9-vial-integration-check.md at main · techmech-keeb/keyboard_and_pointer_tester · GitHub",
+        "url": "https://olga-atomy.ru/techmech-keeb/keyboard_and_pointer_tester/blob/main/docs/research/2026-09-06_rmk-0.9-vial-integration-check.md"
+      },
+      {
+        "title": "keyboard_and_pointer_tester/docs/design/vial-integration.md at main · techmech-keeb/keyboard_and_pointer_tester · GitHub",
+        "url": "https://olga-atomy.ru/techmech-keeb/keyboard_and_pointer_tester/blob/main/docs/design/vial-integration.md"
+      },
+      {
+        "title": "keyboard_and_pointer_tester/docs/guide/features.md at main · techmech-keeb/keyboard_and_pointer_tester · GitHub",
+        "url": "https://olga-atomy.ru/techmech-keeb/keyboard_and_pointer_tester/blob/main/docs/guide/features.md"
+      },
+      {
+        "title": "GitHub - techmech-keeb/keyboard_and_pointer_tester: Keyboard and pointer input tester with real-time key visualization, pointer path tracking, velocity graphs, and audio feedback. · GitHub",
+        "url": "https://olga-atomy.ru/techmech-keeb/keyboard_and_pointer_tester"
+      },
+      {
+        "title": "GitHub - techmech-keeb/keyboard_and_pointer_tester: Keyboard and pointer input tester with real-time key visualization, pointer path tracking, velocity graphs, and audio feedback. · GitHub",
+        "url": "https://git.mitgai.net/techmech-keeb/keyboard_and_pointer_tester"
+      }
+    ]
+  },
+  {
+    "lane": "HID++ layout",
+    "query": "\"0x4540\" \"country code\" G512 G915 keyboard USB layout reply Solaar",
+    "sources": [
+      {
+        "title": "perkey layouts: route 0x4540 country code 4 to ISO QWERTY (observed on UK G915 TKL) · pwr-Solaar/Solaar@b6c9301 · GitHub",
+        "url": "https://github.com/pwr-Solaar/Solaar/actions/runs/27368775189"
+      },
+      {
+        "title": "Merge tag 'wireless-next-2022-05-03' of git://git.kernel.org/pub/scm/linux/kernel/git/wireless/wireless-next - linux-rng - Development tree for the kernel CSPRNG",
+        "url": "https://git.zx2c4.com/linux-rng/commit/?h=jd%2Fvdso-test-harness&id=f43f0cd2d9b07caf38d744701b0b54d4244da8cc"
+      },
+      {
+        "title": "RFIDIOt.py.orig · a07d573d2ad50ed142b585b0b3c6cdb2361187fa · Kali Linux / Packages / rfidiot · GitLab",
+        "url": "https://gitlab.com/kalilinux/packages/rfidiot/blob/a07d573d2ad50ed142b585b0b3c6cdb2361187fa/RFIDIOt.py.orig"
+      }
+    ]
+  },
+  {
+    "lane": "Razer switch",
+    "query": "\"Keyswitch Optimization\" \"Wireshark\" Razer Huntsman V2 packet read get",
+    "sources": [
+      {
+        "title": "Peripherals Hacks | Hackaday | Page 76",
+        "url": "https://hackaday.com/category/Peripherals-Hacks/page/76/"
+      },
+      {
+        "title": "Control logix controllers user manual",
+        "url": "https://www.slideshare.net/slideshow/control-logix-controllers-user-manual/65552166"
+      },
+      {
+        "title": "Automation Product Lifecycle News | Moore Automated",
+        "url": "https://www.mooreautomated.com/Blog-nc33-13.html"
+      },
+      {
+        "title": "Does Upgrading to a Mechanical Keyboard Save on iTunes and M?",
+        "url": "https://lifetips.alibaba.com/tech-efficiency/upgrade-to-a-mechanical-keyboard-save-on-itunes-and-m"
+      },
+      {
+        "title": "Bussiness digital products for sale",
+        "url": "https://sendowl.com/s/bussiness"
+      }
+    ]
+  }
+]

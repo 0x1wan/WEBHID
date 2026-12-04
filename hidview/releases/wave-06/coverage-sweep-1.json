@@ -1,0 +1,306 @@
+{
+  "sourceTypes": "firmware-driver-tests",
+  "manifestSources": [
+    "rmk-via-tests",
+    "qmk",
+    "vial",
+    "openrazer",
+    "solaar",
+    "logitech-cpg"
+  ],
+  "inspectedFiles": [
+    [
+      "rmk-via-tests",
+      "rmk/src/host/via/mod.rs"
+    ],
+    [
+      "rmk-via-tests",
+      "rmk/src/host/via/vial.rs"
+    ],
+    [
+      "rmk-via-tests",
+      "rmk/tests/integration/vial.rs"
+    ],
+    [
+      "qmk",
+      "quantum/via.c"
+    ],
+    [
+      "qmk",
+      "quantum/via.h"
+    ],
+    [
+      "qmk",
+      "tmk_core/protocol/usb_descriptor.h"
+    ],
+    [
+      "vial",
+      "builddefs/build_vial.mk"
+    ],
+    [
+      "vial",
+      "quantum/vial.c"
+    ],
+    [
+      "vial",
+      "quantum/vial.h"
+    ],
+    [
+      "openrazer",
+      "README.md"
+    ],
+    [
+      "openrazer",
+      "driver/razerchromacommon.c"
+    ],
+    [
+      "openrazer",
+      "driver/razerchromacommon.h"
+    ],
+    [
+      "openrazer",
+      "driver/razercommon.c"
+    ],
+    [
+      "openrazer",
+      "driver/razercommon.h"
+    ],
+    [
+      "openrazer",
+      "driver/razerkbd_driver.c"
+    ],
+    [
+      "openrazer",
+      "driver/razerkbd_driver.h"
+    ],
+    [
+      "solaar",
+      "lib/logitech_receiver/descriptors.py"
+    ],
+    [
+      "solaar",
+      "lib/logitech_receiver/hidpp20.py"
+    ],
+    [
+      "solaar",
+      "lib/logitech_receiver/hidpp20_constants.py"
+    ],
+    [
+      "solaar",
+      "tests/logitech_receiver/test_hidpp20_complex.py"
+    ],
+    [
+      "solaar",
+      "tests/logitech_receiver/test_hidpp20_simple.py"
+    ],
+    [
+      "solaar",
+      "tests/solaar/ui/test_perkey_layouts.py"
+    ],
+    [
+      "logitech-cpg",
+      "hidpp20/features/0x0000-IRoot.rst"
+    ]
+  ],
+  "results": {
+    "VIA keymap": [
+      {
+        "source": "rmk-via-tests",
+        "path": "rmk/src/host/via/mod.rs",
+        "sha256": "7648a8dd0b10ea84c999bd5f2c455bea396eb4d15f3b17c84137554b11cde2fd",
+        "lines": [
+          98
+        ]
+      },
+      {
+        "source": "rmk-via-tests",
+        "path": "rmk/tests/integration/vial.rs",
+        "sha256": "4e19b4dabcbb1212eb258f57e102d55ffafa4fc77dd44c014471164053c97561",
+        "lines": [
+          473,
+          540,
+          574
+        ]
+      },
+      {
+        "source": "qmk",
+        "path": "quantum/via.c",
+        "sha256": "002f68bbe024ca3b5bdfbbcc0b677b6fdbb4c8bf632540e3733d61a61cabcd7a",
+        "lines": [
+          398,
+          399
+        ]
+      },
+      {
+        "source": "qmk",
+        "path": "quantum/via.h",
+        "sha256": "fdf2231eb0ba8699019b973ba68b685a9782b2fff87be6827bd899e299b76b1a",
+        "lines": [
+          58
+        ]
+      }
+    ],
+    "VIA layers": [
+      {
+        "source": "rmk-via-tests",
+        "path": "rmk/src/host/via/mod.rs",
+        "sha256": "7648a8dd0b10ea84c999bd5f2c455bea396eb4d15f3b17c84137554b11cde2fd",
+        "lines": [
+          201
+        ]
+      },
+      {
+        "source": "qmk",
+        "path": "quantum/via.c",
+        "sha256": "002f68bbe024ca3b5bdfbbcc0b677b6fdbb4c8bf632540e3733d61a61cabcd7a",
+        "lines": [
+          451,
+          452
+        ]
+      },
+      {
+        "source": "qmk",
+        "path": "quantum/via.h",
+        "sha256": "fdf2231eb0ba8699019b973ba68b685a9782b2fff87be6827bd899e299b76b1a",
+        "lines": [
+          71
+        ]
+      }
+    ],
+    "VIA encoder": [
+      {
+        "source": "rmk-via-tests",
+        "path": "rmk/src/host/via/mod.rs",
+        "sha256": "7648a8dd0b10ea84c999bd5f2c455bea396eb4d15f3b17c84137554b11cde2fd",
+        "lines": [
+          238
+        ]
+      },
+      {
+        "source": "qmk",
+        "path": "quantum/via.c",
+        "sha256": "002f68bbe024ca3b5bdfbbcc0b677b6fdbb4c8bf632540e3733d61a61cabcd7a",
+        "lines": [
+          468,
+          469
+        ]
+      },
+      {
+        "source": "qmk",
+        "path": "quantum/via.h",
+        "sha256": "fdf2231eb0ba8699019b973ba68b685a9782b2fff87be6827bd899e299b76b1a",
+        "lines": [
+          74
+        ]
+      },
+      {
+        "source": "vial",
+        "path": "quantum/vial.c",
+        "sha256": "713c5a9ba680a3bd39f25fea00cbff66d9506ef8951be33b36aed50b0cc4b52b",
+        "lines": [
+          133,
+          136
+        ]
+      }
+    ],
+    "Vial identity": [
+      {
+        "source": "rmk-via-tests",
+        "path": "rmk/src/host/via/vial.rs",
+        "sha256": "ea622ae39b89a999f35de194195ada65f56af206eee3d614dd77b5ddd86f1d15",
+        "lines": [
+          23
+        ]
+      },
+      {
+        "source": "vial",
+        "path": "builddefs/build_vial.mk",
+        "sha256": "bd228ea3422351321b604be57d1b471d56aa710faaf07684825263bc5e13725c",
+        "lines": [
+          15
+        ]
+      },
+      {
+        "source": "vial",
+        "path": "quantum/vial.c",
+        "sha256": "713c5a9ba680a3bd39f25fea00cbff66d9506ef8951be33b36aed50b0cc4b52b",
+        "lines": [
+          94
+        ]
+      },
+      {
+        "source": "vial",
+        "path": "quantum/vial.h",
+        "sha256": "db5ea5a835ba98883302930d1035a9496e6bcbd73373f60fa793cee104c97284",
+        "lines": [
+          37
+        ]
+      }
+    ],
+    "HID++ layout": [
+      {
+        "source": "solaar",
+        "path": "lib/logitech_receiver/hidpp20.py",
+        "sha256": "b6dfbd88bba8dcbf6b3eb2de5ea1345c2b02f56a67e23799a1b2a5c7f635aaa7",
+        "lines": [
+          2144,
+          2148,
+          2151
+        ]
+      },
+      {
+        "source": "solaar",
+        "path": "lib/logitech_receiver/hidpp20_constants.py",
+        "sha256": "a6010b0053d992ef9f6d4604dca5ecfda961367d71422c05b6c50606c7a17e5d",
+        "lines": [
+          124
+        ]
+      }
+    ],
+    "Razer switch": [
+      {
+        "source": "openrazer",
+        "path": "driver/razerchromacommon.c",
+        "sha256": "1a0c9be75e82f1bf09d19f10aa3df17387e56813a2dfc443314da241f7dbbe64",
+        "lines": [
+          919,
+          925,
+          943,
+          949,
+          973,
+          980
+        ]
+      },
+      {
+        "source": "openrazer",
+        "path": "driver/razerchromacommon.h",
+        "sha256": "bb2b0417355b27ce3eb857e941c1a834366265f8ff38e0bd1b1d343fd803468c",
+        "lines": [
+          99,
+          100,
+          101
+        ]
+      },
+      {
+        "source": "openrazer",
+        "path": "driver/razerkbd_driver.c",
+        "sha256": "def24b0df424aa5d92d21394eee4fe869c77d9e832ee2603d1aedbaac106e521",
+        "lines": [
+          1156,
+          1158,
+          1170,
+          1174,
+          1179,
+          1187,
+          1195,
+          1197,
+          1208,
+          1213,
+          5012,
+          5751,
+          6307
+        ]
+      }
+    ]
+  }
+}

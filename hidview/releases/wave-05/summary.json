@@ -1,0 +1,25 @@
+{
+  "baseVersion": "fe9e934687ca28f7bc8c8a31d2b62b2db0876ae5b08d7e63595dc4ae45cfe09a",
+  "kbVersion": "b89e56404fcf7286668c466e46527a8655c7c60f6f2f5219a978ceb887d9e3d2",
+  "kbJsonSha256": "3192d5559c29258ba31630497ad32ace114c9efcc87e8d865592d3aa01746e87",
+  "originalCandidateOccurrences": 840,
+  "reviewed": 112,
+  "originalCohortAfterReview": {
+    "awaiting-review": 728,
+    "rule-confirmed": 50,
+    "meaning-confirmed": 53,
+    "not-a-command": 5,
+    "implementation-only": 4
+  },
+  "rounds": 62,
+  "newRules": 31,
+  "newMeanings": 27,
+  "after": {
+    "commands": 148,
+    "commandMeanings": 88,
+    "inputFormats": 17,
+    "keyboardProfiles": 422
+  },
+  "terminalZeroRounds": 3,
+  "verification": "Pinned public source implementations; no hardware test."
+}

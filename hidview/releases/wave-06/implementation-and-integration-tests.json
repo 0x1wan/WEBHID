@@ -1,0 +1,136 @@
+{
+  "VIA keymap": [
+    {
+      "source": "via-rust-client",
+      "path": "src/api.rs",
+      "revision": "708f3e040060bf7d32a256d978b356e8d6bfa4d5",
+      "sha256": "2e06c65f83ebf86d6a90968c84cb4b2c2d7a3883a05808b1cb83576359ca5883",
+      "term": "get_keymap_buffer|pub fn get_key\\(",
+      "matchedLines": [
+        353,
+        375,
+        399,
+        406
+      ]
+    },
+    {
+      "source": "rmk-via-tests",
+      "path": "rmk/tests/integration/vial.rs",
+      "revision": "df64e3dcb37e841ea492b0ff51cbb2e77f8519cd",
+      "sha256": "4e19b4dabcbb1212eb258f57e102d55ffafa4fc77dd44c014471164053c97561",
+      "term": "DynamicKeymapGetKeyCode",
+      "matchedLines": [
+        473,
+        540,
+        574
+      ]
+    }
+  ],
+  "VIA layers": [
+    {
+      "source": "via-rust-client",
+      "path": "src/api.rs",
+      "revision": "708f3e040060bf7d32a256d978b356e8d6bfa4d5",
+      "sha256": "2e06c65f83ebf86d6a90968c84cb4b2c2d7a3883a05808b1cb83576359ca5883",
+      "term": "fn get_layer_count",
+      "matchedLines": [
+        343
+      ]
+    },
+    {
+      "source": "rmk-via-tests",
+      "path": "rmk/src/host/via/mod.rs",
+      "revision": "df64e3dcb37e841ea492b0ff51cbb2e77f8519cd",
+      "sha256": "7648a8dd0b10ea84c999bd5f2c455bea396eb4d15f3b17c84137554b11cde2fd",
+      "term": "DynamicKeymapGetLayerCount",
+      "matchedLines": [
+        201
+      ]
+    }
+  ],
+  "VIA encoder": [
+    {
+      "source": "via-rust-client",
+      "path": "src/api.rs",
+      "revision": "708f3e040060bf7d32a256d978b356e8d6bfa4d5",
+      "sha256": "2e06c65f83ebf86d6a90968c84cb4b2c2d7a3883a05808b1cb83576359ca5883",
+      "term": "fn get_encoder_value",
+      "matchedLines": [
+        507
+      ]
+    },
+    {
+      "source": "rmk-via-tests",
+      "path": "rmk/src/host/via/mod.rs",
+      "revision": "df64e3dcb37e841ea492b0ff51cbb2e77f8519cd",
+      "sha256": "7648a8dd0b10ea84c999bd5f2c455bea396eb4d15f3b17c84137554b11cde2fd",
+      "term": "DynamicKeymapGetEncoder",
+      "matchedLines": [
+        238
+      ]
+    }
+  ],
+  "Vial identity": [
+    {
+      "source": "rmk-via-tests",
+      "path": "rmk/src/host/via/vial.rs",
+      "revision": "df64e3dcb37e841ea492b0ff51cbb2e77f8519cd",
+      "sha256": "ea622ae39b89a999f35de194195ada65f56af206eee3d614dd77b5ddd86f1d15",
+      "term": "VialCommand::GetKeyboardId",
+      "matchedLines": [
+        23
+      ]
+    },
+    {
+      "source": "vial-layout-tests",
+      "path": "ui/vial.js",
+      "revision": "be57175062726883386f89216fa6d0269f03c868",
+      "sha256": "a469df894fc7c7f46d4d288e8098fce71c04c0e8eb04ad89adf9f03bbb76bffe",
+      "term": "getKeyboardId|keyboardId|GET_KEYBOARD_ID",
+      "matchedLines": [
+        11,
+        75
+      ]
+    }
+  ],
+  "HID++ layout": [
+    {
+      "source": "solaar",
+      "path": "tests/logitech_receiver/test_hidpp20_complex.py",
+      "revision": "e7304c4c451cc9bb4f206a914844525e67856a28",
+      "sha256": "32e3dc224fd08ba8a816aafc1883d5fd8fe74eb97534f825e9067f48e60a5d04",
+      "term": "4540|get_keyboard_layout",
+      "matchedLines": []
+    },
+    {
+      "source": "solaar",
+      "path": "tests/solaar/ui/test_perkey_layouts.py",
+      "revision": "e7304c4c451cc9bb4f206a914844525e67856a28",
+      "sha256": "319d73818a28f56bf25487b156d893b5a3d6de3e4c634186f0774238a6abfa09",
+      "term": "keyboard_layout",
+      "matchedLines": [
+        16
+      ]
+    }
+  ],
+  "Razer switch": [
+    {
+      "source": "keyboard-protocol-docs",
+      "path": "docs/razer-support.md",
+      "revision": "abe8bde01c2b59f237d14061724ad0e39c61fd0d",
+      "sha256": "77af85f307f78da1a7a59a7e81b4385ea026ff16c6692c181e8780270960ce91",
+      "term": "keyswitch optimization|02:82",
+      "matchedLines": []
+    },
+    {
+      "source": "openrazer",
+      "path": "driver/razerkbd_driver.c",
+      "revision": "dac0e0ed67b8d66cc0f9edd9e2e3dd37230b1f84",
+      "sha256": "def24b0df424aa5d92d21394eee4fe869c77d9e832ee2603d1aedbaac106e521",
+      "term": "request = razer_chroma_misc_get_keyswitch",
+      "matchedLines": [
+        1208
+      ]
+    }
+  ]
+}

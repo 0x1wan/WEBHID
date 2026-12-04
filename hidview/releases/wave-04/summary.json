@@ -1,0 +1,65 @@
+{
+  "baseVersion": "2261f93300d2d7e81ebe630c2b8ef60316099f8d3284e5f3210589762b245239",
+  "kbVersion": "fe9e934687ca28f7bc8c8a31d2b62b2db0876ae5b08d7e63595dc4ae45cfe09a",
+  "kbJsonSha256": "64c024901529480cb06dc2777ecf181512992616de909a1eba036562ccf6f179",
+  "rounds": 145,
+  "roundUnit": "One protocol investigation, followed by one Vial source-tree board family per round, ordered by outstanding eligible definitions.",
+  "scope": "Keyboard-first; incidental pointing-device and unclassified raw evidence retained for review.",
+  "registered": {
+    "commandRules": 4,
+    "replyFormats": 4,
+    "keyboardProfiles": 422,
+    "deviceRecords": 3
+  },
+  "after": {
+    "commands": 117,
+    "inputFormats": 17,
+    "devices": 14656,
+    "keyboardProfiles": 422
+  },
+  "profilesHeld": 59,
+  "lastThree": [
+    {
+      "added": 0,
+      "additionalDeviceRecords": 0,
+      "boardsReviewed": 1,
+      "held": {
+        "keyboards/helix/rev2": "definition and firmware USB IDs disagree"
+      },
+      "newSourceFiles": [
+        "keyboards/helix/rev2/keymaps/vial/config.h"
+      ],
+      "registeredProfiles": [],
+      "target": "helix"
+    },
+    {
+      "added": 0,
+      "additionalDeviceRecords": 0,
+      "boardsReviewed": 1,
+      "held": {
+        "keyboards/horizon": "USB identity unresolved"
+      },
+      "newSourceFiles": [
+        "keyboards/horizon/keymaps/vial/config.h"
+      ],
+      "registeredProfiles": [],
+      "target": "horizon"
+    },
+    {
+      "added": 0,
+      "additionalDeviceRecords": 0,
+      "boardsReviewed": 1,
+      "held": {
+        "keyboards/horrortroll/chinese_pcb/black_e65": "definition and firmware USB IDs disagree"
+      },
+      "newSourceFiles": [
+        "keyboards/horrortroll/chinese_pcb/black_e65/keymaps/vial/config.h"
+      ],
+      "registeredProfiles": [],
+      "target": "horrortroll"
+    }
+  ],
+  "additionalCandidateFiles": 41,
+  "otherLayoutDefinitionsRetained": 67,
+  "verification": "Compared pinned host and firmware code, reproduced KB from snapshots, no physical-device validation."
+}

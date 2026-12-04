@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="ko"><meta charset="utf-8"><title>HIDVIEW 테스트</title>
+<h1>WebHID 장치 목록 조회</h1>
+<button>getDevices() 호출</button>
+<p role="status">호출 대기 중</p>
+<script>
+document.querySelector("button").onclick = async () => {
+  const status = document.querySelector("[role=status]");
+  try {
+    const devices = await navigator.hid.getDevices();
+    status.textContent = `성공 · 장치 ${devices.length}개`;
+  } catch (error) {
+    status.textContent = `실패 · ${error.name} · ${error.message}`;
+  }
+};
+</script></html>

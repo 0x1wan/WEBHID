@@ -1,0 +1,31 @@
+{
+  "baseVersion": "2ae7319f9678e23fa2da5cabff89a78e7a683e3cb0cfc4564f76944c62dfd076",
+  "kbVersion": "fd8804d3c2896c27b08486ede58900ff1cbbb0b57127c0047bd609c917b040c7",
+  "kbJsonSha256": "9d73db7ef3c76d3603f418613592894c4a16e3388f5e0276698bdd2090d6404b",
+  "purpose": "Base KB expansion from existing public sources",
+  "before": {
+    "devices": 14653,
+    "commands": 81,
+    "inputFormats": 7,
+    "commandMeanings": 61,
+    "distinctVidPid": 5482
+  },
+  "after": {
+    "devices": 14653,
+    "commands": 109,
+    "inputFormats": 9,
+    "commandMeanings": 61,
+    "distinctVidPid": 5482
+  },
+  "additions": {
+    "pollingRateProfileRules": 26,
+    "batteryQueries": 2,
+    "batteryReplyFormats": 2
+  },
+  "sourceRevisions": {
+    "rivalcfg": "189ff05f4022d58b9bac5cf388ad4a4b4892fc7f",
+    "halobattery": "0a0fb7a2c324c8e8e3e044da44acb9f942bd4317"
+  },
+  "verification": "Pinned source implementations and upstream test vectors; no local hardware verification.",
+  "nextTarget": "Rival 3 Wireless battery replies: distinguish echoed and non-echoed response variants by model and interface."
+}

@@ -1,0 +1,28 @@
+{
+  "purpose": "Keyboard-only base KB expansion",
+  "baseVersion": "fd8804d3c2896c27b08486ede58900ff1cbbb0b57127c0047bd609c917b040c7",
+  "kbVersion": "2261f93300d2d7e81ebe630c2b8ef60316099f8d3284e5f3210589762b245239",
+  "kbJsonSha256": "0394e36cb7628dc42af60efc54e30d2304d74b51d75b6c8882767bc8bc1d9352",
+  "after": {
+    "commands": 113,
+    "inputFormats": 13,
+    "devices": 14653
+  },
+  "addedRules": [
+    "Query Vial keyboard identity",
+    "Query keyboard definition size",
+    "Query encoder key assignments",
+    "Query keyboard dynamic feature capacities"
+  ],
+  "newSourceFiles": 5,
+  "scope": "Select keyboard-specific files for new collection, including in mixed-device repositories.",
+  "cycle": [
+    "Select gaps in keyboard coverage",
+    "Collect targeted public files at pinned revisions",
+    "Parse and compare host and firmware",
+    "Publish supported conditional rules; retain unresolved candidates",
+    "Select next keyboard gap"
+  ],
+  "nextTarget": "Vial tap dance and combo configuration reads: compare client parsing with firmware serialization and feature guards.",
+  "verification": "Source-level comparison only. Replies require the corresponding outstanding query."
+}

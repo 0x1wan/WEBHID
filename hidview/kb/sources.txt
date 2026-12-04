@@ -1,0 +1,48 @@
+# id | repository or URL | selected upstream paths (shell globs) | adapter
+analogsense|AnalogSense/JavaScript-SDK|AnalogSense.js|analog
+wooting-analog|WootingKb/wooting-analog-sdk|wooting-analog-sdk/src/plugin/wooting.rs|wooting
+wooting-rgb|WootingKb/wooting-rgb-sdk|src/wooting-usb.c src/wooting-rgb-sdk.c src/wooting-rgb-sdk.h src/wooting-usb.h|constants
+qmk|qmk/qmk_firmware|keyboards/*/keyboard.json keyboards/*/info.json quantum/via.h quantum/via.c tmk_core/protocol/usb_descriptor.h data/constants/keycodes/*.hjson|qmk
+qmk-api|https://api.qmk.fm/v1/keyboards/all||qmkapi
+via|the-via/keyboards|src/*/*.json v3/*/*.json|via
+vial|vial-kb/vial-qmk|keyboards/*/keymaps/vial/vial.json quantum/vial.h quantum/vial.c builddefs/build_vial.mk|vial
+solaar|pwr-Solaar/Solaar|lib/logitech_receiver/descriptors.py lib/logitech_receiver/hidpp20.py tests/logitech_receiver/test_hidpp20_simple.py tests/logitech_receiver/test_hidpp20_complex.py tests/solaar/ui/test_perkey_layouts.py lib/logitech_receiver/settings_templates.py tests/logitech_receiver/test_setting_templates.py tests/logitech_receiver/fake_hidpp.py lib/logitech_receiver/hidpp20_constants.py|solaar
+signalrgb|https://gitlab.com/signalrgb/signal-plugins.git|Plugins/*.js|signal
+sinowealth|carlossless/sinowealth-kb-tool|src/device_spec.rs README.md|sino
+openrazer|openrazer/openrazer|README.md driver/razerchromacommon.h driver/razerchromacommon.c driver/razerkbd_driver.c driver/razerkbd_driver.h driver/razercommon.h driver/razercommon.c|openrazer
+ckb-next|https://github.com/ckb-next/ckb-next.wiki.git|Supported-*.md|corsair
+openrgb|CalcProgrammer1/OpenRGB|Controllers/*Detect.cpp Controllers/*Keyboard*/*Controller.cpp Controllers/*Keyboard*/*Controller.h|openrgb
+fwupd|fwupd/fwupd|plugins/*/*.quirk plugins/logitech-hidpp/README.md|fwupd
+libratbag|libratbag/libratbag|data/devices/*.device src/libratbag.h|ratbag
+linux-hid|torvalds/linux|drivers/hid/hid-ids.h|constants
+usb-ids|usbids/usbids|usb.ids|vendors
+logitech-cpg|Logitech/cpg-docs|hidpp20/features/*.rst|featuredoc
+logitech-archive|https://lekensteyn.nl/files/logitech/||archive
+solaar-features|pwr-Solaar/Solaar|docs/features.md|features
+hidpp|cvuchener/hidpp|src/libhidpp/hidpp20/I*.h src/libhidpp/hidpp20/IBattery*.cpp src/libhidpp/hidpp20/IAdjustableDPI.cpp src/libhidpp/hidpp20/IRoot.cpp src/libhidpp/hidpp20/ILEDControl.cpp src/libhidpp/hidpp20/IFeatureSet.cpp README.md|review
+input-db|ivyl/input-db|devices/USB-*.md|descriptor
+hid-tools|https://gitlab.freedesktop.org/libevdev/hid-tools.git|README.md hidtools/hid.py|tool
+community|https://community.vcvrack.com/t/ideas-about-advanced-computer-keyboard-interfaces/25928/18||review
+ckb-next-driver|ckb-next/ckb-next|src/daemon/led_keyboard*.c|review
+via-client|the-via/app|src/utils/keyboard-api.ts|review
+keychron-via|Keychron/keyboards|src/keychron/*.json v3/keychron/*.json|via
+keychron-firmware|Keychron/qmk_firmware|keyboards/keychron/*/keyboard.json keyboards/keychron/*/info.json|qmk
+rivalcfg|flozz/rivalcfg|rivalcfg/devices/*.py rivalcfg/mouse.py rivalcfg/usbhid.py rivalcfg/handlers/choice.py rivalcfg/helpers.py test/devices/*.py test/devices/specs/*.txt|rival
+battery-hub|battery-hub/battery-hub|src/main/hid/drivers/*.js test/*.js|battery
+mouse-hwdb|systemd/systemd|hwdb.d/70-mouse.hwdb|mousehwdb
+g-helper-keyboards|seerge/g-helper|app/Peripherals/Keyboard/AsusKeyboard.cs app/Peripherals/Keyboard/Models/*.cs|battery
+halobattery|HeyOkay/HaloBattery|docs/protocols.md providers/steelseries.py tests/test_steelseries_aerox.py providers/keychron.py tests/test_keychron.py|review
+vial-client|vial-kb/vial-gui|src/main/python/protocol/keyboard_comm.py src/main/python/protocol/constants.py src/main/python/util.py src/main/python/protocol/dynamic.py src/main/python/protocol/tap_dance.py src/main/python/protocol/combo.py src/main/python/protocol/key_override.py src/main/python/protocol/alt_repeat_key.py src/main/python/protocol/base_protocol.py|review
+vial-incidental|vial-kb/vial-qmk|keyboards/1upkeyboards/super16v2/keymaps/vial/config.h keyboards/ai03/soyuz/keymaps/vial/config.h keyboards/binepad/bn006/keymaps/vial/config.h keyboards/binepad/bn009/keymaps/vial/config.h keyboards/binepad/bnr1/keymaps/vial/config.h keyboards/binepad/kn01/keymaps/vial/config.h keyboards/boardsource/3x4/keymaps/vial/config.h keyboards/doio/kb03/keymaps/vial/config.h keyboards/doio/kb04/keymaps/vial/config.h keyboards/doio/kb12/keymaps/vial/config.h keyboards/doio/kb16/rev2/keymaps/vial/config.h keyboards/drop/thekey/v2/keymaps/vial/config.h keyboards/handwired/misterdeck/keymaps/vial/config.h keyboards/handwired/snatchpad/keymaps/vial/config.h keyboards/jlw/deskcheck/keymaps/vial/config.h keyboards/keebio/bdn9/rev2/keymaps/vial/config.h keyboards/keycapsss/plaid_pad/keymaps/vial/config.h keyboards/keychron/q0/base/keymaps/vial/config.h keyboards/keychron/q9_plus/ansi_encoder/keymaps/vial/config.h keyboards/kiserdesigns/bigbae/keymaps/vial/config.h keyboards/kiserdesigns/suffer/v1/keymaps/vial/config.h keyboards/kiserdesigns/suffer/v2/keymaps/vial/config.h keyboards/kprepublic/bm16a/keymaps/vial/config.h keyboards/kprepublic/bm16s/keymaps/vial/config.h keyboards/mechwild/puckbuddy/keymaps/vial/config.h keyboards/ploopyco/madromys/keymaps/vial/config.h keyboards/ploopyco/mouse/info.json keyboards/ploopyco/mouse/rev1_002/keymaps/vial/config.h keyboards/ploopyco/mouse/rev1_003/keymaps/vial/config.h keyboards/ploopyco/trackball/keymaps/vial/config.h keyboards/ploopyco/trackball_thumb/keymaps/vial/config.h keyboards/reviung/reviung5/keymaps/vial/config.h keyboards/spaceman/2_milk/keymaps/vial/config.h keyboards/tweetydabird/lbs4/keymaps/vial/config.h keyboards/tweetydabird/lbs6/keymaps/vial/config.h keyboards/vial_example/vial_atmega32u4/keymaps/vial/config.h keyboards/vial_example/vial_rp2040/keymaps/vial/config.h keyboards/vial_example/vial_stm32f072/keymaps/vial/config.h keyboards/vial_example/vial_stm32f103_vibl/keymaps/vial/config.h keyboards/vial_example/vial_stm32f401/keymaps/vial/config.h keyboards/ymdk/ymd09/keymaps/vial/config.h|review
+via-rust-client|srwi/qmk-via-api|src/api.rs src/api_commands.rs|review
+rmk-via-tests|HaoboGu/rmk|rmk/tests/integration/vial.rs rmk/src/host/via/mod.rs rmk/src/host/via/vial.rs|review
+vial-layout-tests|techmech-keeb/keyboard_and_pointer_tester|ui/boards.js ui/vial.js ui/layouts/olsk60.js tools/vial-layout.test.js docs/research/2026-09-06_rmk-0.9-vial-integration-check.md|review
+logirgb-observations|mevdschee/logirgb|research/hardware-log.md|review
+keyboard-protocol-docs|OpenMouse-Project/keyboard-protocol|docs/razer-support.md|review
+perihub-notes|hex-dump/perihub|docs/protocols/qmk-via-vial.md docs/protocols/logitech-usb-hidpp.md|review
+solaar-g512-layout|pwr-Solaar/Solaar|lib/logitech_receiver/hidpp20_constants.py tests/solaar/ui/test_perkey_layouts.py|review
+solaar-g915-layout|pwr-Solaar/Solaar|lib/solaar/ui/perkey/layouts/__init__.py|review
+linux-hidpp-driver|torvalds/linux|drivers/hid/hid-logitech-hidpp.c|review
+ratbag-hidpp|libratbag/libratbag|src/hidpp20.c src/hidpp20.h|review
+openlogi-hosts|AprilNEA/OpenLogi|crates/openlogi-hidpp/src/feature/backlight.rs crates/openlogi-hidpp/src/feature/disable_keys.rs crates/openlogi-hidpp/src/feature/disable_keys_by_usage.rs crates/openlogi-hidpp/src/feature/battery_status.rs crates/openlogi-hidpp/src/feature/battery_voltage.rs crates/openlogi-hidpp/src/feature/change_host.rs crates/openlogi-hidpp/src/feature/device_friendly_name.rs crates/openlogi-hidpp/src/feature/device_information.rs crates/openlogi-hidpp/src/feature/device_information/tests.rs crates/openlogi-hidpp/src/feature/device_type_and_name.rs crates/openlogi-hidpp/src/feature/fn_inversion.rs crates/openlogi-hidpp/src/feature/unified_battery.rs crates/openlogi-hidpp/src/feature/hosts_info.rs crates/openlogi-core/src/hid/easy_switch.rs crates/openlogi-device/src/write/easy_switch/tests.rs|review
+exo-mx|hexawyz/Exo|Docs/Logitech*MX*Keys.md|review

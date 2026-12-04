@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="ko"><meta charset="utf-8"><title>Keychron 권한 확인</title>
+<h1>Keychron 권한 확인</h1>
+<p>C2 Pro V2 ANSI Non-Light를 연결하고 장치 선택창에서 제품명을 확인하세요.</p>
+<button id="select">Keychron 장치 선택</button> <button id="list">허용된 장치 확인</button>
+<pre role="status">승인 대기 중</pre>
+<script>
+const output = document.querySelector("pre");
+async function inspect(select) {
+  try {
+    const devices = select ? await navigator.hid.requestDevice({filters:[{vendorId:0x3434}]}) :
+      (await navigator.hid.getDevices()).filter(d => d.vendorId === 0x3434);
+    const hex = n => n.toString(16).padStart(4,"0");
+    output.textContent = devices.length ? devices.map(d =>
+      d.productName + " · " + hex(d.vendorId) + ":" + hex(d.productId)).join("\n") : "허용된 Keychron 장치 0개";
+  } catch (e) { output.textContent = e.name + " · " + e.message; }
+}
+document.querySelector("#select").onclick = () => inspect(true);
+document.querySelector("#list").onclick = () => inspect(false);
+</script></html>
